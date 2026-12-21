@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.35.1] — 2026-12-21
+
+### Corrections
+
+- **Les serveurs MCP de DockPad s'arrêtent avec la session Claude qui les a lancés.** Quand Claude Code se fermait sans refermer proprement la connexion, son serveur `DockPad.exe --mcp` restait en mémoire, environ 20 Mo chacun : des dizaines pouvaient s'accumuler au fil des jours. Chaque serveur surveille maintenant le programme qui l'a lancé et s'arrête à sa disparition.
+
 ## [1.35.0] — 2026-11-13
 
 ### Nouveautés
