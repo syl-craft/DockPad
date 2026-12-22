@@ -65,5 +65,7 @@ d’une tuile garde la priorité pour son annulation et sa navigation, et suspen
 En mode processus, `SwitchToProcess` ignore les processus sans fenêtre principale avant WMI,
 puis compare les paramètres sans tenir compte de la casse. Une fenêtre correspondante arrête
 la recherche ; sans fenêtre correspondante, le lancement reste possible. Le mode titre énumère
-les fenêtres visibles. Une configuration de bascule absente ou un refus de `SetForegroundWindow`
-remonte comme erreur ; aucun retour silencieux ne signale alors un succès.
+les fenêtres visibles. Une configuration de bascule absente remonte comme erreur. Un refus de
+`SetForegroundWindow` n'est **qu'un avertissement journalisé** : Windows le renvoie chaque fois que
+DockPad n'a pas le premier plan, donc à chaque touche du Stream Dock, et la fenêtre visée clignote
+alors dans la barre des tâches. En faire une erreur ouvrirait un dialogue à chaque appui.

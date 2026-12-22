@@ -119,8 +119,10 @@ public static class ProcessSwitchService
     {
         if (hWnd == IntPtr.Zero) return;
         if (IsIconic(hWnd)) ShowWindow(hWnd, 9); // SW_RESTORE
+        // Windows refuse le premier plan quand DockPad ne l'a pas, depuis le Stream Dock surtout : la
+        // fenêtre clignote alors dans la barre des tâches. Un dialogue à chaque touche serait pire.
         if (!SetForegroundWindow(hWnd))
-            throw new InvalidOperationException(Localization.Loc.T("Quick_ActivationFailed"));
+            LogService.Warn("Bascule vers un processus : Windows a refusé le premier plan.");
     }
 
     // ── P/Invoke ──────────────────────────────────────────────────────────────

@@ -2209,7 +2209,4 @@ Cette action est irréversible.</value>
   <data name="Quick_NoProcessSwitch" xml:space="preserve">
     <value>La configuration de bascule vers le processus est absente.</value>
   </data>
-  <data name="Quick_ActivationFailed" xml:space="preserve">
-    <value>Windows n’a pas pu mettre l’application au premier plan.</value>
-  </data>
 </root>
