@@ -2203,4 +2203,13 @@ Cette action est irréversible.</value>
   <data name="UsageHover_Stale" xml:space="preserve">
     <value>Relevé du {0:ddd d MMM HH\hmm} : peut sous-estimer</value>
   </data>
+  <data name="Quick_LaunchPending" xml:space="preserve">
+    <value>Lancement de {0}…</value>
+  </data>
+  <data name="Quick_LaunchFailed" xml:space="preserve">
+    <value>Impossible de lancer {0} : {1}</value>
+  </data>
+  <data name="Quick_NoProcessSwitch" xml:space="preserve">
+    <value>La configuration de bascule vers le processus est absente.</value>
+  </data>
 </root>

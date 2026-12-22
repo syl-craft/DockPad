@@ -17,29 +17,55 @@ public static class ProcessSwitchService
             return;
         }
 
-        // ── Par nom de processus (comportement existant) ──────────────────────
         string procName = Path.GetFileNameWithoutExtension(config.ProcessName);
-        var procs = Process.GetProcessesByName(procName);
-
-        foreach (var proc in procs)
+        var window = FindProcessWindow(ProcessWindows(procName), config.Parameters);
+        if (window != IntPtr.Zero)
         {
-            try
-            {
-                string? cmdLine = GetCommandLine(proc.Id);
-                if (cmdLine != null &&
-                    (string.IsNullOrWhiteSpace(config.Parameters) ||
-                     cmdLine.Contains(config.Parameters, StringComparison.OrdinalIgnoreCase)))
-                {
-                    BringToFront(proc.MainWindowHandle);
-                    return;
-                }
-            }
-            catch { }
+            BringToFront(window);
+            return;
         }
 
-        // Process non trouvé → lancer
         Process.Start(new ProcessStartInfo(config.Executable, config.Parameters)
             { UseShellExecute = true });
+    }
+
+    internal static IntPtr FindProcessWindow(IEnumerable<(IntPtr Handle, string? CommandLine)> windows, string parameters)
+    {
+        foreach (var window in windows)
+        {
+            if (window.Handle == IntPtr.Zero) continue;
+            if (window.CommandLine == null) continue;
+            bool matchesParameters = string.IsNullOrWhiteSpace(parameters)
+                || window.CommandLine.Contains(parameters, StringComparison.OrdinalIgnoreCase);
+            if (matchesParameters) return window.Handle;
+        }
+        return IntPtr.Zero;
+    }
+
+    private static IEnumerable<(IntPtr Handle, string? CommandLine)> ProcessWindows(string processName)
+    {
+        var processes = Process.GetProcessesByName(processName);
+        try
+        {
+            foreach (var proc in processes)
+            {
+                IntPtr handle;
+                string? commandLine;
+                try
+                {
+                    handle = proc.MainWindowHandle;
+                    if (handle == IntPtr.Zero) continue;
+                    commandLine = GetCommandLine(proc.Id);
+                }
+                // Un processus peut disparaître ou refuser la lecture entre l'énumération et WMI.
+                catch { continue; }
+                yield return (handle, commandLine);
+            }
+        }
+        finally
+        {
+            foreach (var proc in processes) proc.Dispose();
+        }
     }
 
     // ── Recherche par titre de fenêtre ────────────────────────────────────────
@@ -93,7 +119,10 @@ public static class ProcessSwitchService
     {
         if (hWnd == IntPtr.Zero) return;
         if (IsIconic(hWnd)) ShowWindow(hWnd, 9); // SW_RESTORE
-        SetForegroundWindow(hWnd);
+        // Windows refuse le premier plan quand DockPad ne l'a pas, depuis le Stream Dock surtout : la
+        // fenêtre clignote alors dans la barre des tâches. Un dialogue à chaque touche serait pire.
+        if (!SetForegroundWindow(hWnd))
+            LogService.Warn("Bascule vers un processus : Windows a refusé le premier plan.");
     }
 
     // ── P/Invoke ──────────────────────────────────────────────────────────────
