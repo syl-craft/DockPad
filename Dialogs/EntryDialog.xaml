@@ -70,8 +70,8 @@
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="TxtCommand" Grid.Column="0"
                          ToolTip="{loc:T Entry_Command_Tip}"/>
-                <Button Grid.Column="1" Content="..." Width="36" Margin="6,0,0,0"
-                        Style="{StaticResource SecondaryButton}"
+                <Button Grid.Column="1" Margin="6,0,0,0" Style="{StaticResource BrowseButton}"
+                        ToolTip="{loc:T Common_Browse}" AutomationProperties.Name="{loc:T Common_Browse}"
                         Click="BrowseCommand_Click"/>
             </Grid>
             <TextBlock Text='Utilisez &quot;%1&quot; pour passer le fichier/dossier sélectionné en argument.'
@@ -87,8 +87,8 @@
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="TxtIconPath" Grid.Column="0"
                          ToolTip="{loc:T Entry_Icon_Tip}"/>
-                <Button Grid.Column="1" Content="..." Width="36" Margin="6,0,0,0"
-                        Style="{StaticResource SecondaryButton}"
+                <Button Grid.Column="1" Margin="6,0,0,0" Style="{StaticResource BrowseButton}"
+                        ToolTip="{loc:T Common_Browse}" AutomationProperties.Name="{loc:T Common_Browse}"
                         Click="BrowseIcon_Click"/>
                 <Border Grid.Column="2" Width="36" Height="36" Margin="6,0,0,0"
                         BorderBrush="{DynamicResource Brush.BorderStrong}" BorderThickness="1" CornerRadius="4"
