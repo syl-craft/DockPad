@@ -318,7 +318,8 @@ public class SecretBoundaryGuardTests
     private static IEnumerable<string> AppFilesOutsideSecrets()
     {
         var root = RepoRoot();
-        string[] skipped = ["Secrets", "DockPad.Tests", "tools", "bin", "obj", ".git", "docs"];
+        // release/ porte les copies du code fabriquées par chaque publication, Secrets/ compris.
+        string[] skipped = ["Secrets", "DockPad.Tests", "tools", "bin", "obj", ".git", "docs", "release"];
 
         foreach (var file in Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories))
         {
