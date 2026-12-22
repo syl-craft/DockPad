@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.35.2] — 2026-12-22
+
+### Corrections
+
+- **Lancer depuis la recherche marche à tous les coups.** Après une recherche, Entrée, le clic ou le double-clic sur un résultat ne lançaient parfois rien : le clic fermait la liste avant le lancement, et Entrée était ignorée quand la liste était fermée ou qu'aucune ligne n'était sélectionnée. Entrée lance maintenant le résultat sélectionné, ou le premier, et un clic lance la ligne touchée.
+- **Un bandeau confirme chaque lancement.** « Lancement de {nom}… » s'affiche en haut de la grille pendant le démarrage ; en cas d'échec, il passe en rouge avec la raison. Un second lancement est ignoré tant que le premier n'a pas rendu la main.
+- **Le bouton Parcourir est visible.** Dans les fenêtres de création de tuile et d'entrée du menu contextuel, le bouton « … » se réduisait à un point sans bord : il est maintenant encadré, lisible et porte l'infobulle « Parcourir… ».
+
 ## [1.35.1] — 2026-12-21
 
 ### Corrections
