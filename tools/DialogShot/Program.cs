@@ -152,6 +152,13 @@ internal static class Program
                 Name = "Demo", Type = DockPad.Models.ShortcutType.OpenTerminal, Command = @"C:\dev\Demo",
                 Terminal = new DockPad.Models.TerminalConfig { StartingDirectory = @"C:\dev\Demo", RunCommand = "claude", TabColor = "#E37400" },
             }),
+            // Analyse de la création de tuile : une fenêtre neuve par type, telle qu'à l'ouverture.
+            "new-command" => NewShortcutWindow(ShortcutType.RunCommand),
+            "new-folder" => NewShortcutWindow(ShortcutType.OpenFolder),
+            "new-url" => NewShortcutWindow(ShortcutType.OpenUrl),
+            "new-terminal" => NewShortcutWindow(ShortcutType.OpenTerminal),
+            "new-process" => NewShortcutWindow(ShortcutType.SwitchToProcess),
+            "new-process-title" => NewShortcutWindow(ShortcutType.SwitchToProcess, byTitle: true),
             "entry" => new EntryDialog(),
             // La fenetre d'injection traverse quatre etats, dont deux valent une relecture : la
             // saisie du mot de passe et le compte-rendu d'echec. On les pose par reflexion, comme
@@ -463,6 +470,21 @@ internal static class Program
 
     /// <summary>Basculer le theme APRES construction, comme le fait l'utilisateur.</summary>
     private static bool _switchAfterBuild;
+
+    private static ShortcutDialog NewShortcutWindow(ShortcutType type, bool byTitle = false)
+    {
+        var dialog = new ShortcutDialog();
+        var types = (System.Windows.Controls.ComboBox)dialog.FindName("CmbType");
+        types.SelectedItem = types.Items.OfType<System.Windows.Controls.ComboBoxItem>()
+            .Where(item => Equals(item.Tag, type.ToString())).Single();
+        if (byTitle)
+        {
+            var modes = (System.Windows.Controls.ComboBox)dialog.FindName("CmbPsSearchMode");
+            modes.SelectedItem = modes.Items.OfType<System.Windows.Controls.ComboBoxItem>()
+                .Where(item => Equals(item.Tag, "ByWindowTitle")).Single();
+        }
+        return dialog;
+    }
 
     private static ShortcutDialog FolderShortcutWindow()
     {

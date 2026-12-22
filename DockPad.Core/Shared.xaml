@@ -72,6 +72,20 @@
         </Style>
 
         <!--
+            Bouton « … » posé à droite d'un champ de chemin. SecondaryButton y mettait 16 px de
+            marge de chaque côté dans 36 px de large : les points étaient rognés en un seul, et le
+            fond, celui de la fenêtre, effaçait le bouton. Bordure et marge nulle le rendent visible.
+        -->
+        <Style x:Key="BrowseButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.BorderStrong}"/>
+            <Setter Property="Content" Value="…"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <!--
             Onglet plat, soulignement bleu sur l'actif : le langage visuel des fenêtres à
             onglets du projet. Il vivait en double, recopié mot pour mot dans McpConfigDialog
             et BrowserConfigDialog ; la fenêtre d'Options en aurait fait une troisième copie.

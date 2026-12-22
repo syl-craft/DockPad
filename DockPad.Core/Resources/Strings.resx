@@ -149,6 +149,9 @@ The associated domain rules will be deleted as well.</value>
   <data name="Common_Apply" xml:space="preserve">
     <value>✔ Apply</value>
   </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
