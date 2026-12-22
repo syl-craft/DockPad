@@ -69,8 +69,9 @@ public static class ShortcutLauncher
     {
         if (entry.Type == ShortcutType.SwitchToProcess)
         {
-            if (entry.ProcessSwitch is { } switchConfig)
-                ProcessSwitchService.SwitchOrLaunch(switchConfig);
+            var switchConfig = entry.ProcessSwitch
+                ?? throw new InvalidOperationException(Localization.Loc.T("Quick_NoProcessSwitch"));
+            ProcessSwitchService.SwitchOrLaunch(switchConfig);
             return;
         }
 

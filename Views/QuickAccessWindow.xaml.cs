@@ -40,6 +40,8 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     /// </summary>
     private readonly TileModeState _mode = new();
     private readonly FolderMenuCache _folderMenu = new();
+    public ShortcutLaunchState Launch { get; } = new();
+    private readonly Func<ShortcutEntry, Task> _launch;
 
     /// <summary>Les deux fichiers de la grille affichée — tout passe par là, lecture et écriture.</summary>
     private TileFiles Files => TileStore.FilesFor(_mode.Target);
@@ -123,9 +125,10 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     /// ni les vrais fournisseurs ni le vrai processeur.
     /// </summary>
     public QuickAccessWindow(UsageViewModel usage, ISystemLoadMonitor loadMonitor, TimeProvider? time = null,
-        Mue.UpdateService? updates = null)
+        Mue.UpdateService? updates = null, Func<ShortcutEntry, Task>? launch = null)
     {
         _updates = updates;
+        _launch = launch ?? (entry => Task.Run(() => ShortcutLauncher.Launch(entry)));
         ShortcutPage = new ShortcutPageState(Dispatcher);
         InitializeComponent();
         Loaded += (_, _) => { _ = _folderMenu.RefreshAsync(); };
@@ -423,6 +426,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
     private void OnLanguageChanged(object? sender, EventArgs e)
     {
+        Launch.RefreshText();
         UpdateHotkeyDisplay();
         ApplyTileLock();
         ApplyTileMode();
@@ -594,7 +598,9 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     protected override void OnPreviewMouseDown(MouseButtonEventArgs e)
     {
         base.OnPreviewMouseDown(e);
-        if (SearchPopup.IsOpen && !IsDescendant(e.OriginalSource as DependencyObject, SearchBox))
+        var source = e.OriginalSource as DependencyObject;
+        bool isInsideSearch = IsDescendant(source, SearchBox) || IsDescendant(source, SearchResults);
+        if (SearchPopup.IsOpen && !isInsideSearch)
             SearchPopup.IsOpen = false;
     }
 
@@ -629,19 +635,15 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             return;
         }
 
-        // SONDE TEMPORAIRE — « Entree ne lance rien, de temps en temps ».
-        // Le gestionnaire de la zone de recherche ne s'execute que si le focus clavier y est.
-        // Quand il n'y est pas, la touche part ailleurs et RIEN ne le montre : ni exception, ni
-        // dialogue, ni trace. Ce point-ci, lui, voit Entree quel que soit l'element focalise, parce
-        // que la version tunnelante part de la racine. On note donc ou la touche est reellement
-        // allee ; l'absence de la ligne « Entree traitee » juste apres designera le maillon rompu.
-        if (e.Key == Key.Enter && SearchBox.Text.Length > 0)
-            LogService.Info(
-                $"Recherche : Entree recue — focus={Keyboard.FocusedElement?.GetType().Name ?? "aucun"}, " +
-                $"popup={SearchPopup.IsOpen}, resultats={SearchResults.Items.Count}, " +
-                $"selection={SearchResults.SelectedIndex}");
-
-        if (SearchBox.Text.Length > 0) return;
+        if (SearchBox.Text.Length > 0)
+        {
+            if (e.Key == Key.Enter)
+            {
+                e.Handled = true;
+                if (!e.IsRepeat) ExecuteSelectedSearchResult();
+            }
+            return;
+        }
 
         // Premier trigger seul → overlay gauche
         if (IsAloneModifier(e, _triggerFirst) && _hintIsCtrl != true)
@@ -1273,14 +1275,10 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         ExecuteEntry(entry);
     }
 
-    /// <summary>
-    /// Lance une tuile. La décision de ce qui s'exécute appartient à <see cref="ShortcutLauncher"/> ;
-    /// il ne reste ici que ce qui est du ressort d'une fenêtre : montrer l'erreur.
-    /// </summary>
     private void ExecuteEntry(ShortcutEntry entry)
     {
         if (entry.IsGroup) { OpenGroupLauncher(entry); return; }
-        LaunchEntry(entry, owner: this);
+        LaunchEntry(entry);
     }
 
     public void RunFromDock(ShortcutEntry entry)
@@ -1295,20 +1293,23 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             LogService.Info("Groupe ignoré lors du lancement depuis le Stream Dock.");
             return;
         }
-        LaunchEntry(entry, owner: IsVisible && WindowState != WindowState.Minimized ? this : null);
+        LaunchEntry(entry);
     }
 
-    private static void LaunchEntry(ShortcutEntry entry, Window? owner)
+    private async void LaunchEntry(ShortcutEntry entry)
     {
-        try
-        {
-            ShortcutLauncher.Launch(entry);
-        }
-        catch (Exception ex)
-        {
-            LogService.Error(ex, $"Exécution du raccourci « {entry.Name} » ({entry.Type})");
-            AppDialog.Error(Loc.F("Quick_RunError", ex.Message), owner: owner);
-        }
+        bool succeeded = await Launch.RunAsync(entry, LaunchWithFeedbackAsync);
+        bool isWindowAvailable = IsVisible && WindowState != WindowState.Minimized;
+        bool needsDialog = !succeeded && !isWindowAvailable;
+        if (needsDialog && Launch.Error is { } error)
+            AppDialog.Error(Loc.F("Quick_RunError", error.Message));
+    }
+
+    private async Task LaunchWithFeedbackAsync(ShortcutEntry entry)
+    {
+        // Rendre le feedback avant le shell/WMI ; la durée minimale rend aussi les lancements rapides perceptibles.
+        await Dispatcher.Yield(DispatcherPriority.Background);
+        await Task.WhenAll(_launch(entry), Task.Delay(TimeSpan.FromMilliseconds(200)));
     }
 
     private static string TypeLabel(ShortcutType t) => t switch
@@ -1711,6 +1712,13 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
     // ── Recherche ────────────────────────────────────────────────────────────
 
+    private void ExecuteSelectedSearchResult()
+    {
+        int index = Math.Max(SearchResults.SelectedIndex, 0);
+        if (SearchResults.Items.Count <= index) return;
+        if (SearchResults.Items[index] is SearchResultItem result) ExecuteSearchResult(result);
+    }
+
     private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
     {
         // La regle de filtrage vit dans ShortcutSearch ; la vue ne fait que charger les icones et
@@ -1721,6 +1729,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             .ToList();
 
         SearchResults.ItemsSource = results;
+        SearchResults.SelectedIndex = results.Count > 0 ? 0 : -1;
         SearchPopup.IsOpen = results.Count > 0;
     }
 
@@ -1731,13 +1740,6 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             case Key.Down when SearchPopup.IsOpen && SearchResults.Items.Count > 0:
                 SearchResults.SelectedIndex = 0;
                 (SearchResults.ItemContainerGenerator.ContainerFromIndex(0) as ListBoxItem)?.Focus();
-                e.Handled = true;
-                break;
-            case Key.Enter when SearchPopup.IsOpen:
-                int idx = SearchResults.SelectedIndex >= 0 ? SearchResults.SelectedIndex : 0;
-                LogService.Info($"Recherche : Entree traitee — index={idx}, resultats={SearchResults.Items.Count}");
-                if (SearchResults.Items.Count > 0 && SearchResults.Items[idx] is SearchResultItem hit)
-                    ExecuteSearchResult(hit);
                 e.Handled = true;
                 break;
             case Key.Escape:
@@ -1751,10 +1753,6 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     {
         switch (e.Key)
         {
-            case Key.Enter when SearchResults.SelectedItem is SearchResultItem item:
-                ExecuteSearchResult(item);
-                e.Handled = true;
-                break;
             case Key.Escape:
                 SearchBox.Focus();
                 SearchBox.SelectAll();
@@ -1780,12 +1778,15 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
     private void SearchResults_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
     {
-        if (SearchResults.SelectedItem is SearchResultItem item)
-            ExecuteSearchResult(item);
+        var row = ItemsControl.ContainerFromElement(SearchResults, e.OriginalSource as DependencyObject) as ListBoxItem;
+        if (row?.Content is not SearchResultItem item) return;
+        e.Handled = true;
+        ExecuteSearchResult(item);
     }
 
     private void ExecuteSearchResult(SearchResultItem result)
     {
+        if (Launch.IsRunning) return;
         ClearSearch();
         ExecuteEntry(result.Entry);
     }

@@ -549,6 +549,38 @@
         <views:UsagePanel x:Name="UsageBanner" Grid.Row="2"
                           HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
+        <Border Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center"
+                MaxWidth="650" Margin="20,0" Padding="10,4" CornerRadius="4"
+                SnapsToDevicePixels="True" UseLayoutRounding="True">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Setter Property="Background" Value="{DynamicResource Brush.AccentSoft}"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Launch.HasFeedback}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Launch.HasError}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource Brush.DangerSurface}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <TextBlock x:Name="LaunchStatus" Text="{Binding Launch.Status}" TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding Launch.Status}" AutomationProperties.LiveSetting="Polite">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.AccentText}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Launch.HasError}" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Border>
+
         <!-- Barre de pagination -->
         <Border Grid.Row="3" Background="{DynamicResource Brush.SurfaceCard}" Padding="12,10"
                 BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0">

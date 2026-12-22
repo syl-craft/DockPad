@@ -2200,4 +2200,16 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
   <data name="UsageHover_Stale" xml:space="preserve">
     <value>R3l3v3 du {0:ddd d MMM HH\hmm} : p3ut 50u5-35t1m3r</value>
   </data>
+  <data name="Quick_LaunchPending" xml:space="preserve">
+    <value>L4nc3m3nt d3 {0}…</value>
+  </data>
+  <data name="Quick_LaunchFailed" xml:space="preserve">
+    <value>1mp0551bl3 d3 l4nc3r {0} : {1}</value>
+  </data>
+  <data name="Quick_NoProcessSwitch" xml:space="preserve">
+    <value>L4 c0nf1gur4t10n d3 b45cul3 v3r5 l3 pr0c355u5 35t 4b53nt3.</value>
+  </data>
+  <data name="Quick_ActivationFailed" xml:space="preserve">
+    <value>W1nd0w5 n’4 p45 pu m3ttr3 l’4ppl1c4t10n 4u pr3m13r pl4n.</value>
+  </data>
 </root>
