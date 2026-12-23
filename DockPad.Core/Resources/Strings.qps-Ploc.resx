@@ -2260,4 +2260,8 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
   <data name="Creation_ColorGray" xml:space="preserve"><value>Gr15</value></data>
   <data name="Creation_ColorNavy" xml:space="preserve"><value>M4r1n3</value></data>
 <data name="Creation_ColorBlue" xml:space="preserve"><value>Bl3u</value></data>
+<data name="Grid_Shortcuts" xml:space="preserve"><value>R4cc0urc15</value></data>
+<data name="Grid_Favorites" xml:space="preserve"><value>F4v0r15</value></data>
+<data name="Grid_SearchShortcuts" xml:space="preserve"><value>R3ch3rch3r d4n5 l35 r4cc0urc15</value></data>
+<data name="Grid_SearchFavorites" xml:space="preserve"><value>R3ch3rch3r d4n5 l35 f4v0r15</value></data>
 </root>

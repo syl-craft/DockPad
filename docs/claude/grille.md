@@ -11,3 +11,11 @@ les faits d’existence étant fournis par l’appelant. Les sites sans protocol
 
 Captures : `DialogShot tile-new|tile-folder|tile-error fr <png>`, avec `DOCKPAD_SHOT_THEME=dark`
 pour le thème sombre. L’hôte de capture utilise son profil temporaire et ne lance pas DockPad.
+
+## Bascule Raccourcis / Favoris
+
+Les deux modes restent visibles dans la barre d’outils. Chaque bouton sélectionne son mode ; la
+commande de bascule et ses raccourcis historiques gardent leur fonctionnement. La pastille glisse
+en 220 ms si Windows autorise les animations ; l’étoile pleine devient dorée dans Favoris. Le champ
+de recherche annonce et affiche le mode filtré. Changer de mode vide la recherche et conserve les
+numéros de page propres à chaque grille.

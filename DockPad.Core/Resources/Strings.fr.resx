@@ -2260,4 +2260,8 @@ Cette action est irréversible.</value>
   <data name="Creation_ColorGray" xml:space="preserve"><value>Gris</value></data>
   <data name="Creation_ColorNavy" xml:space="preserve"><value>Marine</value></data>
 <data name="Creation_ColorBlue" xml:space="preserve"><value>Bleu</value></data>
+<data name="Grid_Shortcuts" xml:space="preserve"><value>Raccourcis</value></data>
+<data name="Grid_Favorites" xml:space="preserve"><value>Favoris</value></data>
+<data name="Grid_SearchShortcuts" xml:space="preserve"><value>Rechercher dans les raccourcis</value></data>
+<data name="Grid_SearchFavorites" xml:space="preserve"><value>Rechercher dans les favoris</value></data>
 </root>

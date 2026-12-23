@@ -410,11 +410,14 @@
                      couleur de mise au point restee en place — invisible en theme clair, la barre
                      de recherche la recouvrant, mais elle reapparaissait dans les angles arrondis
                      en theme sombre. -->
-                <Grid Grid.Column="1" Margin="150,0" VerticalAlignment="Stretch" Background="Transparent">
+                <Grid Grid.Column="1" Margin="20,0" VerticalAlignment="Stretch" Background="Transparent">
                     <TextBox x:Name="SearchBox" AutomationProperties.Name="{loc:T Quick_Search}"
                              Style="{StaticResource SearchTextBox}"
                              TextChanged="SearchBox_TextChanged"
                              PreviewKeyDown="SearchBox_PreviewKeyDown"/>
+                    <TextBlock x:Name="SearchPlaceholder" IsHitTestVisible="False" Margin="8,0" VerticalAlignment="Center" Foreground="{DynamicResource Brush.TextSubtle}" FontSize="12">
+                     <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+                    </TextBlock>
                     <Popup x:Name="SearchPopup"
                            PlacementTarget="{Binding ElementName=SearchBox}"
                            Placement="Bottom"
@@ -479,11 +482,15 @@
                          recherche comprise, se décale à chaque bascule.
                          Pas de {loc:T} sur ToolTip : l'affectation en code est une valeur locale,
                          elle remplacerait la liaison dès l'initialisation. -->
-                    <Button x:Name="TileModeButton" Content="▦"
-                            Style="{StaticResource SecondaryButton}"
-                            FontFamily="Segoe UI Symbol, Segoe UI Emoji, Segoe UI"
-                            Padding="10,6" Margin="0,0,8,0" MinWidth="40"
-                            Command="{Binding Commands.ToggleTileMode}"/>
+                    <Border x:Name="ModeTrack" Background="{DynamicResource Brush.SurfaceMuted}" CornerRadius="8" Padding="3" Margin="0,0,8,0" SnapsToDevicePixels="True" UseLayoutRounding="True">
+                     <Grid>
+                      <Border x:Name="ModePill" Width="116" HorizontalAlignment="Left" CornerRadius="6" Background="{DynamicResource Brush.SurfaceCard}" SnapsToDevicePixels="True" UseLayoutRounding="True"><Border.RenderTransform><TranslateTransform x:Name="ModeTransform"/></Border.RenderTransform></Border>
+                      <StackPanel Orientation="Horizontal">
+                       <Button x:Name="ShortcutsModeButton" Width="116" Height="30" Background="Transparent" BorderThickness="0" Padding="4" Style="{StaticResource SecondaryButton}" Command="{Binding ShortcutsModeCommand}"><StackPanel Orientation="Horizontal"><TextBlock Text="▦" Margin="0,0,6,0"/><TextBlock Text="{loc:T Grid_Shortcuts}"/></StackPanel></Button>
+                       <Button x:Name="TileModeButton" Width="116" Height="30" Background="Transparent" BorderThickness="0" Padding="4" Style="{StaticResource SecondaryButton}" Command="{Binding FavoritesModeCommand}"><StackPanel Orientation="Horizontal"><TextBlock x:Name="FavoritesStar" Text="☆" Margin="0,0,6,0"/><TextBlock Text="{loc:T Grid_Favorites}"/></StackPanel></Button>
+                      </StackPanel>
+                     </Grid>
+                    </Border>
                     <Button x:Name="TileLockButton" Content="🔒"
                             Style="{StaticResource SecondaryButton}"
                             FontFamily="Segoe UI Symbol, Segoe UI Emoji, Segoe UI"

@@ -73,4 +73,6 @@
     <SolidColorBrush x:Key="Brush.CreationPink" Color="#E3008C"/>
     <SolidColorBrush x:Key="Brush.CreationGray" Color="#5D5A58"/>
     <SolidColorBrush x:Key="Brush.CreationNavy" Color="#004E8C"/>
+<SolidColorBrush x:Key="Brush.FavoriteGold" Color="#E3B341"/>
+<SolidColorBrush x:Key="Brush.FavoriteText" Color="#B8860B"/>
 </ResourceDictionary>

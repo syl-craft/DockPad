@@ -501,13 +501,26 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     /// </remarks>
     private void ApplyTileMode()
     {
-        TileModeButton.Content = _mode.Glyph;
-        TileModeButton.ToolTip = _mode.Tooltip;
-        System.Windows.Automation.AutomationProperties.SetName(TileModeButton, _mode.Tooltip);
-        // Sur les favoris, le bouton passe en bleu accent : c'est un mode actif, il doit se voir
-        // depuis l'autre bout de la fenêtre — comme le verrou ouvert.
-        TileModeButton.Style = (Style)FindResource(_mode.IsFavorites ? "PrimaryButton" : "SecondaryButton");
+        var favorites = _mode.IsFavorites;
+        var destination = favorites ? 116d : 0d;
+        if (SystemParameters.ClientAreaAnimation && IsLoaded)
+            ModeTransform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(destination, TimeSpan.FromMilliseconds(220)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
+        else { ModeTransform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, null); ModeTransform.X = destination; }
+        FavoritesStar.Text = favorites ? "★" : "☆";
+        FavoritesStar.SetResourceReference(TextBlock.ForegroundProperty, favorites ? "Brush.FavoriteGold" : "Brush.TextSubtle");
+        TileModeButton.FontWeight = favorites ? FontWeights.SemiBold : FontWeights.Normal;
+        ShortcutsModeButton.FontWeight = favorites ? FontWeights.Normal : FontWeights.SemiBold;
+        TileModeButton.SetResourceReference(Control.ForegroundProperty, favorites ? "Brush.FavoriteText" : "Brush.TextSubtle");
+        ShortcutsModeButton.SetResourceReference(Control.ForegroundProperty, favorites ? "Brush.TextSubtle" : "Brush.AccentText");
+        SearchPlaceholder.Text = Loc.T(favorites ? "Grid_SearchFavorites" : "Grid_SearchShortcuts");
+        System.Windows.Automation.AutomationProperties.SetName(SearchBox, SearchPlaceholder.Text);
+        System.Windows.Automation.AutomationProperties.SetName(TileModeButton, Loc.T("Grid_Favorites"));
+        System.Windows.Automation.AutomationProperties.SetName(ShortcutsModeButton, Loc.T("Grid_Shortcuts"));
     }
+
+    public System.Windows.Input.ICommand ShortcutsModeCommand => new RelayCommand(() => { if (_mode.IsFavorites) ToggleTileMode(); });
+    public System.Windows.Input.ICommand FavoritesModeCommand => new RelayCommand(() => { if (!_mode.IsFavorites) ToggleTileMode(); });
 
     public void ToggleTileMode()
     {

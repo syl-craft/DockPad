@@ -2260,4 +2260,8 @@ This cannot be undone.</value>
   <data name="Creation_ColorGray" xml:space="preserve"><value>Gray</value></data>
   <data name="Creation_ColorNavy" xml:space="preserve"><value>Navy</value></data>
 <data name="Creation_ColorBlue" xml:space="preserve"><value>Blue</value></data>
+<data name="Grid_Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+<data name="Grid_Favorites" xml:space="preserve"><value>Favorites</value></data>
+<data name="Grid_SearchShortcuts" xml:space="preserve"><value>Search shortcuts</value></data>
+<data name="Grid_SearchFavorites" xml:space="preserve"><value>Search favorites</value></data>
 </root>
