@@ -151,6 +151,12 @@ internal static class Program
             "terminals" => TerminalsWindow(),
             // Trois fenetres n'avaient aucune couverture de capture : celles d'ajout/modification
             // d'une tuile et d'une entree de registre. Un defaut de couleur y serait passe inapercu.
+            "tile-new" => new NewTileDialog(readClipboard: false, allowNetworkPreview: false),
+            "tile-folder" => new NewTileDialog(source: @"C:\Projets\Atlas", directoryExists: _ => true, readClipboard: false, allowNetworkPreview: false),
+            "tile-error" => NewTileError(),
+            "tile-url" => NewTileVariant(ShortcutType.OpenUrl),
+            "tile-terminal" => NewTileVariant(ShortcutType.OpenTerminal),
+            "tile-switch" => NewTileVariant(ShortcutType.SwitchToProcess),
             "shortcut" => new ShortcutDialog(row: 0, col: 0),
             "shortcut-folder" => FolderShortcutWindow(),
             // Tuile Terminal : le terminal n'est plus choisi ici, il vient des Options.
@@ -193,6 +199,41 @@ internal static class Program
     /// <summary>
     /// La fenetre Usage IA sur une config donnee, ecrite dans le profil de fixture et jamais dans celui de l'utilisateur.
     /// </summary>
+    private static Window NewTileError()
+    {
+        var window = new NewTileDialog(source: @"C:\Projets\Atlas-ancien", directoryExists: _ => false, readClipboard: false, allowNetworkPreview: false);
+        typeof(NewTileDialog).GetField("_showError", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(window, true);
+        typeof(NewTileDialog).GetMethod("Refresh", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(window, null);
+        return window;
+    }
+
+    private static Window NewTileVariant(ShortcutType type)
+    {
+        var window = new NewTileDialog(source: type == ShortcutType.OpenUrl ? "https://github.com/syl-craft/DockPad" : "",
+            directoryExists: _ => true, readClipboard: false, allowNetworkPreview: false);
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        if (type == ShortcutType.OpenUrl)
+            ((System.Windows.Controls.Expander)window.FindName("Customize")).IsExpanded = true;
+        else
+        {
+            typeof(NewTileDialog).GetField("_manual", flags)!.SetValue(window, type);
+            if (type == ShortcutType.OpenTerminal)
+                ((System.Windows.Controls.TextBox)window.FindName("TerminalDirectory")).Text = @"C:\Projets\Atlas";
+            else
+            {
+                var choiceType = typeof(NewTileDialog).GetNestedType("WindowChoice", System.Reflection.BindingFlags.NonPublic)!;
+                var choices = Array.CreateInstance(choiceType, 3);
+                var titles = new[] { "Spotify Premium", "Boîte de réception — Outlook", "Atlas — Figma" };
+                for (int i = 0; i < titles.Length; i++)
+                    choices.SetValue(Activator.CreateInstance(choiceType, titles[i], @"C:\Demo\demo.exe", "demo", null), i);
+                var list = (System.Windows.Controls.ListBox)window.FindName("OpenWindows");
+                list.ItemsSource = choices; list.SelectedIndex = 0;
+            }
+        }
+        typeof(NewTileDialog).GetMethod("Refresh", flags)!.Invoke(window, null);
+        return window;
+    }
+
     private static Window UsageConfigWindow(UsagePlacement placement, SideStripStyle style = SideStripStyle.Columns,
                                             bool enabled = true)
     {
@@ -439,6 +480,7 @@ internal static class Program
             ("PresetsDialog", () => new PresetsDialog()),
             ("McpConfigDialog", () => new McpConfigDialog()),
             ("ShortcutDialog", () => new ShortcutDialog(row: 0, col: 0)),
+            ("NewTileDialog", () => new NewTileDialog(readClipboard: false, allowNetworkPreview: false)),
             ("EntryDialog", () => new EntryDialog()),
             ("UsageConfigDialog", () => new UsageConfigDialog()),
             ("BrowserConfigDialog", () => new BrowserConfigDialog()),

@@ -79,6 +79,7 @@ public partial class PresetsDialog : Window
                     Target = preset.Target
                 });
                 InstalledCount++;
+                DiscoveryService.Complete("O10");
             }
             catch (Exception ex)
             {

@@ -75,4 +75,16 @@
     <SolidColorBrush x:Key="Brush.Footer" Color="#FAFAFA"/>   <!-- pied de la fenetre animee -->
     <SolidColorBrush x:Key="Brush.ActionForeground" Color="#FFFFFF"/>   <!-- texte sur le bouton accent -->
     <SolidColorBrush x:Key="Brush.DangerForeground" Color="#FFFFFF"/>   <!-- texte sur le bouton danger -->
+    <SolidColorBrush x:Key="Brush.CreationFolder" Color="#C27C0E"/>
+    <SolidColorBrush x:Key="Brush.CreationWeb" Color="#2E8540"/>
+    <SolidColorBrush x:Key="Brush.CreationTerminal" Color="#8764B8"/>
+    <SolidColorBrush x:Key="Brush.CreationSwitch" Color="#C4314B"/>
+    <SolidColorBrush x:Key="Brush.CreationTeal" Color="#038387"/>
+    <SolidColorBrush x:Key="Brush.CreationOrange" Color="#CA5010"/>
+    <SolidColorBrush x:Key="Brush.CreationPink" Color="#E3008C"/>
+    <SolidColorBrush x:Key="Brush.CreationGray" Color="#5D5A58"/>
+    <SolidColorBrush x:Key="Brush.CreationNavy" Color="#004E8C"/>
+<SolidColorBrush x:Key="Brush.FavoriteGold" Color="#E3B341"/>
+<SolidColorBrush x:Key="Brush.FavoriteText" Color="#B8860B"/>
+<SolidColorBrush x:Key="Brush.ModeTrack" Color="#E3E3E3"/>
 </ResourceDictionary>

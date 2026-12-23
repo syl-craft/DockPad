@@ -45,6 +45,7 @@ public static class McpDispatcher
             var result = Execute(tool, args);
             McpLogService.Add(tool, summary,
                 result.Ok ? McpLogStatus.Success : McpLogStatus.Error, result.Error);
+            if (result.Ok) DiscoveryService.Complete("O12");
             if (result.Ok && !ReadTools.Contains(tool)) RaiseMutated();
             return Serialize(result);
         }

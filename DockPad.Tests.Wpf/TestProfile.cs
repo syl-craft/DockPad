@@ -20,6 +20,7 @@ internal static class TestProfile
     {
         Directory.CreateDirectory(Root);
         Environment.SetEnvironmentVariable(AppPaths.OverrideVariable, Root);
+        AppSettingsService.Save(new DockPad.Models.AppSettings { Discovery = new DockPad.Models.DiscoveryProgress { Dismissed = true } });
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {
             try { Directory.Delete(Root, recursive: true); }

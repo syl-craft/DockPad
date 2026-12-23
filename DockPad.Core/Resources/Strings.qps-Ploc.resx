@@ -382,10 +382,10 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>D05513r5</value>
   </data>
   <data name="Entry_Title_Edit" xml:space="preserve">
-    <value>M0d1f13r l3 r4cc0urc1</value>
+    <value>M0d1f13r l’3ntr33 du m3nu W1nd0w5</value>
   </data>
   <data name="Entry_Title_New" xml:space="preserve">
-    <value>N0uv34u r4cc0urc1</value>
+    <value>N0uv3ll3 3ntr33 du m3nu W1nd0w5</value>
   </data>
   <data name="Key_Delete" xml:space="preserve">
     <value>5uppr</value>
@@ -2398,4 +2398,78 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
   <data name="Install_StepChecked" xml:space="preserve">
     <value>Pr0gr4mm35 v3r1f135</value>
   </data>
+  <data name="Creation_Title" xml:space="preserve"><value>N0uv3ll3 tu1l3</value></data>
+  <data name="Creation_Source" xml:space="preserve"><value>C0ll3r un ch3m1n, un3 URL 0u un3 c0mm4nd3</value></data>
+  <data name="Creation_Create" xml:space="preserve"><value>Cr33r l4 tu1l3</value></data>
+  <data name="Creation_OtherType" xml:space="preserve"><value>← 4utr3 typ3</value></data>
+  <data name="Creation_ChooseType" xml:space="preserve"><value>0u ch0151r un typ3</value></data>
+  <data name="Creation_TypeLaunch" xml:space="preserve"><value>L4nc3r</value></data>
+  <data name="Creation_TypeFolder" xml:space="preserve"><value>D05513r</value></data>
+  <data name="Creation_TypeWeb" xml:space="preserve"><value>51t3 w3b</value></data>
+  <data name="Creation_TypeTerminal" xml:space="preserve"><value>T3rm1n4l</value></data>
+  <data name="Creation_TypeSwitch" xml:space="preserve"><value>B45cul3r</value></data>
+  <data name="Creation_HeadingLaunch" xml:space="preserve"><value>L4nc3r un pr0gr4mm3</value></data>
+  <data name="Creation_HeadingFolder" xml:space="preserve"><value>0uvr1r un d05513r</value></data>
+  <data name="Creation_HeadingWeb" xml:space="preserve"><value>0uvr1r un 51t3</value></data>
+  <data name="Creation_HeadingTerminal" xml:space="preserve"><value>0uvr1r un t3rm1n4l</value></data>
+  <data name="Creation_HeadingSwitch" xml:space="preserve"><value>B45cul3r v3r5 un3 4ppl1</value></data>
+  <data name="Creation_Intro" xml:space="preserve"><value>C0ll3z c3 qu3 l4 tu1l3 d01t 0uvr1r, 0u ch0151553z un typ3.</value></data>
+  <data name="Creation_Guessed" xml:space="preserve"><value>Typ3 d3v1n3 d’4pr35 v0tr3 541513.</value></data>
+  <data name="Creation_TerminalDirectory" xml:space="preserve"><value>D05513r d3 d3p4rt</value></data>
+  <data name="Creation_TerminalCommand" xml:space="preserve"><value>C0mm4nd3 4u d3m4rr4g3 · f4cult4t1f</value></data>
+  <data name="Creation_TerminalHelp" xml:space="preserve"><value>Un 0ngl3t d3 t3rm1n4l, 0uv3rt d4n5 l3 b0n d05513r.</value></data>
+  <data name="Creation_TerminalChoice" xml:space="preserve"><value>5’0uvr3 d4n5 {0} · ch4ng3r</value></data>
+  <data name="Creation_Window" xml:space="preserve"><value>F3n3tr3 4 r3tr0uv3r</value></data>
+  <data name="Creation_WindowHelp" xml:space="preserve"><value>Un 4ppu1 r4m3n3 l4 f3n3tr3 4u pr3m13r pl4n.</value></data>
+  <data name="Creation_Customize" xml:space="preserve"><value>P3r50nn4l153r · n0m, c0ul3ur, 1c0n3</value></data>
+  <data name="Creation_Name" xml:space="preserve"><value>N0m</value></data>
+  <data name="Creation_Color" xml:space="preserve"><value>C0ul3ur</value></data>
+  <data name="Creation_TabColor" xml:space="preserve"><value>C0ul3ur d3 l’0ngl3t</value></data>
+  <data name="Creation_OtherColor" xml:space="preserve"><value>4utr3 c0ul3ur…</value></data>
+  <data name="Creation_AutomaticIcon" xml:space="preserve"><value>1c0n3 4ut0m4t1qu3</value></data>
+  <data name="Creation_ChangeIcon" xml:space="preserve"><value>Ch4ng3r…</value></data>
+  <data name="Creation_Auto" xml:space="preserve"><value>4ut0m4t1qu3</value></data>
+  <data name="Creation_Advanced" xml:space="preserve"><value>4v4nc3…</value></data>
+  <data name="Creation_Paste" xml:space="preserve"><value>C0ll3r {0}</value></data>
+  <data name="Creation_Required" xml:space="preserve"><value>54151553z un ch3m1n, un3 URL 0u un3 c0mm4nd3.</value></data>
+  <data name="Creation_FolderMissing" xml:space="preserve"><value>C3 d05513r n’3x15t3 p45</value></data>
+  <data name="Creation_FileMissing" xml:space="preserve"><value>C3 f1ch13r n’3x15t3 p45</value></data>
+  <data name="Creation_InvalidUrl" xml:space="preserve"><value>4dr3553 1nv4l1d3</value></data>
+  <data name="Creation_SelectWindow" xml:space="preserve"><value>Ch0151553z un3 f3n3tr3 0uv3rt3.</value></data>
+  <data name="Creation_ColorFolder" xml:space="preserve"><value>4mbr3</value></data>
+  <data name="Creation_ColorWeb" xml:space="preserve"><value>V3rt</value></data>
+  <data name="Creation_ColorTerminal" xml:space="preserve"><value>V10l3t</value></data>
+  <data name="Creation_ColorSwitch" xml:space="preserve"><value>R0ug3</value></data>
+  <data name="Creation_ColorTeal" xml:space="preserve"><value>54rc3ll3</value></data>
+  <data name="Creation_ColorOrange" xml:space="preserve"><value>0r4ng3</value></data>
+  <data name="Creation_ColorPink" xml:space="preserve"><value>R053</value></data>
+  <data name="Creation_ColorGray" xml:space="preserve"><value>Gr15</value></data>
+  <data name="Creation_ColorNavy" xml:space="preserve"><value>M4r1n3</value></data>
+<data name="Creation_ColorBlue" xml:space="preserve"><value>Bl3u</value></data>
+<data name="Grid_Shortcuts" xml:space="preserve"><value>R4cc0urc15</value></data>
+<data name="Grid_Favorites" xml:space="preserve"><value>F4v0r15</value></data>
+<data name="Grid_SearchShortcuts" xml:space="preserve"><value>R3ch3rch3r d4n5 l35 r4cc0urc15</value></data>
+<data name="Grid_SearchFavorites" xml:space="preserve"><value>R3ch3rch3r d4n5 l35 f4v0r15</value></data>
+<data name="Grid_EmptyHint" xml:space="preserve"><value>Cl1qu3r 0u d3p053r</value></data>
+<data name="Grid_DropHint" xml:space="preserve"><value>D3p053r · {0}</value></data>
+<data name="Discovery_Title" xml:space="preserve"><value>D3c0uvr1r D0ckP4d</value></data>
+<data name="Discovery_Collapse" xml:space="preserve"><value>R3pl13r</value></data>
+<data name="Discovery_Show" xml:space="preserve"><value>M0ntr3r</value></data>
+<data name="Discovery_Hide" xml:space="preserve"><value>M45qu3r d3f1n1t1v3m3nt</value></data>
+<data name="Discovery_Complete" xml:space="preserve"><value>V0u5 c0nn41553z l’3553nt13l. L4 l15t3 r35t3 d4n5 ☰ › D3c0uvr1r D0ckP4d.</value></data>
+<data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>
+<data name="Discovery_Progress" xml:space="preserve"><value>D3c0uvr1r D0ckP4d · {0} / {1}</value></data>
+<data name="Discovery_O1" xml:space="preserve"><value>0uvr1r D0ckP4d 4u cl4v13r</value></data>
+<data name="Discovery_O2" xml:space="preserve"><value>Cr33r un3 tu1l3</value></data>
+<data name="Discovery_O3" xml:space="preserve"><value>D3p053r un d05513r</value></data>
+<data name="Discovery_O4" xml:space="preserve"><value>L4nc3r 4u cl4v13r</value></data>
+<data name="Discovery_O5" xml:space="preserve"><value>D3pl4c3r un3 tu1l3</value></data>
+<data name="Discovery_O6" xml:space="preserve"><value>4j0ut3r un3 p4g3</value></data>
+<data name="Discovery_O7" xml:space="preserve"><value>Gr0up3r d35 tu1l35</value></data>
+<data name="Discovery_O8" xml:space="preserve"><value>4j0ut3r un f4v0r1 w3b</value></data>
+<data name="Discovery_O9" xml:space="preserve"><value>Ch0151r 50n t3rm1n4l</value></data>
+<data name="Discovery_O10" xml:space="preserve"><value>4j0ut3r D0ckP4d 4u cl1c dr01t</value></data>
+<data name="Discovery_O11" xml:space="preserve"><value>5u1vr3 535 qu0t45 14</value></data>
+<data name="Discovery_O12" xml:space="preserve"><value>Br4nch3r Cl4ud3</value></data>
+<data name="Creation_WindowLaunchHelp" xml:space="preserve"><value>P45 0uv3rt3 ? D0ckP4d l4 l4nc3 4u pr3m13r 4ppu1.</value></data>
 </root>

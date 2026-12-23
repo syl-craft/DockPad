@@ -382,10 +382,10 @@ This cannot be undone.</value>
     <value>Folders</value>
   </data>
   <data name="Entry_Title_Edit" xml:space="preserve">
-    <value>Edit shortcut</value>
+    <value>Edit Windows menu entry</value>
   </data>
   <data name="Entry_Title_New" xml:space="preserve">
-    <value>New shortcut</value>
+    <value>New Windows menu entry</value>
   </data>
   <data name="Key_Delete" xml:space="preserve">
     <value>Del</value>
@@ -2398,4 +2398,78 @@ This cannot be undone.</value>
   <data name="Install_StepChecked" xml:space="preserve">
     <value>Programs checked</value>
   </data>
+  <data name="Creation_Title" xml:space="preserve"><value>New tile</value></data>
+  <data name="Creation_Source" xml:space="preserve"><value>Paste a path, URL or command</value></data>
+  <data name="Creation_Create" xml:space="preserve"><value>Create tile</value></data>
+  <data name="Creation_OtherType" xml:space="preserve"><value>← Other type</value></data>
+  <data name="Creation_ChooseType" xml:space="preserve"><value>Or choose a type</value></data>
+  <data name="Creation_TypeLaunch" xml:space="preserve"><value>Launch</value></data>
+  <data name="Creation_TypeFolder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Creation_TypeWeb" xml:space="preserve"><value>Website</value></data>
+  <data name="Creation_TypeTerminal" xml:space="preserve"><value>Terminal</value></data>
+  <data name="Creation_TypeSwitch" xml:space="preserve"><value>Switch</value></data>
+  <data name="Creation_HeadingLaunch" xml:space="preserve"><value>Launch a program</value></data>
+  <data name="Creation_HeadingFolder" xml:space="preserve"><value>Open a folder</value></data>
+  <data name="Creation_HeadingWeb" xml:space="preserve"><value>Open a website</value></data>
+  <data name="Creation_HeadingTerminal" xml:space="preserve"><value>Open a terminal</value></data>
+  <data name="Creation_HeadingSwitch" xml:space="preserve"><value>Switch to an app</value></data>
+  <data name="Creation_Intro" xml:space="preserve"><value>Paste what the tile should open, or choose a type.</value></data>
+  <data name="Creation_Guessed" xml:space="preserve"><value>Type detected from your input.</value></data>
+  <data name="Creation_TerminalDirectory" xml:space="preserve"><value>Starting directory</value></data>
+  <data name="Creation_TerminalCommand" xml:space="preserve"><value>Startup command · optional</value></data>
+  <data name="Creation_TerminalHelp" xml:space="preserve"><value>A terminal tab opened in the right folder.</value></data>
+  <data name="Creation_TerminalChoice" xml:space="preserve"><value>Opens in {0} · change</value></data>
+  <data name="Creation_Window" xml:space="preserve"><value>Window to find</value></data>
+  <data name="Creation_WindowHelp" xml:space="preserve"><value>One press brings the window to the front.</value></data>
+  <data name="Creation_Customize" xml:space="preserve"><value>Customize · name, color, icon</value></data>
+  <data name="Creation_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Creation_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Creation_TabColor" xml:space="preserve"><value>Tab color</value></data>
+  <data name="Creation_OtherColor" xml:space="preserve"><value>Other color…</value></data>
+  <data name="Creation_AutomaticIcon" xml:space="preserve"><value>Automatic icon</value></data>
+  <data name="Creation_ChangeIcon" xml:space="preserve"><value>Change…</value></data>
+  <data name="Creation_Auto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Creation_Advanced" xml:space="preserve"><value>Advanced…</value></data>
+  <data name="Creation_Paste" xml:space="preserve"><value>Paste {0}</value></data>
+  <data name="Creation_Required" xml:space="preserve"><value>Enter a path, URL or command.</value></data>
+  <data name="Creation_FolderMissing" xml:space="preserve"><value>This folder does not exist</value></data>
+  <data name="Creation_FileMissing" xml:space="preserve"><value>This file does not exist</value></data>
+  <data name="Creation_InvalidUrl" xml:space="preserve"><value>Invalid address</value></data>
+  <data name="Creation_SelectWindow" xml:space="preserve"><value>Choose an open window.</value></data>
+  <data name="Creation_ColorFolder" xml:space="preserve"><value>Amber</value></data>
+  <data name="Creation_ColorWeb" xml:space="preserve"><value>Green</value></data>
+  <data name="Creation_ColorTerminal" xml:space="preserve"><value>Purple</value></data>
+  <data name="Creation_ColorSwitch" xml:space="preserve"><value>Red</value></data>
+  <data name="Creation_ColorTeal" xml:space="preserve"><value>Teal</value></data>
+  <data name="Creation_ColorOrange" xml:space="preserve"><value>Orange</value></data>
+  <data name="Creation_ColorPink" xml:space="preserve"><value>Pink</value></data>
+  <data name="Creation_ColorGray" xml:space="preserve"><value>Gray</value></data>
+  <data name="Creation_ColorNavy" xml:space="preserve"><value>Navy</value></data>
+<data name="Creation_ColorBlue" xml:space="preserve"><value>Blue</value></data>
+<data name="Grid_Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+<data name="Grid_Favorites" xml:space="preserve"><value>Favorites</value></data>
+<data name="Grid_SearchShortcuts" xml:space="preserve"><value>Search shortcuts</value></data>
+<data name="Grid_SearchFavorites" xml:space="preserve"><value>Search favorites</value></data>
+<data name="Grid_EmptyHint" xml:space="preserve"><value>Click or drop</value></data>
+<data name="Grid_DropHint" xml:space="preserve"><value>Drop · {0}</value></data>
+<data name="Discovery_Title" xml:space="preserve"><value>Discover DockPad</value></data>
+<data name="Discovery_Collapse" xml:space="preserve"><value>Collapse</value></data>
+<data name="Discovery_Show" xml:space="preserve"><value>Show</value></data>
+<data name="Discovery_Hide" xml:space="preserve"><value>Hide permanently</value></data>
+<data name="Discovery_Complete" xml:space="preserve"><value>You know the essentials. Find this list in ☰ › Discover DockPad.</value></data>
+<data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>
+<data name="Discovery_Progress" xml:space="preserve"><value>Discover DockPad · {0} / {1}</value></data>
+<data name="Discovery_O1" xml:space="preserve"><value>Open DockPad with the keyboard</value></data>
+<data name="Discovery_O2" xml:space="preserve"><value>Create a tile</value></data>
+<data name="Discovery_O3" xml:space="preserve"><value>Drop a folder</value></data>
+<data name="Discovery_O4" xml:space="preserve"><value>Launch with the keyboard</value></data>
+<data name="Discovery_O5" xml:space="preserve"><value>Move a tile</value></data>
+<data name="Discovery_O6" xml:space="preserve"><value>Add a page</value></data>
+<data name="Discovery_O7" xml:space="preserve"><value>Group tiles</value></data>
+<data name="Discovery_O8" xml:space="preserve"><value>Add a web favorite</value></data>
+<data name="Discovery_O9" xml:space="preserve"><value>Choose your terminal</value></data>
+<data name="Discovery_O10" xml:space="preserve"><value>Add DockPad to the context menu</value></data>
+<data name="Discovery_O11" xml:space="preserve"><value>Track AI quotas</value></data>
+<data name="Discovery_O12" xml:space="preserve"><value>Connect Claude</value></data>
+<data name="Creation_WindowLaunchHelp" xml:space="preserve"><value>Not open? DockPad launches it on the first press.</value></data>
 </root>

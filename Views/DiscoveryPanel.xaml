@@ -1,0 +1,22 @@
+<UserControl x:Class="DockPad.Views.DiscoveryPanel"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:loc="clr-namespace:DockPad.Services.Localization;assembly=DockPad.Core"
+ FontFamily="Segoe UI" FontSize="13" Foreground="{DynamicResource Brush.Text}">
+ <Border CornerRadius="12" Background="{DynamicResource Brush.SurfaceCard}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" SnapsToDevicePixels="True" UseLayoutRounding="True">
+  <DockPanel>
+   <StackPanel DockPanel.Dock="Top" Margin="16,12,16,10">
+    <DockPanel><Button DockPanel.Dock="Right" Content="⌄" Padding="4" Style="{StaticResource SecondaryButton}" AutomationProperties.Name="{loc:T Discovery_Collapse}" ToolTip="{loc:T Discovery_Collapse}" Click="Collapse_Click"/>
+     <TextBlock x:Name="CountLabel" DockPanel.Dock="Right" Foreground="{DynamicResource Brush.AccentText}" VerticalAlignment="Center" Margin="6,0"/>
+     <TextBlock Text="{loc:T Discovery_Title}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    </DockPanel>
+    <ProgressBar x:Name="Progress" Height="4" Margin="0,8,0,0" Foreground="{DynamicResource Brush.Accent}" Background="{DynamicResource Brush.SurfaceMuted}" AutomationProperties.Name="{loc:T Discovery_Title}"/>
+   </StackPanel>
+   <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="16,10,16,12">
+    <Button Content="{loc:T Discovery_Hide}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Padding="8,4" Click="Hide_Click"/>
+   </Border>
+   <TextBlock x:Name="Completion" DockPanel.Dock="Bottom" Text="{loc:T Discovery_Complete}" TextWrapping="Wrap" Margin="16,10" Foreground="{DynamicResource Brush.CreationWeb}"/>
+   <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="340"><StackPanel x:Name="Steps" Margin="8,0,8,8"/></ScrollViewer>
+  </DockPanel>
+ </Border>
+</UserControl>

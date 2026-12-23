@@ -95,6 +95,7 @@ public static class FavoriteToggle
             Command = url,
         }], files).ConfigureAwait(false);
 
+        if (result.Ok) DiscoveryService.Complete("O8");
         return result.Ok;
     }
 }

@@ -73,6 +73,7 @@ public partial class QuickAccessWindow
         if (!result.Ok) { AppDialog.Info(result.Error!, owner: this); return true; }
         CancelMove();
         PopulateGrid();
+        DiscoveryService.Complete("O5");
         TileEvents.RaiseGridChanged();
         return true;
     }
@@ -147,7 +148,7 @@ public partial class QuickAccessWindow
                 if (!result.Ok) AppDialog.Info(result.Error!, owner: this);
                 CancelMove();
                 PopulateGrid();
-                if (result.Ok) TileEvents.RaiseGridChanged();
+                if (result.Ok) { if (layout != TileLayout.Simple) DiscoveryService.Complete("O7"); TileEvents.RaiseGridChanged(); }
             };
             layoutMenu.Items.Add(option);
         }
