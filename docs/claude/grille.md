@@ -19,3 +19,10 @@ commande de bascule et ses raccourcis historiques gardent leur fonctionnement. L
 en 220 ms si Windows autorise les animations ; l’étoile pleine devient dorée dans Favoris. Le champ
 de recherche annonce et affiche le mode filtré. Changer de mode vide la recherche et conserve les
 numéros de page propres à chaque grille.
+
+## Cellules libres et dépôt
+
+Une cellule libre affiche « Cliquer ou déposer » au survol et au focus clavier. Le dépôt d’un dossier,
+fichier, raccourci Internet `.url` ou lien HTTP(S) est accepté. La cible prend le fond d’accent et
+annonce « Déposer · nom ». Sortir de la cible restaure son style ; la création garde l’adresse de
+la cellule et de sa sous-case. Une cible occupée conserve la confirmation par l’éditeur avancé.

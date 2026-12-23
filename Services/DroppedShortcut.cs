@@ -23,7 +23,7 @@ public static class DroppedShortcut
     {
         if (string.IsNullOrWhiteSpace(path)) return false;
 
-        return Directory.Exists(path)
+        return File.Exists(path) || Directory.Exists(path)
             || Path.GetExtension(path).Equals(".url", StringComparison.OrdinalIgnoreCase);
     }
 

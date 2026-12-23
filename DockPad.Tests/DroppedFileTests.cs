@@ -79,6 +79,14 @@ public class DroppedFileTests : IDisposable
         Assert.Null(DroppedShortcut.FromUrlFile(Path.Combine(_dir, "absent.url")));
     }
 
+    [Fact]
+    public void FichierExistant_EstAcceptable()
+    {
+        var path = Path.Combine(_dir, "document.txt");
+        File.WriteAllText(path, "demo");
+        Assert.True(DroppedShortcut.IsAcceptable(path));
+    }
+
     [Theory]
     [InlineData(@"C:\dev\projets", "projets")]
     [InlineData(@"C:\dev\projets\", "projets")]
@@ -90,7 +98,7 @@ public class DroppedFileTests : IDisposable
     }
 
     [Fact]
-    public void EstUnDepotAcceptable_DossierOuFichierUrlSeulement()
+    public void EstUnDepotAcceptable_DossierOuFichier()
     {
         Assert.True(DroppedShortcut.IsAcceptable(_dir));                       // un dossier
         Assert.True(DroppedShortcut.IsAcceptable(WriteUrlFile("a.url", "x"))); // un .url

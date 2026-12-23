@@ -2264,4 +2264,6 @@ Cette action est irréversible.</value>
 <data name="Grid_Favorites" xml:space="preserve"><value>Favoris</value></data>
 <data name="Grid_SearchShortcuts" xml:space="preserve"><value>Rechercher dans les raccourcis</value></data>
 <data name="Grid_SearchFavorites" xml:space="preserve"><value>Rechercher dans les favoris</value></data>
+<data name="Grid_EmptyHint" xml:space="preserve"><value>Cliquer ou déposer</value></data>
+<data name="Grid_DropHint" xml:space="preserve"><value>Déposer · {0}</value></data>
 </root>

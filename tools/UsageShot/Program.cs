@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -8,6 +8,7 @@ using System.Windows.Media.Imaging;
 using DockPad;
 using DockPad.Models;
 using DockPad.Services;
+using DockPad.Services.Localization;
 using DockPad.Services.StreamDock;
 using DockPad.Services.Usage;
 using DockPad.Views;
@@ -219,6 +220,23 @@ internal static partial class Program
             height = root.DesiredSize.Height;
             root.Arrange(new Rect(0, 0, width, height));
             root.UpdateLayout();
+        }
+
+        if (Environment.GetEnvironmentVariable("DOCKPAD_SHOT_CELL") is { } cellState)
+        {
+            var button = Descendants(root).OfType<Button>().First(b => b.DataContext is DockPad.Views.TileCell { IsEmpty: true });
+            if (button.Content is System.Windows.Controls.StackPanel stack)
+            {
+                var hint = stack.Children.OfType<System.Windows.Controls.TextBlock>().Last();
+                hint.Visibility = Visibility.Visible;
+                if (cellState == "drop")
+                {
+                    DockPad.Views.TileDropFeedback.SetLabel(button, Loc.F("Grid_DropHint", "Atlas"));
+                    button.SetResourceReference(System.Windows.Controls.Control.BackgroundProperty, "Brush.AccentSoft");
+                    button.SetResourceReference(System.Windows.Controls.Control.BorderBrushProperty, "Brush.Accent");
+                }
+                button.Opacity = 1;
+            }
         }
 
         Save(root, width, height, outPath, "window", overlay: barStyle == null ? null : HoverOverlay(root, width, height));

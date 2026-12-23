@@ -1486,18 +1486,28 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         else
             e.Effects = DragDropEffects.None;
 
-        if (sender is Button btn) btn.BorderBrush = e.Effects != DragDropEffects.None ? DragOverBrush : DefaultBorder;
+        if (sender is Button btn)
+        {
+            btn.BorderBrush = e.Effects != DragDropEffects.None ? DragOverBrush : DefaultBorder;
+            if (e.Effects != DragDropEffects.None && CellOf(btn)?.IsEmpty == true && DropSource(e) is { } source)
+            {
+                TileDropFeedback.SetLabel(btn, Loc.F("Grid_DropHint", TileCreation.IsUrl(source) ? TileCreation.GuessName(ShortcutType.OpenUrl, source) : DroppedShortcut.FolderName(source)));
+                btn.SetResourceReference(BackgroundProperty, "Brush.AccentSoft"); btn.Opacity = 1;
+                btn.IsHitTestVisible = true;
+                if (btn.Content is StackPanel content && content.Children.OfType<TextBlock>().LastOrDefault() is { } hint) hint.Visibility = Visibility.Visible;
+            }
+        }
         e.Handled = true;
     }
 
     private void TileDrop_DragLeave(object sender, DragEventArgs e)
     {
-        if (sender is Button btn) btn.BorderBrush = DefaultBorder;
+        if (sender is Button btn) ClearDropFeedback(btn);
     }
 
     private void TileDrop_Drop(object sender, DragEventArgs e)
     {
-        if (sender is Button b) b.BorderBrush = DefaultBorder;
+        if (sender is Button b) ClearDropFeedback(b);
         if (sender is not Button targetBtn) return;
 
         // La position vient de la cellule : les boutons ne sont plus des enfants d'une Grid,
@@ -1516,7 +1526,16 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
                     CreateFolderShortcutFromDrop(files[0], targetRow, targetCol, cell.Slot);
                 else if (Path.GetExtension(files[0]).Equals(".url", StringComparison.OrdinalIgnoreCase))
                     CreateUrlShortcutFromDrop(files[0], targetRow, targetCol, cell.Slot);
+                else if (File.Exists(files[0]))
+                    SaveDroppedEntry(new ShortcutEntry { Name = TileCreation.GuessName(ShortcutType.RunCommand, files[0]), Type = ShortcutType.RunCommand, Command = $"\"{files[0]}\"", IconPath = files[0], IconProfilePath = IconStoreService.CopyToProfile(files[0]) }, targetRow, targetCol, cell.Slot);
             }
+            return;
+        }
+
+        if (_dragSource == null && DropSource(e) is { } url && TileCreation.TryUrl(url, out var uri))
+        {
+            SaveDroppedEntry(new ShortcutEntry { Name = TileCreation.GuessName(ShortcutType.OpenUrl, url), Type = ShortcutType.OpenUrl, Command = uri!.AbsoluteUri, IconProfilePath = EnsureDefaultBrowserIcon() }, targetRow, targetCol, cell.Slot);
+            e.Handled = true;
             return;
         }
 
@@ -1533,10 +1552,23 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     /// <summary>Le presse-papiers de glissement porte-t-il un dépôt dont on sait faire une tuile ?</summary>
     private static bool IsExplorerDrop(DragEventArgs e)
     {
-        if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return false;
+        var source = DropSource(e);
+        return source != null && (DroppedShortcut.IsAcceptable(source) || TileCreation.IsUrl(source));
+    }
 
-        var files = e.Data.GetData(DataFormats.FileDrop) as string[];
-        return files?.Length > 0 && DroppedShortcut.IsAcceptable(files[0]);
+    private static string? DropSource(DragEventArgs e)
+    {
+        if (e.Data.GetDataPresent(DataFormats.FileDrop) && e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } files) return files[0];
+        if (e.Data.GetDataPresent(DataFormats.UnicodeText) && e.Data.GetData(DataFormats.UnicodeText) is string text && TileCreation.IsUrl(text)) return text.Trim();
+        if (e.Data.GetDataPresent(DataFormats.Text) && e.Data.GetData(DataFormats.Text) is string plain && TileCreation.IsUrl(plain)) return plain.Trim();
+        return null;
+    }
+
+    private static void ClearDropFeedback(Button button)
+    {
+        button.ClearValue(BorderBrushProperty); button.ClearValue(BackgroundProperty); button.ClearValue(OpacityProperty);
+        TileDropFeedback.SetLabel(button, "");
+        if (CellOf(button)?.IsEmpty == true && button.Content is StackPanel content && content.Children.OfType<TextBlock>().LastOrDefault() is { } hint) hint.ClearValue(VisibilityProperty);
     }
 
     private void CreateFolderShortcutFromDrop(string folderPath, int row, int col, int? slot = null)

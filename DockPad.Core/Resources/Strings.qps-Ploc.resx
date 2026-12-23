@@ -2264,4 +2264,6 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
 <data name="Grid_Favorites" xml:space="preserve"><value>F4v0r15</value></data>
 <data name="Grid_SearchShortcuts" xml:space="preserve"><value>R3ch3rch3r d4n5 l35 r4cc0urc15</value></data>
 <data name="Grid_SearchFavorites" xml:space="preserve"><value>R3ch3rch3r d4n5 l35 f4v0r15</value></data>
+<data name="Grid_EmptyHint" xml:space="preserve"><value>Cl1qu3r 0u d3p053r</value></data>
+<data name="Grid_DropHint" xml:space="preserve"><value>D3p053r · {0}</value></data>
 </root>
