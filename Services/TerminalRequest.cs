@@ -59,7 +59,7 @@ public static class TerminalRequest
         string trimmed = folder.Trim().Trim('"');
         try
         {
-            return Path.GetFullPath(trimmed);
+            return Path.GetFullPath(trimmed, AppContext.BaseDirectory);
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
         {

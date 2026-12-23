@@ -72,5 +72,9 @@ public static class BrowserRegistrationService
 
     public static void OpenDefaultAppsSettings() =>
         System.Diagnostics.Process.Start(
-            new System.Diagnostics.ProcessStartInfo("ms-settings:defaultapps") { UseShellExecute = true });
+            new System.Diagnostics.ProcessStartInfo("ms-settings:defaultapps")
+            {
+                UseShellExecute = true,
+                WorkingDirectory = LaunchWorkingDirectory.For(),
+            });
 }

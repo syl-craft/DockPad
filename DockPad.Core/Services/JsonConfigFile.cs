@@ -10,13 +10,13 @@ public static class JsonConfigFile
 
     public static bool IsReadOnly(string path)
     {
-        lock (ConfigLock.Gate) return FailedReads.Contains(Path.GetFullPath(path));
+        lock (ConfigLock.Gate) return FailedReads.Contains(Path.GetFullPath(path, AppContext.BaseDirectory));
     }
 
     public static T Load<T>(string path, JsonSerializerOptions options, Action<T>? normalize = null)
         where T : class, new()
     {
-        path = Path.GetFullPath(path);
+        path = Path.GetFullPath(path, AppContext.BaseDirectory);
         lock (ConfigLock.Gate)
         {
             try
@@ -39,7 +39,7 @@ public static class JsonConfigFile
 
     public static void Save<T>(string path, T value, JsonSerializerOptions options) where T : class
     {
-        path = Path.GetFullPath(path);
+        path = Path.GetFullPath(path, AppContext.BaseDirectory);
         lock (ConfigLock.Gate)
         {
             if (FailedReads.Contains(path))

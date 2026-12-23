@@ -252,7 +252,7 @@ public static class PresetService
     {
         string? ollamaExe = FindExe("ollama.exe", Path.Combine(OllamaInstallDir, "ollama.exe"));
 
-        return ollamaExe == null ? null : Path.GetFullPath(ollamaExe);
+        return ollamaExe == null ? null : Path.GetFullPath(ollamaExe, AppContext.BaseDirectory);
     }
 
     /// <summary>
@@ -492,7 +492,7 @@ public static class PresetService
         {
             try
             {
-                var candidate = Path.Combine(dir.Trim(), "codex.exe");
+                var candidate = AppPaths.FromApplication(Path.Combine(dir.Trim().Trim('"'), "codex.exe"));
                 if (File.Exists(candidate)) return candidate;
             }
             catch (ArgumentException)
@@ -695,7 +695,7 @@ public static class PresetService
         {
             try
             {
-                string full = Path.Combine(dir.Trim(), exeName);
+                string full = AppPaths.FromApplication(Path.Combine(dir.Trim().Trim('"'), exeName));
                 if (File.Exists(full)) return full;
             }
             catch (Exception ex) { LogService.Warn(ex, $"Entrée de PATH invalide ignorée : {dir}"); }

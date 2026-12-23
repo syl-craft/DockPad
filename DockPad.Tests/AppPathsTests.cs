@@ -36,7 +36,7 @@ public class AppPathsTests
     [Fact]
     public void Resolve_SurchargeRelative_DevientAbsolue()
     {
-        Assert.Equal(Path.GetFullPath("fixture-relative"), AppPaths.Resolve("fixture-relative", AppData));
+        Assert.Equal(Path.GetFullPath("fixture-relative", AppContext.BaseDirectory), AppPaths.Resolve("fixture-relative", AppData));
     }
 
     [Fact]

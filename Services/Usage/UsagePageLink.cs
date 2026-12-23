@@ -31,7 +31,11 @@ public static class UsagePageLink
 
         try
         {
-            Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(uri.AbsoluteUri)
+            {
+                UseShellExecute = true,
+                WorkingDirectory = LaunchWorkingDirectory.For(),
+            });
         }
         catch (Exception ex)
         {

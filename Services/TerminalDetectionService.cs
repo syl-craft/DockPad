@@ -126,8 +126,18 @@ public static class TerminalDetectionService
     /// <summary>
     /// Vrai si le programme existe ; son chemin peut porter des variables d'environnement.
     /// </summary>
-    public static bool ProgramExists(string exePath) =>
-        exePath.Trim() != "" && File.Exists(Environment.ExpandEnvironmentVariables(exePath.Trim().Trim('"')));
+    public static bool ProgramExists(string exePath)
+    {
+        try
+        {
+            return exePath.Trim() != "" && File.Exists(AppPaths.FromApplication(
+                Environment.ExpandEnvironmentVariables(exePath.Trim().Trim('"'))));
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException)
+        {
+            return false;
+        }
+    }
 
     /// <summary>
     /// Le terminal choisi s'il est proposé, sinon le premier proposé : vide, inconnu, masqué ou
@@ -341,7 +351,7 @@ public static class TerminalDetectionService
         {
             try
             {
-                string full = Path.Combine(dir.Trim().Trim('"'), exeName);
+                string full = AppPaths.FromApplication(Path.Combine(dir.Trim().Trim('"'), exeName));
                 if (File.Exists(full)) return full;
             }
             catch (Exception ex) { LogService.Warn(ex, $"Entrée de PATH invalide ignorée : {dir}"); }
@@ -365,6 +375,7 @@ public static class TerminalDetectionService
                 RedirectStandardOutput = true,
                 UseShellExecute = false,
                 CreateNoWindow = true,
+                WorkingDirectory = LaunchWorkingDirectory.For(),
             });
             var line = proc?.StandardOutput.ReadLine()?.Trim();
             return string.IsNullOrEmpty(line) ? null : line;

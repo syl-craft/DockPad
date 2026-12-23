@@ -25,8 +25,11 @@ public static class ProcessSwitchService
             return;
         }
 
-        Process.Start(new ProcessStartInfo(config.Executable, config.Parameters)
-            { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(LaunchWorkingDirectory.ResolveExecutable(config.Executable), config.Parameters)
+        {
+            UseShellExecute = true,
+            WorkingDirectory = LaunchWorkingDirectory.For(config.Executable),
+        });
     }
 
     internal static IntPtr FindProcessWindow(IEnumerable<(IntPtr Handle, string? CommandLine)> windows, string parameters)
@@ -80,8 +83,11 @@ public static class ProcessSwitchService
         }
 
         // Fenêtre non trouvée → lancer
-        Process.Start(new ProcessStartInfo(config.Executable, config.Parameters)
-            { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(LaunchWorkingDirectory.ResolveExecutable(config.Executable), config.Parameters)
+        {
+            UseShellExecute = true,
+            WorkingDirectory = LaunchWorkingDirectory.For(config.Executable),
+        });
     }
 
     private static IntPtr FindWindowByTitle(string titleFragment)

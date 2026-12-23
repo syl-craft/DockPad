@@ -5,6 +5,8 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
+using DockPad.Services;
+
 namespace DockPad.Secrets;
 
 /// <summary>
@@ -58,13 +60,24 @@ public static class GitHubCli
     /// </remarks>
     public static string? FindExecutable(string configured, string pathVariable, string programFiles)
     {
-        if (!string.IsNullOrWhiteSpace(configured) && File.Exists(configured)) return configured;
+        if (!string.IsNullOrWhiteSpace(configured))
+        {
+            try
+            {
+                var path = AppPaths.FromApplication(Environment.ExpandEnvironmentVariables(configured.Trim().Trim('"')));
+                if (File.Exists(path)) return path;
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException)
+            {
+                LogService.Warn(ex, "Chemin de la CLI GitHub invalide");
+            }
+        }
 
         foreach (var dir in pathVariable.Split(';', StringSplitOptions.RemoveEmptyEntries))
         {
             try
             {
-                var candidate = Path.Combine(dir.Trim(), "gh.exe");
+                var candidate = AppPaths.FromApplication(Path.Combine(dir.Trim().Trim('"'), "gh.exe"));
                 if (File.Exists(candidate)) return candidate;
             }
             catch (ArgumentException)
@@ -153,8 +166,9 @@ public static class GitHubCli
     public static async Task<CliResult> RunAsync(
         string exe, IReadOnlyList<string> arguments, CancellationToken token, string? stdin = null)
     {
-        var psi = new ProcessStartInfo(exe)
+        var psi = new ProcessStartInfo(LaunchWorkingDirectory.ResolveExecutable(exe))
         {
+            WorkingDirectory = LaunchWorkingDirectory.For(exe),
             UseShellExecute = false,
             CreateNoWindow = true,
             RedirectStandardInput = stdin != null,

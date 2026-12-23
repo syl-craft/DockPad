@@ -14,7 +14,10 @@ public static class McpRelay
 {
     public static async Task RunAsync()
     {
-        var builder = Host.CreateApplicationBuilder();
+        var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
+        {
+            ContentRootPath = AppContext.BaseDirectory,
+        });
         builder.Logging.ClearProviders(); // rien sur stdout/stderr — Serilog fichier reste dispo via LogService
 
         builder.Services

@@ -113,6 +113,8 @@ public class ShortcutLauncherTests
 
         string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         string user = TerminalDetectionService.FolderName(home);
+        // Le processus démarre dans le dossier de l'onglet, jamais dans celui du terminal.
+        Assert.Equal(home, plan.PreferredDirectory);
         Assert.Equal($@"-w ""{user}"" new-tab --tabColor {TerminalDetectionService.TabColor(user)} --startingDirectory ""{home}"" -- claude", plan.Arguments);
     }
 

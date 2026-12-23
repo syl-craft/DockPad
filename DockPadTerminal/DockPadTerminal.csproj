@@ -23,5 +23,6 @@
   <ItemGroup>
     <!-- La lecture de la demande et les noms du tube et du mutex : les mêmes sources que DockPad. -->
     <Compile Include="..\Services\TerminalRequest.cs" Link="TerminalRequest.cs" />
+    <Compile Include="..\Services\LaunchWorkingDirectory.cs" Link="LaunchWorkingDirectory.cs" />
   </ItemGroup>
 </Project>

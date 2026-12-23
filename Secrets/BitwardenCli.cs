@@ -5,6 +5,8 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
+using DockPad.Services;
+
 namespace DockPad.Secrets;
 
 /// <summary>Une organisation du coffre, telle que <c>bw list organizations</c> la rend.</summary>
@@ -75,13 +77,24 @@ public static class BitwardenCli
     /// </remarks>
     public static string? FindExecutable(string configured, string pathVariable, string wingetRoot)
     {
-        if (!string.IsNullOrWhiteSpace(configured) && File.Exists(configured)) return configured;
+        if (!string.IsNullOrWhiteSpace(configured))
+        {
+            try
+            {
+                var path = AppPaths.FromApplication(Environment.ExpandEnvironmentVariables(configured.Trim().Trim('"')));
+                if (File.Exists(path)) return path;
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException)
+            {
+                LogService.Warn(ex, "Chemin de la CLI Bitwarden invalide");
+            }
+        }
 
         foreach (var dir in pathVariable.Split(';', StringSplitOptions.RemoveEmptyEntries))
         {
             try
             {
-                var candidate = Path.Combine(dir.Trim(), "bw.exe");
+                var candidate = AppPaths.FromApplication(Path.Combine(dir.Trim().Trim('"'), "bw.exe"));
                 if (File.Exists(candidate)) return candidate;
             }
             catch (ArgumentException)
@@ -219,8 +232,9 @@ public static class BitwardenCli
         CancellationToken token,
         string? stdin = null)
     {
-        var psi = new ProcessStartInfo(exe)
+        var psi = new ProcessStartInfo(LaunchWorkingDirectory.ResolveExecutable(exe))
         {
+            WorkingDirectory = LaunchWorkingDirectory.For(exe),
             UseShellExecute = false,
             CreateNoWindow = true,
             RedirectStandardInput = stdin is not null,

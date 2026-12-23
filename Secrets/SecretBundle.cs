@@ -54,8 +54,8 @@ public static class SecretTemplatePath
         string root, full;
         try
         {
-            root = Path.GetFullPath(composeFolder);
-            full = Path.GetFullPath(Path.Combine(root, relative));
+            root = Path.GetFullPath(composeFolder, AppContext.BaseDirectory);
+            full = Path.GetFullPath(relative, root);
         }
         catch (Exception)
         {
