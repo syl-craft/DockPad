@@ -496,22 +496,17 @@
                          ApplyTileLock depuis TileLockState — l'état par défaut est le verrou.
                          Pas de {loc:T} sur ToolTip : l'affectation en code est une valeur locale,
                          elle remplacerait la liaison des l'initialisation. -->
-                    <!-- Bascule Raccourcis / Favoris. Comme le verrou : glyphe, infobulle et style
-                         posés par ApplyTileMode depuis TileModeState, et MinWidth="40" parce que
-                         ★ et ▦ n'ont pas la même largeur — sans elle toute la toolbar, barre de
-                         recherche comprise, se décale à chaque bascule.
-                         Pas de {loc:T} sur ToolTip : l'affectation en code est une valeur locale,
-                         elle remplacerait la liaison dès l'initialisation. -->
-                    <Border x:Name="ModeTrack" Background="{DynamicResource Brush.ModeTrack}" CornerRadius="8" Padding="3" Margin="0,0,8,0" SnapsToDevicePixels="True" UseLayoutRounding="True">
-                     <Grid>
-                      <Border x:Name="ModePill" Width="116" HorizontalAlignment="Left" CornerRadius="6" Background="{DynamicResource Brush.SurfaceCard}" SnapsToDevicePixels="True" UseLayoutRounding="True"><Border.RenderTransform><TranslateTransform x:Name="ModeTransform"/></Border.RenderTransform></Border>
-                      <StackPanel Orientation="Horizontal">
-                       <Button x:Name="ShortcutsModeButton" Width="116" Height="30" Background="Transparent" BorderThickness="0" Padding="4" Style="{StaticResource SecondaryButton}" Command="{Binding ShortcutsModeCommand}"><StackPanel Orientation="Horizontal"><TextBlock Text="▦" Margin="0,0,6,0"/><TextBlock Text="{loc:T Grid_Shortcuts}"/></StackPanel></Button>
-                       <Button x:Name="TileModeButton" Width="116" Height="30" Background="Transparent" BorderThickness="0" Padding="4" Style="{StaticResource SecondaryButton}" Command="{Binding FavoritesModeCommand}"><StackPanel Orientation="Horizontal"><TextBlock x:Name="FavoritesStar" Text="☆" Margin="0,0,6,0"/><TextBlock Text="{loc:T Grid_Favorites}"/></StackPanel></Button>
-                      </StackPanel>
-                     </Grid>
-                    </Border>
-                    <Button x:Name="TileLockButton" Content="🔒"
+                    <StackPanel x:Name="ModeTrack" Orientation="Horizontal" Margin="0,0,8,0">
+                        <Button x:Name="ShortcutsModeButton" Content="▦" MinWidth="40"
+                                Padding="10,6" Margin="0,0,4,0" Style="{StaticResource SecondaryButton}"
+                                ToolTip="{loc:T Grid_Shortcuts}" AutomationProperties.Name="{loc:T Grid_Shortcuts}"
+                                Command="{Binding ShortcutsModeCommand}"/>
+                        <Button x:Name="TileModeButton" MinWidth="40" Padding="10,6"
+                                Style="{StaticResource SecondaryButton}" ToolTip="{loc:T Grid_Favorites}"
+                                AutomationProperties.Name="{loc:T Grid_Favorites}" Command="{Binding FavoritesModeCommand}">
+                            <TextBlock x:Name="FavoritesStar" Text="☆"/>
+                        </Button>
+                    </StackPanel>                    <Button x:Name="TileLockButton" Content="🔒"
                             Style="{StaticResource SecondaryButton}"
                             FontFamily="Segoe UI Symbol, Segoe UI Emoji, Segoe UI"
                             Padding="10,6" Margin="0,0,8,0" MinWidth="40"

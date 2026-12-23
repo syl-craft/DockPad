@@ -510,17 +510,17 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     private void ApplyTileMode()
     {
         var favorites = _mode.IsFavorites;
-        var destination = favorites ? 116d : 0d;
-        if (SystemParameters.ClientAreaAnimation && IsLoaded)
-            ModeTransform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty,
-                new System.Windows.Media.Animation.DoubleAnimation(destination, TimeSpan.FromMilliseconds(220)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
-        else { ModeTransform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, null); ModeTransform.X = destination; }
         FavoritesStar.Text = favorites ? "★" : "☆";
         FavoritesStar.SetResourceReference(TextBlock.ForegroundProperty, favorites ? "Brush.FavoriteGold" : "Brush.TextSubtle");
         TileModeButton.FontWeight = favorites ? FontWeights.SemiBold : FontWeights.Normal;
         ShortcutsModeButton.FontWeight = favorites ? FontWeights.Normal : FontWeights.SemiBold;
         TileModeButton.SetResourceReference(Control.ForegroundProperty, favorites ? "Brush.FavoriteText" : "Brush.TextSubtle");
         ShortcutsModeButton.SetResourceReference(Control.ForegroundProperty, favorites ? "Brush.TextSubtle" : "Brush.AccentText");
+        TileModeButton.SetResourceReference(Control.BackgroundProperty, favorites ? "Brush.AccentSoft" : "Brush.Surface");
+        ShortcutsModeButton.SetResourceReference(Control.BackgroundProperty, favorites ? "Brush.Surface" : "Brush.AccentSoft");
+        TileModeButton.SetResourceReference(Control.BorderBrushProperty, favorites ? "Brush.Accent" : "Brush.Surface");
+        ShortcutsModeButton.SetResourceReference(Control.BorderBrushProperty, favorites ? "Brush.Surface" : "Brush.Accent");
+        TileModeButton.BorderThickness = ShortcutsModeButton.BorderThickness = new Thickness(1);
         SearchPlaceholder.Text = Loc.T(favorites ? "Grid_SearchFavorites" : "Grid_SearchShortcuts");
         System.Windows.Automation.AutomationProperties.SetName(SearchBox, SearchPlaceholder.Text);
         System.Windows.Automation.AutomationProperties.SetName(TileModeButton, Loc.T("Grid_Favorites"));
