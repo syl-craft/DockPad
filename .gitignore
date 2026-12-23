@@ -3,6 +3,8 @@ bin/
 obj/
 publish/
 release/
+artifacts/
+TestResults/
 .tools/
 
 # Visual Studio

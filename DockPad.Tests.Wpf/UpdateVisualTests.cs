@@ -16,7 +16,30 @@ public class UpdateVisualTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public Task GroupCountHasAVisibleBackgroundInBothThemes(bool dark) => WpfTestHost.Run(() =>
+    public Task InstallationPaletteKeepsTextContrastInBothThemes(bool dark) => WpfTestHost.Run(() =>
+    {
+        try
+        {
+            ThemeService.Apply(dark);
+            foreach (var (foreground, background) in new[]
+            {
+                ("Brush.ActionForeground", "Brush.Accent"), ("Brush.DangerForeground", "Brush.Danger"),
+                ("Brush.Warning", "Brush.WarningSurface"), ("Brush.Success", "Brush.Surface"),
+                ("Brush.GroupRelay", "Brush.SurfaceCard"), ("Brush.GroupDirectory", "Brush.SurfaceCard"),
+                ("Brush.GroupFiles", "Brush.SurfaceCard"), ("Brush.TextSubtle", "Brush.Footer"),
+            })
+            {
+                Color C(string key) => Assert.IsType<SolidColorBrush>(Application.Current.FindResource(key)).Color;
+                Assert.True(Contrast(C(foreground), C(background)) >= 4.5, foreground + " / " + background);
+            }
+        }
+        finally { ThemeService.Apply(false); }
+    });
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task GroupCountRemainsReadableInBothThemes(bool dark) => WpfTestHost.Run(() =>
     {
         ThemeService.Apply(dark);
         var window = new UpdateBlockersDialog(UpdateBlockerQuery.ForDirectory("unused"), new(Enumerable.Range(1, 3)
@@ -28,11 +51,21 @@ public class UpdateVisualTests
             var count = Descendants((DependencyObject)window.Content).OfType<TextBlock>().Single(t => t.Text == "3");
             var badge = Assert.IsType<Border>(VisualTreeHelper.GetParent(count));
             var badgeColor = Assert.IsType<SolidColorBrush>(badge.Background).Color;
-            var cardColor = Assert.IsType<SolidColorBrush>(window.FindResource("Brush.SurfaceCard")).Color;
-            Assert.True(Math.Abs(badgeColor.R - cardColor.R) >= 12, "Le compteur doit se détacher du fond de sa carte.");
+            var textColor = Assert.IsType<SolidColorBrush>(count.Foreground).Color;
+            Assert.True(Contrast(textColor, badgeColor) >= 4.5, "Le compteur doit rester lisible sur son fond (AA).");
         }
         finally { window.Close(); ThemeService.Apply(false); }
     });
+
+    private static double Contrast(Color a, Color b)
+    {
+        static double L(Color c)
+        {
+            static double C(byte value) { var s = value / 255d; return s <= .04045 ? s / 12.92 : Math.Pow((s + .055) / 1.055, 2.4); }
+            return .2126 * C(c.R) + .7152 * C(c.G) + .0722 * C(c.B);
+        }
+        return (Math.Max(L(a), L(b)) + .05) / (Math.Min(L(a), L(b)) + .05);
+    }
 
     [Theory]
     [InlineData(false, false)]

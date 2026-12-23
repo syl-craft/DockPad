@@ -2212,4 +2212,190 @@ Cette action est irréversible.</value>
   <data name="Quick_NoProcessSwitch" xml:space="preserve">
     <value>La configuration de bascule vers le processus est absente.</value>
   </data>
+  <data name="Update_WorkingDirectoryReason" xml:space="preserve">
+    <value>Lancé depuis le dossier de DockPad : il en garde l’accès. Fermez le programme ; pour un terminal, fermez sa fenêtre.</value>
+  </data>
+  <data name="Update_FilesReason" xml:space="preserve">
+    <value>Utilise des fichiers de DockPad. Fermez le programme.</value>
+  </data>
+  <data name="Update_RelaunchedBy" xml:space="preserve">
+    <value>Relancé par {0}. Fermez sa fenêtre ou le programme parent.</value>
+  </data>
+  <data name="Update_RespawnLimit" xml:space="preserve">
+    <value>{0} relance ce programme : fermez {0} ou réessayez plus tard.</value>
+  </data>
+  <data name="Update_BlockerClosing" xml:space="preserve">
+    <value>Fermeture…</value>
+  </data>
+  <data name="Update_BlockerChecking" xml:space="preserve">
+    <value>Vérification…</value>
+  </data>
+  <data name="Update_BlockerClosed" xml:space="preserve">
+    <value>Fermé ✓</value>
+  </data>
+  <data name="Update_BlockerFailed" xml:space="preserve">
+    <value>Échec de la fermeture</value>
+  </data>
+  <data name="Update_RollbackTitle" xml:space="preserve">
+    <value>La mise à jour vers {0} n’a pas pu s’installer</value>
+  </data>
+  <data name="Update_RollbackFilesInUse" xml:space="preserve">
+    <value>Des programmes ont gardé l’accès au dossier d’installation. Fermez-les, puis réessayez.</value>
+  </data>
+  <data name="Update_RollbackInstallerError" xml:space="preserve">
+    <value>L’installeur a signalé une erreur. Vous pouvez réessayer l’installation ou revenir plus tard.</value>
+  </data>
+  <data name="Update_RollbackUnknown" xml:space="preserve">
+    <value>La version précédente a été restaurée. La cause n’a pas pu être déterminée ; fermez les programmes indiqués et réessayez.</value>
+  </data>
+  <data name="Update_RetryInstallation" xml:space="preserve">
+    <value>Réessayer l’installation</value>
+  </data>
+  <data name="Update_CloseRetryCount" xml:space="preserve">
+    <value>Fermer {0} et réessayer l’installation</value>
+  </data>
+  <data name="Install_State_Searching" xml:space="preserve">
+    <value>Préparation</value>
+  </data>
+  <data name="Install_State_Blockers" xml:space="preserve">
+    <value>Avant d’installer</value>
+  </data>
+  <data name="Install_State_Closing" xml:space="preserve">
+    <value>Fermeture</value>
+  </data>
+  <data name="Install_State_Installing" xml:space="preserve">
+    <value>Installation</value>
+  </data>
+  <data name="Install_State_Succeeded" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Install_State_Failed" xml:space="preserve">
+    <value>Mise à jour non installée</value>
+  </data>
+  <data name="Install_WindowTitle" xml:space="preserve">
+    <value>Mise à jour de DockPad</value>
+  </data>
+  <data name="Install_SearchTitle" xml:space="preserve">
+    <value>Recherche des programmes ouverts…</value>
+  </data>
+  <data name="Install_SearchHelp" xml:space="preserve">
+    <value>DockPad vérifie que rien n’empêche l’installation de {0}.</value>
+  </data>
+  <data name="Install_BlockersTitle" xml:space="preserve">
+    <value>{0} programmes à fermer</value>
+  </data>
+  <data name="Install_BlockersHelp" xml:space="preserve">
+    <value>Ils utilisent DockPad. Choisissez les groupes à fermer avant l’installation.</value>
+  </data>
+  <data name="Install_ClosingTitle" xml:space="preserve">
+    <value>Fermeture des programmes</value>
+  </data>
+  <data name="Install_ClosingHelp" xml:space="preserve">
+    <value>Chaque programme reçoit une demande de fermeture.</value>
+  </data>
+  <data name="Install_InstallingTitle" xml:space="preserve">
+    <value>Installation de {0}</value>
+  </data>
+  <data name="Install_InterruptedTitle" xml:space="preserve">
+    <value>L’installation s’interrompt</value>
+  </data>
+  <data name="Install_InstallingHelp" xml:space="preserve">
+    <value>DockPad se ferme et se relance tout seul : rien à faire.</value>
+  </data>
+  <data name="Install_SuccessTitle" xml:space="preserve">
+    <value>DockPad {0} est installé</value>
+  </data>
+  <data name="Install_SuccessDuration" xml:space="preserve">
+    <value>Redémarré en {0} secondes.</value>
+  </data>
+  <data name="Install_SuccessHelp" xml:space="preserve">
+    <value>Le redémarrage confirme que la mise à jour est installée.</value>
+  </data>
+  <data name="Install_FailedTitle" xml:space="preserve">
+    <value>{0} n’a pas pu s’installer</value>
+  </data>
+  <data name="Install_FailedHelp" xml:space="preserve">
+    <value>DockPad est revenu à {0}. Voici ce qui bloque.</value>
+  </data>
+  <data name="Install_StepClosed" xml:space="preserve">
+    <value>Programmes fermés</value>
+  </data>
+  <data name="Install_StepExiting" xml:space="preserve">
+    <value>DockPad se ferme</value>
+  </data>
+  <data name="Install_StepInstalling" xml:space="preserve">
+    <value>Installation de {0}</value>
+  </data>
+  <data name="Install_StepRestart" xml:space="preserve">
+    <value>Redémarrage</value>
+  </data>
+  <data name="Install_RestartNote" xml:space="preserve">
+    <value>Cette fenêtre réapparaît au redémarrage pour confirmer.</value>
+  </data>
+  <data name="Install_InProgress" xml:space="preserve">
+    <value>En cours…</value>
+  </data>
+  <data name="Install_ClosingCount" xml:space="preserve">
+    <value>Fermeture {0} / {1}…</value>
+  </data>
+  <data name="Install_Searching" xml:space="preserve">
+    <value>Recherche…</value>
+  </data>
+  <data name="Install_SearchAgain" xml:space="preserve">
+    <value>Chercher à nouveau</value>
+  </data>
+  <data name="Install_ReasonFiles" xml:space="preserve">
+    <value>Utilisent les fichiers de DockPad</value>
+  </data>
+  <data name="Install_ReasonDirectory" xml:space="preserve">
+    <value>Gardent le dossier de DockPad ouvert</value>
+  </data>
+  <data name="Install_ReasonBoth" xml:space="preserve">
+    <value>Utilisent les fichiers et gardent le dossier de DockPad ouvert</value>
+  </data>
+  <data name="Install_Closed" xml:space="preserve">
+    <value>fermé</value>
+  </data>
+  <data name="Install_Waiting" xml:space="preserve">
+    <value>en attente</value>
+  </data>
+  <data name="Install_Relaunched" xml:space="preserve">
+    <value>relancé par {0} · essai {1} sur 3</value>
+  </data>
+  <data name="Install_RespawnNote" xml:space="preserve">
+    <value>{0} a relancé un programme aussitôt fermé. Mue le referme, trois essais au plus ; au-delà, fermez la fenêtre ou la session {0}.</value>
+  </data>
+  <data name="Install_NotesTitle" xml:space="preserve">
+    <value>Nouveautés de {0}</value>
+  </data>
+  <data name="Install_AllNotes" xml:space="preserve">
+    <value>Voir toutes les nouveautés</value>
+  </data>
+  <data name="Install_RetryOne" xml:space="preserve">
+    <value>Fermer {0} et réessayer</value>
+  </data>
+  <data name="Install_Retry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Install_RollbackDirectory" xml:space="preserve">
+    <value>Un programme garde le dossier de DockPad ouvert</value>
+  </data>
+  <data name="Install_RelayGroup" xml:space="preserve">
+    <value>Relais MCP des sessions IA</value>
+  </data>
+  <data name="Install_DirectoryGroup" xml:space="preserve">
+    <value>Lancés depuis DockPad</value>
+  </data>
+  <data name="Install_StepDone" xml:space="preserve">
+    <value>faite</value>
+  </data>
+  <data name="Install_StepFailed" xml:space="preserve">
+    <value>échec</value>
+  </data>
+  <data name="Install_SelectGroup" xml:space="preserve">
+    <value>Choisissez au moins un groupe</value>
+  </data>
+  <data name="Install_StepChecked" xml:space="preserve">
+    <value>Programmes vérifiés</value>
+  </data>
 </root>

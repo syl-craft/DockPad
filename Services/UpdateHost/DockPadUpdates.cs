@@ -1,5 +1,9 @@
 using Mue.Velopack;
 using Mue;
+using Mue.Wpf;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Media.Imaging;
 
 namespace DockPad.Services.UpdateHost;
 
@@ -21,20 +25,25 @@ public static class DockPadUpdates
         Schedule = new DockPadUpdateSchedule(),
         PendingStore = new FileUpdatePendingStore(AppPaths.UpdatePending),
     };
-    public static Mue.Wpf.UpdatesDialog CreateDialog(UpdateService? updates = null) => new(updates ?? Service, DialogHost);
+    public static UpdatesDialogOptions DialogOptions => new()
+    {
+        ApplicationIcon = new IconBitmapDecoder(new Uri("pack://application:,,,/DockPad;component/app.ico"),
+            BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames.MaxBy(frame => frame.PixelWidth),
+    };
+    public static UpdatesDialog CreateDialog(UpdateService? updates = null) => new(updates ?? Service, DialogHost, DialogOptions);
     public static void Stop() => _service?.Dispose();
 
-    public static void VerifyLaunch()
+    public static async Task HandleLaunchAsync(Window mainWindow)
     {
         try
         {
-            var outcome = Service.VerifyLaunch();
+            var outcome = await UpdatesDialog.HandleLaunchAsync(Service, DialogHost, mainWindow, DialogOptions);
             if (outcome.Result == UpdateLaunchResult.Succeeded)
                 LogService.Info($"Update succeeded: expected {outcome.ExpectedVersion}, current {outcome.CurrentVersion}");
             else if (outcome.Result == UpdateLaunchResult.RolledBack)
                 LogService.Warn($"Update rolled back: expected {outcome.ExpectedVersion}, current {outcome.CurrentVersion}");
         }
-        catch (Exception ex) { LogService.Warn(ex, "Cannot verify update launch"); }
+        catch (Exception ex) { LogService.Warn(ex, "Cannot handle update launch"); }
     }
 }
 

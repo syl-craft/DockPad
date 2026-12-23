@@ -83,6 +83,9 @@ internal static class UpdateUiAcceptance
         Assert(Texts(error).Any(t => t.Contains("fixture apply failure")), "apply error displayed");
         Click((Button)error.FindName("BtnPrimary"));
         await Idle();
+        var failedFlow = await Modal<UpdateBlockersDialog>();
+        Click(Button(failedFlow, "Update_Postpone"));
+        await Until(() => !failedFlow.IsVisible, "leave failed installation flow");
         Assert(service.State == UpdateState.Ready && !App.IsExiting, "apply failure leaves app usable");
         Assert(!File.Exists(Path.Combine(root, "app", ".dockpad-update")), "failed handoff clears marker");
 
@@ -131,10 +134,9 @@ internal static class UpdateUiAcceptance
         Click((Button)window.FindName("InstallButton"));
         var blocked = await Modal<UpdateBlockersDialog>();
         await Idle();
-        var list = (ItemsControl)blocked.FindName("Processes");
-        var group = list.Items.Cast<UpdateBlockerGroup>().Where(g => g.Processes.Where(b => b.Pid == blocker.Id).Any()).Single();
-        Assert(group.IsRelay && group.Selected == true, "MCP relay group selected by default");
-        group.Selected = false;
+        var selection = Descendants<CheckBox>(blocked).Single(c => System.Windows.Automation.AutomationProperties.GetName(c) == Loc.T("Install_RelayGroup"));
+        Assert(selection.IsChecked == true && Texts(blocked).Any(t => t.Contains("PID " + blocker.Id)), "MCP relay group selected by default");
+        selection.IsChecked = false;
         Assert(!((Button)blocked.FindName("CloseButton")).IsEnabled, "Refuse cannot ignore an unchecked group");
         Assert(((TextBlock)blocked.FindName("PreparationSummary")).Visibility == Visibility.Collapsed, "DockPad has no preparation summary");
         blocked.Width = blocked.MinWidth; blocked.Height = blocked.MinHeight;
@@ -149,8 +151,7 @@ internal static class UpdateUiAcceptance
         await Idle();
         Click((Button)blocked.FindName("CloseButton"));
         await Until(() => ((Border)blocked.FindName("ForceWarning")).IsVisible && ((Button)blocked.FindName("CloseButton")).IsEnabled, "soft close leaves explicit force choice");
-        var remaining = (ItemsControl)blocked.FindName("RemainingProcesses");
-        Assert(remaining.Items.Cast<UpdateBlocker>().Where(b => b.Pid == blocker.Id).Any(), "remaining list names the selected PID");
+        Assert(Texts(blocked).Any(t => t.Contains("PID " + blocker.Id)), "remaining rows name the selected PID");
         Capture(blocked, "force-confirm-fr");
         Click(Button(blocked, "Update_Postpone"));
         await Until(() => !blocked.IsVisible, "decline force");
@@ -197,7 +198,8 @@ internal static class UpdateUiAcceptance
     }
     private static async Task<UpdatesDialog> Open(UpdateService service)
     {
-        var window = new UpdatesDialog(service, DockPadUpdates.DialogHost) { Owner = Application.Current.MainWindow };
+        var window = DockPadUpdates.CreateDialog(service);
+        window.Owner = Application.Current.MainWindow;
         _ = window.Dispatcher.BeginInvoke(new Action(() => window.ShowDialog()));
         await Until(() => window.IsVisible && window.IsLoaded, "update dialog opened modally");
         return window;

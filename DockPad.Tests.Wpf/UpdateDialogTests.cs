@@ -2,6 +2,7 @@ using Mue.Wpf;
 using DockPad.Services.UpdateHost;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using DockPad.Services.Localization;
 using Mue;
 
@@ -42,16 +43,16 @@ public class UpdateDialogTests
         var heading = (TextBlock)window.FindName("Heading");
         Assert.Equal(Loc.F("Update_CloseCount", 1), button.Content);
 
-        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        ClickAndWait(window);
 
         Assert.Equal(new[] { (1, false) }, attempts);
-        Assert.Equal(Loc.F("Update_IncompleteTitle", 1), heading.Text);
-        Assert.Equal(new[] { 1 }, ((ItemsControl)window.FindName("RemainingProcesses")).Items.Cast<UpdateBlocker>().Select(b => b.Pid));
-        Assert.Equal(2, Assert.Single(((ItemsControl)window.FindName("Processes")).Items.Cast<UpdateBlockerGroup>()).Processes.Single().Pid);
+        Assert.Equal(Loc.F("Install_BlockersTitle", 2), heading.Text);
+        Assert.Equal(UpdateBlockerState.Failed, blockers[0].State);
+        Assert.Equal(UpdateBlockerState.Idle, blockers[1].State);
         Assert.Equal(Visibility.Visible, ((Border)window.FindName("ForceWarning")).Visibility);
         Assert.Equal(Loc.T("Update_ForceInstall"), button.Content);
 
-        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        ClickAndWait(window);
 
         Assert.Equal(new[] { (1, false), (1, true) }, attempts);
         window.Close();
@@ -61,16 +62,19 @@ public class UpdateDialogTests
     public async Task SuccessfulSelectedClosuresReturnToTheNormalListWithUncheckedPrograms() => await WpfTestHost.Run(() =>
     {
         var editor = new UpdateBlocker { Pid = 2, Name = "Editor" };
+        var relay = new UpdateBlocker { Pid = 1, Name = "DockPad", IsRelay = true, Selected = true };
         var window = new UpdateBlockersDialog(UpdateBlockerQuery.ForDirectory("unused"),
-            new([new() { Pid = 1, Name = "DockPad", IsRelay = true }, editor]),
+            new([relay, editor]),
             host: new DockPadUpdateDialogHost(), shutdownBehavior: UpdateShutdownBehavior.Refuse, refresh: () => Task.FromResult(new UpdateBlockerScan([editor])), close: (_, _) => Task.FromResult(UpdateBlockerCloseResult.Closed));
         var button = (Button)window.FindName("CloseButton");
 
-        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        ClickAndWait(window);
 
         Assert.Equal(Visibility.Collapsed, ((Border)window.FindName("ForceWarning")).Visibility);
-        Assert.Equal(Visibility.Visible, ((ItemsControl)window.FindName("Processes")).Visibility);
-        Assert.Equal(Loc.F("Update_CloseCount", 0), button.Content);
+        Assert.Equal(Visibility.Visible, ((StackPanel)window.FindName("Processes")).Visibility);
+        Assert.Equal(UpdateBlockerState.Closed, relay.State);
+        Assert.Equal(UpdateBlockerState.Idle, editor.State);
+        Assert.Equal(Loc.T("Install_SelectGroup"), button.Content);
         Assert.False(button.IsEnabled);
         window.Close();
     });
@@ -83,12 +87,41 @@ public class UpdateDialogTests
             host: new DockPadUpdateDialogHost(), shutdownBehavior: UpdateShutdownBehavior.Refuse, refresh: () => Task.FromResult(new UpdateBlockerScan(blockers)), close: (_, _) => Task.FromResult(UpdateBlockerCloseResult.StillRunning));
         var button = (Button)window.FindName("CloseButton");
         Assert.False(button.IsEnabled);
-        var group = Assert.Single(((ItemsControl)window.FindName("Processes")).Items.Cast<UpdateBlockerGroup>());
-
-        group.Selected = true;
+        var root = (FrameworkElement)window.Content;
+        root.Measure(new Size(720, 660));
+        root.Arrange(new Rect(0, 0, 720, 660));
+        root.UpdateLayout();
+        var selection = Assert.Single(Descendants(root).OfType<CheckBox>());
+        selection.IsChecked = true;
 
         Assert.True(button.IsEnabled);
         Assert.Equal(Loc.F("Update_CloseCount", 2), button.Content);
+        Assert.All(blockers, b => Assert.True(b.Selected));
         window.Close();
     });
+
+    private static void ClickAndWait(UpdateBlockersDialog window)
+    {
+        ((Button)window.FindName("CloseButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        WpfTestHost.PumpUntilCompleted(WaitAsync());
+        async Task WaitAsync()
+        {
+            var deadline = DateTime.UtcNow.AddSeconds(10);
+            while (!((Button)window.FindName("RetryButton")).IsEnabled)
+            {
+                if (DateTime.UtcNow > deadline) throw new TimeoutException("Blocker operation did not complete");
+                await Task.Delay(10);
+            }
+        }
+    }
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            yield return child;
+            foreach (var nested in Descendants(child)) yield return nested;
+        }
+    }
 }

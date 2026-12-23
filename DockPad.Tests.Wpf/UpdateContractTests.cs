@@ -10,6 +10,32 @@ namespace DockPad.Tests;
 
 public class UpdateContractTests
 {
+    [Fact]
+    public Task AnimatedInstallationAllowsItsUpdateOwnerButStillRefusesAnEditor() => WpfTestHost.Run(() =>
+    {
+        using var service = new UpdateService(new FakeUpdateBackend());
+        var updates = Services.UpdateHost.DockPadUpdates.CreateDialog(service);
+        var flow = new UpdateBlockersDialog(UpdateBlockerQuery.ForDirectory("unused"), new([]), new Host(), UpdateShutdownBehavior.Refuse);
+        var app = Assert.IsType<App>(Application.Current);
+        try
+        {
+            updates.Show();
+            flow.Owner = updates;
+            flow.Show();
+            Assert.True(app.CheckForUpdate(flow));
+            var editor = new Window();
+            try
+            {
+                app.Dispatcher.BeginInvoke(new Action(() =>
+                    app.Windows.OfType<AppDialog>().Single().Close()));
+                Assert.False(app.CheckForUpdate(flow));
+            }
+            finally { editor.Close(); }
+            Assert.True(app.CheckForUpdate(flow));
+        }
+        finally { flow.Close(); updates.Close(); }
+    });
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
