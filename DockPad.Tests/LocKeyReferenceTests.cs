@@ -51,8 +51,8 @@ public class LocKeyReferenceTests
     /// </summary>
     private static readonly string[] DynamicFamilies = ["Key_"];
 
-    // Les traductions Update_ sont fournies à Mue par LocUpdateTexts.
-    private static readonly string[] ExternalFamilies = ["Update_"];
+    // Les traductions de Mue sont fournies par LocUpdateTexts (Update_ et Install_ depuis 0.8.0).
+    private static readonly HashSet<string> ExternalKeys = UpdateTextKeys.All.ToHashSet(StringComparer.Ordinal);
 
     [Fact]
     public void ToutesLesClesCiteesExistentDansLesRessources()
@@ -74,7 +74,7 @@ public class LocKeyReferenceTests
 
         var orphelines = Keys()
             .Where(k => !cited.Contains(k))
-            .Where(k => !ExternalFamilies.Any(f => k.StartsWith(f, StringComparison.Ordinal)))
+            .Where(k => !ExternalKeys.Contains(k))
             .Where(k => !DynamicFamilies.Any(f => k.StartsWith(f, StringComparison.Ordinal)))
             .OrderBy(k => k, StringComparer.Ordinal)
             .ToList();

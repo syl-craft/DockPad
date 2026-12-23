@@ -2212,4 +2212,190 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
   <data name="Quick_NoProcessSwitch" xml:space="preserve">
     <value>L4 c0nf1gur4t10n d3 b45cul3 v3r5 l3 pr0c355u5 35t 4b53nt3.</value>
   </data>
+  <data name="Update_WorkingDirectoryReason" xml:space="preserve">
+    <value>L4nc3 d3pu15 l3 d05513r d3 D0ckP4d : 1l 3n g4rd3 l’4cc35. F3rm3z l3 pr0gr4mm3 ; p0ur un t3rm1n4l, f3rm3z 54 f3n3tr3.</value>
+  </data>
+  <data name="Update_FilesReason" xml:space="preserve">
+    <value>Ut1l153 d35 f1ch13r5 d3 D0ckP4d. F3rm3z l3 pr0gr4mm3.</value>
+  </data>
+  <data name="Update_RelaunchedBy" xml:space="preserve">
+    <value>R3l4nc3 p4r {0}. F3rm3z 54 f3n3tr3 0u l3 pr0gr4mm3 p4r3nt.</value>
+  </data>
+  <data name="Update_RespawnLimit" xml:space="preserve">
+    <value>{0} r3l4nc3 c3 pr0gr4mm3 : f3rm3z {0} 0u r33554y3z plu5 t4rd.</value>
+  </data>
+  <data name="Update_BlockerClosing" xml:space="preserve">
+    <value>F3rm3tur3…</value>
+  </data>
+  <data name="Update_BlockerChecking" xml:space="preserve">
+    <value>V3r1f1c4t10n…</value>
+  </data>
+  <data name="Update_BlockerClosed" xml:space="preserve">
+    <value>F3rm3 ✓</value>
+  </data>
+  <data name="Update_BlockerFailed" xml:space="preserve">
+    <value>3ch3c d3 l4 f3rm3tur3</value>
+  </data>
+  <data name="Update_RollbackTitle" xml:space="preserve">
+    <value>L4 m153 4 j0ur v3r5 {0} n’4 p45 pu 5’1n5t4ll3r</value>
+  </data>
+  <data name="Update_RollbackFilesInUse" xml:space="preserve">
+    <value>D35 pr0gr4mm35 0nt g4rd3 l’4cc35 4u d05513r d’1n5t4ll4t10n. F3rm3z-l35, pu15 r33554y3z.</value>
+  </data>
+  <data name="Update_RollbackInstallerError" xml:space="preserve">
+    <value>L’1n5t4ll3ur 4 51gn4l3 un3 3rr3ur. V0u5 p0uv3z r33554y3r l’1n5t4ll4t10n 0u r3v3n1r plu5 t4rd.</value>
+  </data>
+  <data name="Update_RollbackUnknown" xml:space="preserve">
+    <value>L4 v3r510n pr3c3d3nt3 4 3t3 r35t4ur33. L4 c4u53 n’4 p45 pu 3tr3 d3t3rm1n33 ; f3rm3z l35 pr0gr4mm35 1nd1qu35 3t r33554y3z.</value>
+  </data>
+  <data name="Update_RetryInstallation" xml:space="preserve">
+    <value>R33554y3r l’1n5t4ll4t10n</value>
+  </data>
+  <data name="Update_CloseRetryCount" xml:space="preserve">
+    <value>F3rm3r {0} 3t r33554y3r l’1n5t4ll4t10n</value>
+  </data>
+  <data name="Install_State_Searching" xml:space="preserve">
+    <value>Pr3p4r4t10n</value>
+  </data>
+  <data name="Install_State_Blockers" xml:space="preserve">
+    <value>4v4nt d’1n5t4ll3r</value>
+  </data>
+  <data name="Install_State_Closing" xml:space="preserve">
+    <value>F3rm3tur3</value>
+  </data>
+  <data name="Install_State_Installing" xml:space="preserve">
+    <value>1n5t4ll4t10n</value>
+  </data>
+  <data name="Install_State_Succeeded" xml:space="preserve">
+    <value>T3rm1n3</value>
+  </data>
+  <data name="Install_State_Failed" xml:space="preserve">
+    <value>M153 4 j0ur n0n 1n5t4ll33</value>
+  </data>
+  <data name="Install_WindowTitle" xml:space="preserve">
+    <value>M153 4 j0ur d3 D0ckP4d</value>
+  </data>
+  <data name="Install_SearchTitle" xml:space="preserve">
+    <value>R3ch3rch3 d35 pr0gr4mm35 0uv3rt5…</value>
+  </data>
+  <data name="Install_SearchHelp" xml:space="preserve">
+    <value>D0ckP4d v3r1f13 qu3 r13n n’3mp3ch3 l’1n5t4ll4t10n d3 {0}.</value>
+  </data>
+  <data name="Install_BlockersTitle" xml:space="preserve">
+    <value>{0} pr0gr4mm35 4 f3rm3r</value>
+  </data>
+  <data name="Install_BlockersHelp" xml:space="preserve">
+    <value>1l5 ut1l153nt D0ckP4d. Ch0151553z l35 gr0up35 4 f3rm3r 4v4nt l’1n5t4ll4t10n.</value>
+  </data>
+  <data name="Install_ClosingTitle" xml:space="preserve">
+    <value>F3rm3tur3 d35 pr0gr4mm35</value>
+  </data>
+  <data name="Install_ClosingHelp" xml:space="preserve">
+    <value>Ch4qu3 pr0gr4mm3 r3ç01t un3 d3m4nd3 d3 f3rm3tur3.</value>
+  </data>
+  <data name="Install_InstallingTitle" xml:space="preserve">
+    <value>1n5t4ll4t10n d3 {0}</value>
+  </data>
+  <data name="Install_InterruptedTitle" xml:space="preserve">
+    <value>L’1n5t4ll4t10n 5’1nt3rr0mpt</value>
+  </data>
+  <data name="Install_InstallingHelp" xml:space="preserve">
+    <value>D0ckP4d 53 f3rm3 3t 53 r3l4nc3 t0ut 53ul : r13n 4 f41r3.</value>
+  </data>
+  <data name="Install_SuccessTitle" xml:space="preserve">
+    <value>D0ckP4d {0} 35t 1n5t4ll3</value>
+  </data>
+  <data name="Install_SuccessDuration" xml:space="preserve">
+    <value>R3d3m4rr3 3n {0} 53c0nd35.</value>
+  </data>
+  <data name="Install_SuccessHelp" xml:space="preserve">
+    <value>L3 r3d3m4rr4g3 c0nf1rm3 qu3 l4 m153 4 j0ur 35t 1n5t4ll33.</value>
+  </data>
+  <data name="Install_FailedTitle" xml:space="preserve">
+    <value>{0} n’4 p45 pu 5’1n5t4ll3r</value>
+  </data>
+  <data name="Install_FailedHelp" xml:space="preserve">
+    <value>D0ckP4d 35t r3v3nu 4 {0}. V01c1 c3 qu1 bl0qu3.</value>
+  </data>
+  <data name="Install_StepClosed" xml:space="preserve">
+    <value>Pr0gr4mm35 f3rm35</value>
+  </data>
+  <data name="Install_StepExiting" xml:space="preserve">
+    <value>D0ckP4d 53 f3rm3</value>
+  </data>
+  <data name="Install_StepInstalling" xml:space="preserve">
+    <value>1n5t4ll4t10n d3 {0}</value>
+  </data>
+  <data name="Install_StepRestart" xml:space="preserve">
+    <value>R3d3m4rr4g3</value>
+  </data>
+  <data name="Install_RestartNote" xml:space="preserve">
+    <value>C3tt3 f3n3tr3 r34pp4r41t 4u r3d3m4rr4g3 p0ur c0nf1rm3r.</value>
+  </data>
+  <data name="Install_InProgress" xml:space="preserve">
+    <value>3n c0ur5…</value>
+  </data>
+  <data name="Install_ClosingCount" xml:space="preserve">
+    <value>F3rm3tur3 {0} / {1}…</value>
+  </data>
+  <data name="Install_Searching" xml:space="preserve">
+    <value>R3ch3rch3…</value>
+  </data>
+  <data name="Install_SearchAgain" xml:space="preserve">
+    <value>Ch3rch3r 4 n0uv34u</value>
+  </data>
+  <data name="Install_ReasonFiles" xml:space="preserve">
+    <value>Ut1l153nt l35 f1ch13r5 d3 D0ckP4d</value>
+  </data>
+  <data name="Install_ReasonDirectory" xml:space="preserve">
+    <value>G4rd3nt l3 d05513r d3 D0ckP4d 0uv3rt</value>
+  </data>
+  <data name="Install_ReasonBoth" xml:space="preserve">
+    <value>Ut1l153nt l35 f1ch13r5 3t g4rd3nt l3 d05513r d3 D0ckP4d 0uv3rt</value>
+  </data>
+  <data name="Install_Closed" xml:space="preserve">
+    <value>f3rm3</value>
+  </data>
+  <data name="Install_Waiting" xml:space="preserve">
+    <value>3n 4tt3nt3</value>
+  </data>
+  <data name="Install_Relaunched" xml:space="preserve">
+    <value>r3l4nc3 p4r {0} · 35541 {1} 5ur 3</value>
+  </data>
+  <data name="Install_RespawnNote" xml:space="preserve">
+    <value>{0} 4 r3l4nc3 un pr0gr4mm3 4u551t0t f3rm3. Mu3 l3 r3f3rm3, tr015 355415 4u plu5 ; 4u-d3l4, f3rm3z l4 f3n3tr3 0u l4 535510n {0}.</value>
+  </data>
+  <data name="Install_NotesTitle" xml:space="preserve">
+    <value>N0uv34ut35 d3 {0}</value>
+  </data>
+  <data name="Install_AllNotes" xml:space="preserve">
+    <value>V01r t0ut35 l35 n0uv34ut35</value>
+  </data>
+  <data name="Install_RetryOne" xml:space="preserve">
+    <value>F3rm3r {0} 3t r33554y3r</value>
+  </data>
+  <data name="Install_Retry" xml:space="preserve">
+    <value>R33554y3r</value>
+  </data>
+  <data name="Install_RollbackDirectory" xml:space="preserve">
+    <value>Un pr0gr4mm3 g4rd3 l3 d05513r d3 D0ckP4d 0uv3rt</value>
+  </data>
+  <data name="Install_RelayGroup" xml:space="preserve">
+    <value>R3l415 MCP d35 535510n5 14</value>
+  </data>
+  <data name="Install_DirectoryGroup" xml:space="preserve">
+    <value>L4nc35 d3pu15 D0ckP4d</value>
+  </data>
+  <data name="Install_StepDone" xml:space="preserve">
+    <value>f41t3</value>
+  </data>
+  <data name="Install_StepFailed" xml:space="preserve">
+    <value>3ch3c</value>
+  </data>
+  <data name="Install_SelectGroup" xml:space="preserve">
+    <value>Ch0151553z 4u m01n5 un gr0up3</value>
+  </data>
+  <data name="Install_StepChecked" xml:space="preserve">
+    <value>Pr0gr4mm35 v3r1f135</value>
+  </data>
 </root>

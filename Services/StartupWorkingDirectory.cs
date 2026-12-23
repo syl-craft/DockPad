@@ -3,6 +3,7 @@ using System.IO;
 namespace DockPad.Services;
 
 /// <summary>Libère current\ avant tout relais, chargement WPF ou démarrage MCP.</summary>
+// Mue 0.8.0 LeaveInstallDirectory ne prévoit ni repli Temp ni journalisation : garder cette mécanique unique.
 internal static class StartupWorkingDirectory
 {
     public static void Initialize()

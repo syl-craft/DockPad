@@ -179,7 +179,6 @@ public partial class App : Application
             Services.BrowserRegistrationService.RefreshExisting();
             Secrets.SecretMenu.RefreshExisting();
         }
-        Services.UpdateHost.DockPadUpdates.VerifyLaunch();
         Services.UpdateHost.DockPadUpdates.Service.StartPolling();
 
         _updateRelays = new(action => Dispatcher.BeginInvoke(action), args =>
@@ -219,6 +218,19 @@ public partial class App : Application
 
         if (injectPath is not null)
             Dispatcher.BeginInvoke(() => Secrets.SecretInjection.Handle(injectPath));
+
+        // Après les tubes : le dialogue modal peut préparer une nouvelle installation.
+        // Mue n'affiche aucun constat si le propriétaire est masqué (démarrage URL/injection).
+        void QueueUpdateLaunch() => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ContextIdle,
+            new Action(async () => await Services.UpdateHost.DockPadUpdates.HandleLaunchAsync(_mainWindow)));
+        void OnFirstVisible(object sender, DependencyPropertyChangedEventArgs args)
+        {
+            if (!_mainWindow.IsVisible) return;
+            _mainWindow.IsVisibleChanged -= OnFirstVisible;
+            QueueUpdateLaunch();
+        }
+        if (_mainWindow.IsVisible) QueueUpdateLaunch();
+        else _mainWindow.IsVisibleChanged += OnFirstVisible;
     }
 
     /// <summary>Pipe du clic droit « Injecter les secrets… », jumeau de celui des URL.</summary>
@@ -501,7 +513,12 @@ public partial class App : Application
 
     public bool CheckForUpdate(Window updateDialog)
     {
-        var open = Windows.Cast<Window>().Where(w => w != _mainWindow && w != updateDialog).ToArray();
+        // Mue 0.8 prépare depuis la fenêtre animée, enfant du dialogue de téléchargement.
+        // Seule cette chaîne de propriétaires Mue fait partie de l'installation en cours.
+        var updateWindows = new HashSet<Window> { updateDialog };
+        for (var owner = updateDialog.Owner; owner is Mue.Wpf.UpdatesDialog or Mue.Wpf.UpdateBlockersDialog; owner = owner.Owner)
+            updateWindows.Add(owner);
+        var open = Windows.Cast<Window>().Where(w => w != _mainWindow && !updateWindows.Contains(w)).ToArray();
         if (open.Length > 0)
         {
             AppDialog.Info(Loc.T("Update_CloseDialogs"), Loc.T("Update_Title"), updateDialog);

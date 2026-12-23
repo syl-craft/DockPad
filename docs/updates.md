@@ -18,7 +18,7 @@ Velopack doit renommer `current\` pour remplacer la version installée. Sous Win
 qui garde ce dossier comme dossier de travail empêche ce renommage (`os error 32`), même si son
 exécutable se trouve ailleurs. Ses enfants héritent du même dossier : terminaux, consoles et
 programmes ouverts depuis les tuiles ou la recherche peuvent donc bloquer la mise à jour sans
-apparaître parmi les bloqueurs détectés par leur chemin d'exécutable.
+être repérés par leur seul chemin d'exécutable. Mue 0.8.0 détecte aussi ces dossiers courants.
 
 `Program` quitte ce dossier avant tout relais ou démarrage WPF, y compris en mode MCP, URL et
 injection : profil utilisateur, puis dossier temporaire si nécessaire, avec échec journalisé par
@@ -32,91 +32,127 @@ transmettent aussi le dossier retenu à leurs arguments. Une garde des sources e
 la règle et du démarrage protègent cet invariant, y compris pour `DockPadTerminal` et les relais.
 Les processus lancés par une ancienne version gardent leur ancien dossier jusqu'à leur fermeture.
 
-## Bibliothèque Mue
+## Bibliothèque Mue 0.8.0
 
-Mue 0.4.0 : DockPad conserve `Refuse` et un `Summary` nul, donc ni confirmation ni Ignorer, et n'appelle ni
-`AddMissingDefaults` ni `SetTheme` : son thème et sa barre de titre restent les siens. Il fournit tous les textes de Mue
-dans ses trois RESX, 1337 comprise ; `UpdateDependencyGuardTests` échoue si Mue ajoute une clé que DockPad n'a pas.
-Mue 0.4.1 corrige seulement le cas d'une appli qui n'appelle pas `VelopackApp.Run` ; DockPad l'appelle
-(`Program.cs`), rien ne change pour lui.
-Mue 0.5.0 ajoute `UpdateCommand`, la mise à jour en ligne de commande, sans changer la fenêtre : voir
-« Ligne de commande » ci-dessous.
-Mue 0.6.0 affiche en bas de la fenêtre Mises à jour le crédit « Mises à jour par Mue » (plume et lien vers
-GitHub) : DockPad le garde (constructeur sans options) et fournit `Update_Credit` dans ses trois RESX. Contraste
-de `Brush.TextSubtle` sur son pied : 5,2 à 5,7 en clair, 6,2 à 7,1 en sombre.
-Mue 0.6.2 : l'indicateur de version en bas de la grille est la pastille `UpdateBadge` de Mue, avec son style par
-défaut (contour au repos, retour au survol). Ses marges verticales de -6 px gardent la hauteur de la barre.
+Le moteur et les fenêtres viennent de [Mue](https://github.com/syl-craft/Mue), version **0.8.0** :
+`Mue` porte le cœur sans WPF ni Velopack, `Mue.Velopack` le backend **Velopack 1.2.161** et ses
+chemins, `Mue.Wpf` les dialogues. DockPad ne référence pas `Mue.Avalonia` : son passage à Avalonia
+12.2.2 en 0.7.1 ne le concerne pas. L'option `AutomaticCheck.AtStartup` de 0.7.0 reste inutilisée ;
+DockPad conserve la recherche `Periodic` (20 secondes, réveil toutes les 15 minutes, six heures
+entre recherches). Les signatures existantes sont conservées en 0.8.0, mais la présentation et
+le propriétaire reçu par l'hôte changent.
 
-Le moteur, ses contrats et ses tests génériques vivent dans le dépôt
-[Mue](https://github.com/syl-craft/Mue), version **0.6.3** : `Mue` porte le cœur sans WPF ni
-Velopack, `Mue.Velopack` le backend **Velopack 1.2.161** et ses chemins, `Mue.Wpf` les dialogues.
-`Services/Updates` et les deux dialogues locaux n'existent plus dans DockPad.
+`Services/UpdateHost` conserve les adaptateurs DockPad : textes, journal, réglages, classification
+MCP, `AppInstallation`, `PendingRelays`, préparation et sortie. `DockPadUpdates.CreateDialog()`
+fournit le dialogue et les mêmes `UpdatesDialogOptions` que le traitement du lancement, avec
+`ApplicationIcon` chargé depuis `DockPad;component/app.ico` (plus grande image du fichier ICO).
+Le crédit Mue reste affiché. `ShutdownBehavior` reste `Refuse`, `LatestReleaseOnly` reste faux.
 
-`Services/UpdateHost` conserve les adaptateurs DockPad : `LocUpdateTexts` configure les
-traductions au chargement du module, les clés RESX `Update_*` restent dans DockPad, le journal
-et les réglages restent ceux de l'application. La classification MCP, `AppInstallation`,
-`PendingRelays`, la préparation et la sortie restent aussi dans l'hôte.
-`DockPadUpdates.Service` fournit le moteur ; `DockPadUpdates.CreateDialog()` fournit le dialogue.
-Les appelants qui injectent un moteur de fixture peuvent construire `Mue.Wpf.UpdatesDialog`
-avec leurs dépendances explicites.
+### Lancement et reprise après échec
 
-Les contrats sont `IUpdateTexts`, `IUpdateLog`, `IUpdateSchedule`, `IUpdateBackend`,
-`IUpdateBlockerClassifier`, `IUpdateBlockerFinder` et `IUpdateDialogHost` (propriétaire `object`,
-sans type WPF). `UpdateServiceOptions` injecte `CanSearch` et `TimeProvider` ; les délais
-restent 20 secondes, 15 minutes et six heures entre recherches.
-`WindowsUpdateBlockerFinder` conserve Restart Manager, WMI et le contrôle PID/date avant
-fermeture. `UpdateBlockers` conserve les opérations pures de sélection et d'identité.
+Le démarrage résident remplace la vérification isolée par
+`await Mue.Wpf.UpdatesDialog.HandleLaunchAsync(service, dialogHost, mainWindow, options)`.
+L'appel est programmé sur le Dispatcher après installation des tubes. Lors d'un démarrage en
+arrière-plan par URL ou injection, il attend le premier affichage de la grille : Mue consomme le
+marqueur mais n'affiche aucun résultat si la propriétaire est masquée. Aucun appel préalable à
+`VerifyLaunch` n'est conservé dans DockPad. Succès et retour arrière sont journalisés avec les versions.
 
-Les dialogues `Mue.Wpf` utilisent les mêmes ressources de style de l'application. Leur extension
-`{mue:T}` suit `UpdateTexts.LanguageChanged` ; le convertisseur booléen appartient à la fenêtre.
-`ShutdownBehavior` vaut `Refuse` pour les binaires adaptés de DockPad. Le backend standard
-choisit `Kill` sur Windows et `AskToQuit` sur macOS. `LatestReleaseOnly` reste désactivé dans DockPad. `UpdateDependencyGuardTests` interdit la réintroduction des sources
-extraites dans DockPad ; la garde des traductions reconnaît les clés `Update_*` fournies à Mue.
+Un lancement ordinaire n'ouvre rien et ne scanne pas les processus. Un redémarrage vérifié montre
+la confirmation verte, la durée et les notes téléchargées ; `ShowSuccessWindow` garde sa valeur
+vraie. Un retour arrière montre le diagnostic rouge et les programmes bloquants. Réessayer demande
+leur fermeture puis reprend recherche, téléchargement, vérification, préparation et application.
+Les processus non présélectionnés peuvent être fermés depuis ce diagnostic. Aucun parent n'est
+fermé automatiquement ; les relances autorisées sont limitées à trois générations par Mue.
 
-`CheckAsync` contrôle le profil et les fenêtres ouvertes sans préparer l'application.
-`PrepareAsync`, appelé une seule fois après résolution et contrôle final des bloqueurs,
-attend `PendingWrites`, retire les secrets du presse-papier puis contrôle de nouveau les fenêtres.
-Reporter ne vide donc plus le presse-papier. Le résumé facultatif de vérification est nul dans
-DockPad : les deux dialogues gardent leur géométrie.
-
-`FileUpdatePendingStore` utilise `AppPaths.UpdatePending` (`update-pending-version` dans le
-profil), distinct du marqueur d'installation `.dockpad-update`. Le démarrage résident appelle
-`VerifyLaunch` et journalise succès ou retour arrière avec les versions attendue et courante.
+`FileUpdatePendingStore` conserve `AppPaths.UpdatePending` (`update-pending-version` dans le
+profil), distinct de `.dockpad-update`. L'extension facultative `IUpdateInstallationStore`, déjà
+implémentée par ce magasin, écrit les métadonnées dans le fichier adjacent `.installation.json`.
+Les anciens marqueurs restent acceptés, sans durée ni notes si ces informations manquent.
 `OnRestarted` et `AppInstallation.EndUpdate` conservent leur rôle.
 
-La détection lit chemin et date de démarrage avec un accès Windows limité. Un processus illisible
-signalé par Restart Manager reste bloquant, avec la mention « informations indisponibles » et son PID.
-Le classifieur conserve les exclusions du lanceur stable hors de tous les chemins de la requête.
+### Fenêtre animée, consentement et palettes
 
-`LocUpdateTexts.TryGet` permet le repli vers les textes fr/en de Mue pour les clés absentes de DockPad.
-`MueStyleKeys.Missing` est vérifié avec les deux thèmes ; DockPad n'ajoute pas les styles par défaut.
-Le bouton `TxtVersion` reste local : le nouveau `UpdateBadge` impose une cible de 40 px et une
-pastille de 26 px, contrairement à la géométrie actuelle, et son intégration n'a pas de référence
-complète sans mise à jour permettant de garantir l'identité pixel.
+La nouvelle fenêtre de 720 × 660 présente recherche, groupes de bloqueurs, fermeture, relances,
+étapes, succès et échec. La progression d'installation suit des jalons ; le backend n'expose pas
+un pourcentage de copie. Seul le lancement vérifié confirme le succès. Les préférences Windows
+de réduction des animations restent gérées par Mue.
 
-Le flux local est défini par `MueFeed` dans `Directory.Build.props`, par défaut
-`C:\Users\Sylvain\nuget-local`, surchargeable avec `-p:MueFeed=...`. `MueVersion` vaut `0.6.3` par défaut et se surcharge avec
-`-p:MueVersion=0.6.3-bN.M` pour les trois références. Le script `pack.ps1` du
-dépôt Mue compile, teste et publie les trois paquets. Une version publiée ne s'écrase pas :
-augmenter la version pour éviter un ancien paquet dans le cache NuGet.
+`CheckAsync` vérifie sans effet de bord. Après résolution des bloqueurs et contrôle final des
+identités, `PrepareAsync` attend `PendingWrites`, retire les secrets du presse-papier puis vérifie
+encore les fenêtres. Reporter ne prépare pas l'hôte. Le résumé reste nul. **Depuis 0.8.0,
+`PrepareAsync` reçoit la fenêtre animée, dont le propriétaire est le dialogue de téléchargement.**
+`App.CheckForUpdate` autorise cette chaîne de propriétaires Mue ; toute autre fenêtre ouverte
+continue de bloquer. Sans cette adaptation, le parent serait lui-même pris pour un dialogue à fermer.
 
-Dans `package.yml`, CI extrait `syl-craft/Mue` au tag `v0.6.3`, empaquette vers un dossier
-temporaire du runner et passe ce flux aux tests. La variable `MueFeed` reste disponible pour
-le packaging et les bancs suivants. Les sources Mue temporaires sont retirées avant le build
-DockPad pour ne pas être prises par ses globs. Le dépôt distant et le tag doivent exister
-avant l'exécution de ce workflow.
+Les dix nouveaux jetons sont fournis dans `DockPad.Core/Themes/Light.xaml` et `Dark.xaml` :
+`Brush.Success`, `Warning`, `WarningSurface`, `GroupRelay`, `GroupDirectory`, `GroupFiles`,
+`ProgressTrack`, `Footer`, `ActionForeground` et `DangerForeground` (tous préfixés par `Brush.`).
+Ils reprennent les surfaces et le bleu/violet de DockPad, complétés par vert de succès et orange
+d'avertissement. Le texte sur l'accent reste blanc aussi en sombre, puisque le bleu DockPad reste
+`#0078D4` ; le texte du bouton d'échec sombre est foncé sur le rouge clair. Les ressources dynamiques
+suivent la bascule à chaud. DockPad n'appelle ni `AddMissingDefaults` ni `SetTheme` ; sa barre de
+titre et sa palette restent gérées par `ThemeService`. Les tests contrôlent la complétude du
+contrat de styles et le contraste AA des nouvelles paires dans les deux thèmes.
 
-### Flux de validation des préversions
+`LocUpdateTexts` fournit les **152 clés Mue**, dont les 62 nouvelles chaînes `Update_*` et
+`Install_*`, dans les trois RESX. `{AppName}` devient explicitement `DockPad` dans les textes de
+l'hôte : Mue ne substitue ce jeton que dans ses propres ressources. La langue 1337 est régénérée
+par `tools/generate-leet-resx.ps1`. Les gardes utilisent `UpdateTextKeys.All` pour reconnaître les
+clés externes, et signalent toute nouvelle traduction manquante.
 
-Dans Mue : `dotnet build Mue.sln -m:4`, puis `dotnet test Mue.sln -m:4 --filter "Category!=RealMachine"`,
-puis `./pack.ps1 -Feed <TMP>/feed -Version 0.6.3-bN.M -SkipTests`. Chaque nouvel empaquetage
-utilise un nouveau numéro, sans écrire dans le flux de production.
+Le scan Windows ajoute les dossiers courants (PEB x64/WOW64) aux images et fichiers ouverts,
+avec raisons combinables et contrôle PID/date. L'enrichissement x64 ne fait plus de parcours WMI
+global. Les processus illisibles signalés par Restart Manager restent bloquants. Les dossiers
+courants ne peuvent jamais être délégués à l'installeur, même avec une autre politique que `Refuse`.
+`StartupWorkingDirectory.Initialize()` reste l'unique changement de dossier au démarrage :
+`Mue.UpdatePaths.LeaveInstallDirectory()` n'essaie que le profil utilisateur, sans repli Temp ni
+journalisation d'échec. `LaunchWorkingDirectory` reste responsable de chaque programme lancé.
 
-Dans DockPad, passer `-p:MueFeed=<TMP>/feed -p:MueVersion=0.6.3-bN.M` au build et aux tests ciblés
-Update/LocKey/Translation/Leet/Resx/Style, puis aux tests WPF Update et à la compilation de DialogShot
-et AppAcceptanceHook. Les tests `RealMachine` restent exécutables hors bac à sable.
-Les 108 captures DialogShot fr/en/qps-Ploc × clair/sombre/bascule sont comparées pixel par pixel
-aux références. `update-blockers-incomplete` est une fixture supplémentaire, hors comparaison.
+### Validation et captures
+
+```powershell
+dotnet build DockPad.sln -m:4
+dotnet test DockPad.Tests -m:4
+dotnet test DockPad.Tests.Wpf -m:4
+dotnet build tools/DialogShot -m:4
+dotnet build tools/AppAcceptanceHook -m:4
+$env:DOCKPAD_SHOT_THEME = 'dark' # light, dark ou dark-switch
+./tools/DialogShot/bin/Debug/net8.0-windows/DialogShot.exe update-install-failed fr artifacts/mue-0.8.0/dark/fr/failed.png
+```
+
+Les cibles `update-install-{searching,blockers,closing,relaunched,installing,succeeded,failed}`
+utilisent la présentation de Mue avec données et opérations factices, sans démarrage de DockPad,
+scan réel ni installation. Les API internes `Preview`/`ShowSuccess` et le mouvement réduit sont
+atteints par réflexion uniquement dans l'outil de capture. Sortie locale :
+`artifacts/mue-0.8.0/{light,dark,dark-switch}/{fr,en,qps-Ploc}/`, **63 PNG**, sept états × trois
+langues × trois modes de thème, ignorés par git. Le mode `dark-switch` remplace la palette après
+construction de la fenêtre. Ces images fixes valident les états finaux ; elles ne mesurent pas
+la fluidité des animations. Les 21 PNG sombres et leurs équivalents après bascule sont identiques
+(fichiers de même empreinte). Deux captures du dialogue d'entrée complètent ces états :
+`artifacts/mue-0.8.0/updates-light.png` et `updates-dark.png`. Les tests WPF exercent aussi les
+vraies fenêtres de succès/retour arrière, la consommation du marqueur, l'icône, le changement de palette et le refus d'un éditeur
+ouvert. Ils montent les ressources via `ShotApp`, sans `App.OnStartup`.
+
+Validation locale du 23 décembre 2026 : **2 175 tests de cœur et 142 tests WPF réussis**, aucun
+échec ni test ignoré, commandes avec `-m:4`. Solution, DialogShot et AppAcceptanceHook compilés.
+Le hook d'acceptation a été adapté mais n'a pas été exécuté, puisqu'il démarre DockPad. Les
+avertissements existants NU1903 (YamlDotNet et ILCompiler) restent hors périmètre de cette migration.
+
+Limites du contrat utiles aux consommateurs : propriétaire visible indispensable à
+`HandleLaunchAsync`, absence de repli Temp dans `LeaveInstallDirectory`, changement du propriétaire
+de préparation et des contrôles visuels nommés (`Processes` devient `StackPanel`, l'ancienne liste
+`RemainingProcesses` disparaît). `ShowBlockers` personnalisé conserve son parcours, mais contourne
+la présentation intégrée pendant la préparation. Les pluriels de certains nouveaux textes Mue
+restent littéraux (par exemple « 1 programmes à fermer ») ; DockPad reprend ces traductions.
+Aucun défaut bloquant du paquet n'a été constaté ; aucune source Mue n'a été modifiée.
+
+Le flux local est `MueFeed` dans `Directory.Build.props`, par défaut
+`C:\Users\Sylvain\nuget-local`, surchargeable avec `-p:MueFeed=...`. `MueVersion` vaut `0.8.0` et
+se surcharge pour les trois références. Une version publiée ne s'écrase pas (cache NuGet).
+Dans `package.yml`, CI extrait Mue au tag `v0.8.0`, empaquette vers un flux temporaire et le passe
+aux tests. Ce tag doit exister avant exécution du workflow ; aucune publication n'est effectuée
+par cette migration. Pour une préversion, passer `-p:MueFeed=<TMP>/feed -p:MueVersion=0.8.0-bN.M`
+aux builds et tests. Ne pas exécuter `test-app.ps1` pour cette validation : il lance DockPad.
 
 ## Adaptation native à maintenir
 

@@ -64,4 +64,15 @@
     <SolidColorBrush x:Key="Brush.DangerSurface" Color="#FDF0EF"/>   <!-- fond d'erreur doux -->
     <SolidColorBrush x:Key="Brush.DangerBorder" Color="#F1C3BE"/>   <!-- bordure d'erreur douce -->
     <SolidColorBrush x:Key="Brush.AccentText" Color="#005A9E"/>   <!-- texte d'accent sur fond doux -->
+    <!-- Contrat de la fenetre animee de Mue 0.8.0, adapte a la palette DockPad. -->
+    <SolidColorBrush x:Key="Brush.Success" Color="#0F7B0F"/>   <!-- confirmation de reussite -->
+    <SolidColorBrush x:Key="Brush.Warning" Color="#AD5400"/>   <!-- relance ou avertissement -->
+    <SolidColorBrush x:Key="Brush.WarningSurface" Color="#FFF4CE"/>   <!-- fond de relance -->
+    <SolidColorBrush x:Key="Brush.GroupRelay" Color="#7C3AED"/>   <!-- groupe des relais MCP -->
+    <SolidColorBrush x:Key="Brush.GroupDirectory" Color="#0078D4"/>   <!-- groupe des dossiers courants -->
+    <SolidColorBrush x:Key="Brush.GroupFiles" Color="#7C3AED"/>   <!-- groupe des fichiers ouverts -->
+    <SolidColorBrush x:Key="Brush.ProgressTrack" Color="#DDDDDD"/>   <!-- piste de progression -->
+    <SolidColorBrush x:Key="Brush.Footer" Color="#FAFAFA"/>   <!-- pied de la fenetre animee -->
+    <SolidColorBrush x:Key="Brush.ActionForeground" Color="#FFFFFF"/>   <!-- texte sur le bouton accent -->
+    <SolidColorBrush x:Key="Brush.DangerForeground" Color="#FFFFFF"/>   <!-- texte sur le bouton danger -->
 </ResourceDictionary>
