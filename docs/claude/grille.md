@@ -56,5 +56,5 @@ et des sites, plutôt que des exemples dessinés de la maquette.
 
 La fenêtre des entrées du menu Windows porte désormais ce nom explicitement, pour la distinguer
 des tuiles. Les nouveaux états de capture `tile-url`, `tile-terminal`, `tile-switch` complètent
-`tile-new`, `tile-folder`, `tile-error`. L’index illustré se trouve dans
-`docs/screenshots/creation/README.md`.
+`tile-new`, `tile-folder`, `tile-error`. Les captures se rangent hors du dépôt, dans
+`DockPad-media/captures/creation-tuile/`.
