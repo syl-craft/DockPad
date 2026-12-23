@@ -1,0 +1,60 @@
+{
+  "name": "DockPad",
+  "port": 4173,
+  "accent": "#0078D4",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "langs": [],
+  "output": {
+    "env": "DOCKPAD_MEDIA_DIR",
+    "dir": "../../../DockPad-media/videos"
+  },
+  "staticDirs": {
+    "/icons/": [
+      "%DOCKPAD_DEMO_ICONS%",
+      "C:\\dev\\Dock-icons",
+      "%TEMP%\\dockpad-motion-icons",
+      "../../Assets"
+    ]
+  },
+  "allowNetwork": false,
+  "gif": {
+    "width": 960,
+    "fps": 20,
+    "maxMB": 6,
+    "colors": [
+      192,
+      128,
+      96
+    ],
+    "long": {
+      "afterSeconds": 10,
+      "width": 720,
+      "fps": 10
+    }
+  },
+  "samples": {},
+  "clips": {
+    "15-stream-dock": {
+      "themes": [
+        "dark"
+      ],
+      "langs": [
+        "en",
+        "fr"
+      ],
+      "text": {
+        "ambientMinGifPx": 0
+      }
+    }
+  },
+  "text": {
+    "minGifPx": 11,
+    "ambientMinGifPx": 5,
+    "read": [
+      ".legend"
+    ]
+  }
+}

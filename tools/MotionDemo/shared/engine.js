@@ -1,3 +1,4 @@
+// Copie du moteur du skill videos-demo : ne pas modifier ici, mettre à jour avec Update-VideoDemo.ps1.
 // Moteur de timeline deterministe : chaque clip expose render(t), qui pose l'etat EXACT de l'instant
 // t sans rien retenir de l'image precedente. C'est ce qui permet au rendu de capturer image par image,
 // dans n'importe quel ordre, et d'obtenir la meme video d'une machine a l'autre.
@@ -76,13 +77,16 @@ export async function clip({ duration, build, render }) {
 
   if (params.get('render')) return;
 
+  // Couleur de la barre de lecture : accent de motion.config.json, bleu par défaut.
+  const accent = await fetch(new URL('../motion.config.json', import.meta.url)).then(r => r.ok ? r.json() : {}).then(c => c.accent).catch(() => null) || '#4C9AFF';
+
   // Lecture de mise au point, a l'echelle de la fenetre du navigateur.
   const stage = document.getElementById('stage');
   const fit = () => { const k = Math.min(innerWidth / 1920, (innerHeight - 24) / 1080); stage.style.transform = `scale(${k})`; stage.style.transformOrigin = '0 0'; };
   fit(); addEventListener('resize', fit);
-  const bar = el('<div style="position:fixed;left:0;right:0;bottom:0;height:24px;background:#111;cursor:pointer;font:12px Consolas;color:#aaa;z-index:999"><div style="position:absolute;top:0;bottom:0;left:0;background:#0078D4"></div><span style="position:absolute;right:8px;top:4px"></span></div>');
+  const bar = el(`<div style="position:fixed;left:0;right:0;bottom:0;height:24px;background:#111;cursor:pointer;font:12px Consolas;color:#aaa;z-index:999"><div style="position:absolute;top:0;bottom:0;left:0;background:${accent}"></div><span style="position:absolute;right:8px;top:4px"></span></div>`);
   document.body.appendChild(bar);
-  let t = 0, playing = true, last = performance.now();
+  let t = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = performance.now();
   bar.onclick = e => { t = e.clientX / innerWidth * duration; };
   addEventListener('keydown', e => {
     if (e.key === ' ') playing = !playing;
@@ -90,7 +94,7 @@ export async function clip({ duration, build, render }) {
     if (e.key === 'ArrowLeft') { playing = false; t = Math.max(0, t - 1 / 60); }
   });
   const loop = now => {
-    if (playing) t = (t + (now - last) / 1000) % duration;
+    if (playing && !document.hidden) t = (t + (now - last) / 1000) % duration;
     last = now;
     window.seek(t);
     bar.firstChild.style.width = `${t / duration * 100}%`;

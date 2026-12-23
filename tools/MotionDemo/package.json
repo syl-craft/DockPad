@@ -7,7 +7,7 @@
   },
   "description": "Motion designs de demonstration de DockPad (NIN-7)",
   "devDependencies": {
-    "playwright": "^1.63.0"
+    "playwright": "^1.66.1"
   },
   "private": true
 }
