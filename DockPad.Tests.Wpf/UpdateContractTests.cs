@@ -17,21 +17,41 @@ public class UpdateContractTests
         var updates = Services.UpdateHost.DockPadUpdates.CreateDialog(service);
         var flow = new UpdateBlockersDialog(UpdateBlockerQuery.ForDirectory("unused"), new([]), new Host(), UpdateShutdownBehavior.Refuse);
         var app = Assert.IsType<App>(Application.Current);
+        // Les tests précédents du même processus laissent des grilles ouvertes : une grille se masque au lieu de se
+        // fermer tant que l'application ne quitte pas. La règle vérifiée ici refuse toute fenêtre ouverte, le test
+        // part donc d'une application sans autre fenêtre que celles qu'il crée.
+        var exiting = typeof(App).GetProperty(nameof(App.IsExiting))!;
+        exiting.SetValue(null, true);
+        try
+        {
+            foreach (var stray in app.Windows.Cast<Window>().Where(w => w != updates && w != flow).ToList())
+                stray.Close();
+        }
+        finally { exiting.SetValue(null, false); }
         try
         {
             updates.Show();
             flow.Owner = updates;
             flow.Show();
-            Assert.True(app.CheckForUpdate(flow));
-            var editor = new Window();
-            try
+            // Un refus ouvre une boîte modale : elle est refermée d'office, pour qu'un échec se lise au lieu de bloquer
+            // jusqu'au délai du test. La liste des fenêtres ouvertes nomme alors ce qui a provoqué le refus.
+            bool Check(out string open)
             {
-                app.Dispatcher.BeginInvoke(new Action(() =>
-                    app.Windows.OfType<AppDialog>().Single().Close()));
-                Assert.False(app.CheckForUpdate(flow));
+                open = string.Join(", ", app.Windows.Cast<Window>()
+                    .Where(w => w != updates && w != flow && w != app.MainWindow).Select(w => w.GetType().Name));
+                var closer = app.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+                {
+                    foreach (var prompt in app.Windows.OfType<AppDialog>().ToList()) prompt.Close();
+                }));
+                var accepted = app.CheckForUpdate(flow);
+                closer.Abort();
+                return accepted;
             }
+            Assert.True(Check(out var before), "fenêtres ouvertes : " + before);
+            var editor = new Window();
+            try { Assert.False(Check(out _)); }
             finally { editor.Close(); }
-            Assert.True(app.CheckForUpdate(flow));
+            Assert.True(Check(out var after), "fenêtres ouvertes : " + after);
         }
         finally { flow.Close(); updates.Close(); }
     });
