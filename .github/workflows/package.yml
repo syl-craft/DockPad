@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: syl-craft/Mue
-          ref: v0.8.0
+          ref: v0.9.0
           path: .mue-source
       - name: Pack Mue
         shell: pwsh
@@ -30,6 +30,9 @@ jobs:
         run: dotnet test DockPad.Tests/DockPad.Tests.csproj -c Release -m:4 "-p:MueFeed=$env:MueFeed"
       - name: Test (fenetre WPF)
         run: dotnet test DockPad.Tests.Wpf/DockPad.Tests.Wpf.csproj -c Release -m:4 "-p:MueFeed=$env:MueFeed"
+      - name: Vérifier les images des notes de version
+        shell: pwsh
+        run: ./tools/velopack/test-release-notes.ps1
       - name: Build adapted native tools
         shell: pwsh
         run: |

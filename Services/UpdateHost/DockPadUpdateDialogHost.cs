@@ -18,6 +18,8 @@ public sealed class DockPadUpdateDialogHost : IUpdateDialogHost
         "https://github.com/syl-craft/DockPad/releases/tag/v" + Uri.EscapeDataString(version.TrimStart('v'));
     public string LatestReleasePage => LatestRelease;
     public string ReleasePage(string version) => Release(version);
+    // Consulté au redémarrage, même si le reçu a été écrit par Mue 0.8 sans historique.
+    public IUpdateNotesSource NotesSource => ChangelogNotesSource.Instance;
 
     public DockPadUpdateDialogHost() => Finder = new WindowsUpdateBlockerFinder(Log);
 

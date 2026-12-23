@@ -121,8 +121,9 @@ internal static class UpdateShots
         if (state == "failed")
             window.Diagnosis = new(new(UpdateLaunchResult.RolledBack, "1.32.0", "1.31.1"), UpdateRollbackCause.FilesInUse, new(rows));
         if (state == "succeeded")
-            Invoke("ShowSuccess", new UpdateLaunchOutcome(UpdateLaunchResult.Succeeded, "1.32.0", "1.32.0")
-            { PreviousVersion = "1.31.1", Duration = TimeSpan.FromSeconds(11), Notes = "- Les relais MCP sont regroupés par session.\n- Les paramètres sont conservés au redémarrage." });
+            typeof(UpdateBlockersDialog).GetMethod("ShowSuccess", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .Invoke(window, [new UpdateLaunchOutcome(UpdateLaunchResult.Succeeded, "1.32.0", "1.32.0")
+                { PreviousVersion = "1.31.1", Duration = TimeSpan.FromSeconds(11), Notes = "- Les relais MCP sont regroupés par session.\n- Les paramètres sont conservés au redémarrage." }, null, null]);
         Invoke("Preview", new UpdateInstallationPresentation(phase, "1.31.1", "1.32.0", Closed: 1, Selected: 4, Total: 4, Step: 2, Duration: TimeSpan.FromSeconds(11)));
         return window;
 

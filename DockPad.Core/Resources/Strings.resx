@@ -2489,4 +2489,21 @@ This cannot be undone.</value>
 <data name="Discovery_Understood" xml:space="preserve"><value>Got it</value></data>
 <data name="Discovery_ExampleUrl" xml:space="preserve"><value>https://example.com</value></data>
 <data name="Discovery_PickerPreview" xml:space="preserve"><value>Browser picker preview</value></data>
+  <data name="Notes_WindowTitle" xml:space="preserve"><value>What’s new in DockPad</value></data>
+  <data name="Notes_Heading" xml:space="preserve"><value>What’s new in DockPad</value></data>
+  <data name="Notes_News" xml:space="preserve"><value>New features</value></data>
+  <data name="Notes_Fixes" xml:space="preserve"><value>Fixes</value></data>
+  <data name="Notes_NewsCount" xml:space="preserve"><value>{0} new {0:plural:feature|features}</value></data>
+  <data name="Notes_FixCount" xml:space="preserve"><value>{0} {0:plural:fix|fixes}</value></data>
+  <data name="Notes_Previous" xml:space="preserve"><value>Previous feature</value></data>
+  <data name="Notes_Next" xml:space="preserve"><value>Next feature</value></data>
+  <data name="Notes_Gif" xml:space="preserve"><value>GIF</value></data>
+  <data name="Notes_Position" xml:space="preserve"><value>{0}/{1}</value></data>
+  <data name="Notes_Versions" xml:space="preserve"><value>Versions</value></data>
+  <data name="Notes_Since" xml:space="preserve"><value>Since your {0}</value></data>
+  <data name="Notes_Older" xml:space="preserve"><value>Older releases</value></data>
+  <data name="Notes_Installed" xml:space="preserve"><value>INSTALLED</value></data>
+  <data name="Notes_VersionTitle" xml:space="preserve"><value>DockPad {0}</value></data>
+  <data name="Notes_GitHub" xml:space="preserve"><value>View on GitHub ↗</value></data>
+  <data name="Notes_FinishedTransition" xml:space="preserve"><value>Done · {0} → {1}</value></data>
 </root>

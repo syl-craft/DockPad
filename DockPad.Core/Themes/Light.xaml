@@ -88,4 +88,13 @@
 <SolidColorBrush x:Key="Brush.FavoriteText" Color="#B8860B"/>
 <SolidColorBrush x:Key="Brush.ModeTrack" Color="#E3E3E3"/>
     <SolidColorBrush x:Key="Brush.DiscoveryScrim" Color="#99000000"/>
+    <!-- Nouveautés intégrées de Mue 0.9.0. -->
+    <SolidColorBrush x:Key="Brush.NotesNewText" Color="#00559A"/>
+    <SolidColorBrush x:Key="Brush.NotesFixText" Color="#0B5E0B"/>
+    <SolidColorBrush x:Key="Brush.NotesFixSurface" Color="#E3F2E1"/>
+    <SolidColorBrush x:Key="Brush.NotesSide" Color="#F7F7F7"/>
+    <SolidColorBrush x:Key="Brush.NotesCard" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.NotesStage" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.NotesCode" Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="Brush.NotesCheck" Color="#FFFFFF"/>
 </ResourceDictionary>

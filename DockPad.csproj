@@ -58,6 +58,7 @@
 
   <ItemGroup>
     <None Include="CHANGELOG.md" CopyToPublishDirectory="Always" />
+    <EmbeddedResource Include="CHANGELOG.md" LogicalName="DockPad.CHANGELOG.md" />
     <None Update="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
   </ItemGroup>
 
