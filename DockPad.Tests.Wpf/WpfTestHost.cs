@@ -2,6 +2,9 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Threading;
 
+// Les boucles de messages imbriquées et le profil sont partagés : deux tests ne doivent pas s'y entremêler.
+[assembly: CollectionBehavior(DisableTestParallelization = true)]
+
 namespace DockPad.Tests;
 
 /// <summary>
