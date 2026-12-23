@@ -7,6 +7,23 @@ namespace DockPad.Tests;
 
 public class NewTileDialogTests
 {
+    [Theory]
+    [InlineData("git status", "git status")]
+    [InlineData("C:\\Program Files\\Demo.exe", "\"C:\\Program Files\\Demo.exe\"")]
+    [InlineData("\"C:\\Program Files\\Demo.exe\" --open", "\"C:\\Program Files\\Demo.exe\" --open")]
+    public Task CommandeConserveSesArguments_EtLaCouleurDeLApercu(string source, string expected) => WpfTestHost.Run(() =>
+    {
+        var dialog = new NewTileDialog(source: source, fileExists: _ => true, directoryExists: _ => false, readClipboard: false, allowNetworkPreview: false);
+        try
+        {
+            var entry = (ShortcutEntry)typeof(NewTileDialog).GetMethod("BuildEntry", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(dialog, null)!;
+            Assert.Equal(expected, entry.Command);
+            var band = (System.Windows.Media.SolidColorBrush)((Border)dialog.FindName("PreviewBand")).Background;
+            Assert.Equal("#" + band.Color.ToString()[3..], entry.Color);
+        }
+        finally { dialog.Close(); }
+    });
+
     [Fact]
     public Task Saisie_ValidePuisErreurPuisCorrection() => WpfTestHost.Run(() =>
     {

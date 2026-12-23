@@ -235,9 +235,10 @@ public partial class NewTileDialog : Window
         var window = OpenWindows.SelectedItem as WindowChoice;
         return new ShortcutEntry
         {
-            Row = _row, Col = _col, Name = NameBox.Text.Trim(), Type = type, Color = _color,
+            Row = _row, Col = _col, Name = NameBox.Text.Trim(), Type = type,
+            Color = _color ?? "#" + ((SolidColorBrush)FindResource(TypeBrushes[(int)type])).Color.ToString()[3..],
             Command = type == ShortcutType.OpenUrl && TileCreation.TryUrl(source, out var uri) ? uri!.AbsoluteUri
-                : type == ShortcutType.RunCommand ? (SourceBox.Text.Trim() == TileCreation.Executable(SourceBox.Text) && source.Contains(' ') ? $"\"{source}\"" : SourceBox.Text.Trim())
+                : type == ShortcutType.RunCommand ? (TileCreation.IsPath(source) && SourceBox.Text.Trim() == TileCreation.Executable(SourceBox.Text) && source.Contains(' ') ? $"\"{source}\"" : SourceBox.Text.Trim())
                 : type == ShortcutType.OpenTerminal ? TerminalDirectory.Text.Trim() : source,
             IconPath = _icon,
             Terminal = type == ShortcutType.OpenTerminal ? new TerminalConfig { ExePath = _terminal?.ExePath ?? "", StartingDirectory = TileCreation.Clean(TerminalDirectory.Text), RunCommand = TerminalCommand.Text.Trim(), TabColor = _tabColor ?? "" } : null,
