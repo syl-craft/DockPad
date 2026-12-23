@@ -12,10 +12,11 @@
     </DockPanel>
     <ProgressBar x:Name="Progress" Height="4" Margin="0,8,0,0" Foreground="{DynamicResource Brush.Accent}" Background="{DynamicResource Brush.SurfaceMuted}" AutomationProperties.Name="{loc:T Discovery_Title}"/>
    </StackPanel>
-   <Button DockPanel.Dock="Bottom" Content="{loc:T Discovery_Hide}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Padding="8,4" Margin="16,8,16,12" Click="Hide_Click"/>
-   <StackPanel><ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="360"><StackPanel x:Name="Steps" Margin="8,0,8,0"/></ScrollViewer>
-    <TextBlock x:Name="Completion" Text="{loc:T Discovery_Complete}" TextWrapping="Wrap" Margin="16,10" Foreground="{DynamicResource Brush.CreationWeb}"/>
-   </StackPanel>
+   <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="16,10,16,12">
+    <Button Content="{loc:T Discovery_Hide}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Padding="8,4" Click="Hide_Click"/>
+   </Border>
+   <TextBlock x:Name="Completion" DockPanel.Dock="Bottom" Text="{loc:T Discovery_Complete}" TextWrapping="Wrap" Margin="16,10" Foreground="{DynamicResource Brush.CreationWeb}"/>
+   <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="340"><StackPanel x:Name="Steps" Margin="8,0,8,8"/></ScrollViewer>
   </DockPanel>
  </Border>
 </UserControl>
