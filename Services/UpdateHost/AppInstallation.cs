@@ -35,7 +35,11 @@ public static class AppInstallation
         if (!IsUpdating || args.Contains("--update-restarted")) return false;
         if (string.Equals(Executable, Environment.ProcessPath, StringComparison.OrdinalIgnoreCase))
             throw new IOException("Stable launcher is missing");
-        var start = new ProcessStartInfo(Executable) { UseShellExecute = false };
+        var start = new ProcessStartInfo(Executable)
+        {
+            UseShellExecute = false,
+            WorkingDirectory = LaunchWorkingDirectory.For(Executable),
+        };
         foreach (var arg in args) start.ArgumentList.Add(arg);
         // Le lanceur attend hors de current/ ; aucune URL n'est écrite sur disque ni journalisée.
         using var child = Process.Start(start) ?? throw new IOException("Cannot start the stable launcher");

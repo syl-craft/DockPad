@@ -151,7 +151,11 @@ public static class UrlRouterService
 
         try
         {
-            Process.Start(new ProcessStartInfo(browser.ExePath, args) { UseShellExecute = false });
+            Process.Start(new ProcessStartInfo(LaunchWorkingDirectory.ResolveExecutable(browser.ExePath), args)
+            {
+                UseShellExecute = false,
+                WorkingDirectory = LaunchWorkingDirectory.For(browser.ExePath),
+            });
             return true;
         }
         catch (Exception ex)

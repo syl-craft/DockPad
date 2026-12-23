@@ -41,7 +41,11 @@ public static class ShortcutService
     public static void OpenInEditor()
     {
         EnsureFileExists();
-        Process.Start(new ProcessStartInfo(FilePath) { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(FilePath)
+        {
+            UseShellExecute = true,
+            WorkingDirectory = LaunchWorkingDirectory.For(),
+        });
     }
 
     private static void EnsureFileExists()

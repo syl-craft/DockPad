@@ -29,7 +29,7 @@ public static class TerminalLaunch
     public static ShortcutLauncher.LaunchPlan? Plan(TerminalInfo? terminal, TerminalRequest.Request request) => terminal == null
         ? null
         : new ShortcutLauncher.LaunchPlan(terminal.ExePath, TerminalDetectionService.BuildArgs(terminal,
-            new TerminalConfig { StartingDirectory = request.Folder, RunCommand = request.Command }));
+            new TerminalConfig { StartingDirectory = request.Folder, RunCommand = request.Command }), request.Folder);
 
     /// <summary>
     /// Traite un lancement <c>--terminal</c> ; faux si la ligne de commande n'en est pas un.
@@ -74,7 +74,9 @@ public static class TerminalLaunch
     {
         try
         {
-            if (Plan(TerminalDetectionService.ResolveDefault(), request) is not { } plan)
+            var terminal = TerminalDetectionService.ResolveDefault();
+            request = request with { Folder = LaunchWorkingDirectory.For(terminal?.ExePath, request.Folder) };
+            if (Plan(terminal, request) is not { } plan)
             {
                 ShowError(Localization.Loc.T("Quick_NoTerminal"));
                 return;

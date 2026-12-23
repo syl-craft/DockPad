@@ -10,7 +10,7 @@ public class McpRelayLifetimeTests
     public async Task MortDuClient_TermineLeRelaisMemeAvecStdinOuvert()
     {
         var profile = Path.Combine(Path.GetTempPath(), "dockpad-mcp-test-" + Guid.NewGuid());
-        var executable = Path.Combine(AppContext.BaseDirectory, "DockPad.exe").Replace("'", "''");
+        var executable = Path.Combine(AppContext.BaseDirectory, "DockPad.Tests.exe").Replace("'", "''");
         var start = new ProcessStartInfo("powershell.exe")
         {
             UseShellExecute = false, CreateNoWindow = true,
@@ -22,7 +22,7 @@ public class McpRelayLifetimeTests
         // Le relais hérite du tube dont le test garde l'écriture : la mort du client ne produit aucun EOF.
         // Une redirection force .NET à transmettre aussi les handles stdin/stdout au programme WinExe sans console.
         start.ArgumentList.Add("$start = [Diagnostics.ProcessStartInfo]::new('" + executable
-            + "', '--mcp'); $start.UseShellExecute = $false; $start.CreateNoWindow = $true; "
+            + "', '--mcp-test-host'); $start.UseShellExecute = $false; $start.CreateNoWindow = $true; "
             + "$start.RedirectStandardError = $true; "
             + "$relay = [Diagnostics.Process]::Start($start); [Console]::WriteLine($relay.Id); "
             + "[Threading.Thread]::Sleep(-1)");
@@ -61,12 +61,12 @@ public class McpRelayLifetimeTests
     public async Task FermetureDeStdin_TermineLeRelais(bool initialize)
     {
         var profile = Path.Combine(Path.GetTempPath(), "dockpad-mcp-test-" + Guid.NewGuid());
-        var start = new ProcessStartInfo(Path.Combine(AppContext.BaseDirectory, "DockPad.exe"))
+        var start = new ProcessStartInfo(Path.Combine(AppContext.BaseDirectory, "DockPad.Tests.exe"))
         {
             UseShellExecute = false, CreateNoWindow = true,
             RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true,
         };
-        start.ArgumentList.Add("--mcp");
+        start.ArgumentList.Add("--mcp-test-host");
         start.Environment["DOCKPAD_PROFILE_DIR"] = profile;
         using var relay = Process.Start(start) ?? throw new InvalidOperationException("Cannot start MCP relay");
         var errors = relay.StandardError.ReadToEndAsync();

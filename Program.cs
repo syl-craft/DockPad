@@ -32,6 +32,8 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        StartupWorkingDirectory.Initialize();
+
         // Lifecycle invocations must reach Velopack even when a resident is running. Ordinary
         // relays exit before SDK package housekeeping (~50 ms), WPF and profile initialization.
         var lifecycle = args.Any(a => a.StartsWith("--veloapp-", StringComparison.Ordinal)

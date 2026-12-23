@@ -97,6 +97,7 @@ public static class AppSettingsService
     /// </param>
     public static AppSettings LoadFrom(string path, Func<string, object?> registry)
     {
+        path = AppPaths.FromApplication(path);
         if (File.Exists(path) || JsonConfigFile.IsReadOnly(path))
         {
             return JsonConfigFile.Load<AppSettings>(path, JsonOpts);

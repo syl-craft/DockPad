@@ -87,7 +87,7 @@ public partial class SecretInjectionWindow : Window
     private SecretInjectionWindow(string filePath, bool syncOnly)
     {
         InitializeComponent();
-        _filePath = filePath;
+        _filePath = string.IsNullOrEmpty(filePath) ? filePath : AppPaths.FromApplication(filePath);
         _syncOnly = syncOnly;
 
         TxtFile.Text = syncOnly ? Loc.T("Inject_Sync_Subtitle") : Path.GetFileName(filePath);
@@ -1124,7 +1124,11 @@ public partial class SecretInjectionWindow : Window
 
         try
         {
-            Process.Start(new ProcessStartInfo("explorer.exe", $"\"{_writtenFolder}\"") { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo("explorer.exe", $"\"{_writtenFolder}\"")
+            {
+                UseShellExecute = true,
+                WorkingDirectory = LaunchWorkingDirectory.For(preferredDirectory: _writtenFolder),
+            });
         }
         catch (Exception ex) { LogService.Warn(ex, "Ouverture du dossier des secrets"); }
     }

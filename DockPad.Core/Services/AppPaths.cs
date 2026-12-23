@@ -87,10 +87,12 @@ public static class AppPaths
         var dir = overrideDir?.Trim().Trim('"').Trim();
         return string.IsNullOrEmpty(dir)
             ? Path.Combine(appData, product)
-            : Path.GetFullPath(dir);
+            : Path.GetFullPath(dir, AppContext.BaseDirectory);
     }
 
     /// <summary>Chemin d'un fichier du profil (ex. AppPaths.File("browsers.json")).</summary>
     public static string File(string name) => Path.Combine(ProfileRoot, name);
+    /// <summary>Un chemin relatif fourni à l'application est ancré près de ses binaires.</summary>
+    public static string FromApplication(string path) => Path.GetFullPath(path, AppContext.BaseDirectory);
     public static string UpdatePending => File("update-pending-version");
 }

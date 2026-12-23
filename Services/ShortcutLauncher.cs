@@ -22,7 +22,7 @@ namespace DockPad.Services;
 public static class ShortcutLauncher
 {
     /// <summary>Un programme et ses arguments, prêts pour <c>Process.Start</c>.</summary>
-    public readonly record struct LaunchPlan(string FileName, string Arguments);
+    public readonly record struct LaunchPlan(string FileName, string Arguments, string? PreferredDirectory = null);
 
     /// <summary>
     /// Plan de lancement d'une entrée, ou <c>null</c> quand il n'y en a pas un seul : une bascule
@@ -33,7 +33,7 @@ public static class ShortcutLauncher
     {
         // Les guillemets ne sont pas décoratifs : sans eux « C:\Mes documents » se coupe à l'espace
         // et l'Explorateur ouvre « C:\Mes ».
-        ShortcutType.OpenFolder => new LaunchPlan("explorer.exe", $"\"{entry.Command}\""),
+        ShortcutType.OpenFolder => FolderPlan(entry.Command),
 
         // L'URL est le programme : c'est le shell qui choisit le navigateur.
         ShortcutType.OpenUrl => new LaunchPlan(entry.Command, ""),
@@ -41,12 +41,19 @@ public static class ShortcutLauncher
         // Le programme enregistré dans la tuile n'est pas lu : toutes suivent le terminal des Options.
         ShortcutType.OpenTerminal => terminal == null
             ? null
-            : new LaunchPlan(terminal.ExePath, TerminalDetectionService.BuildArgs(terminal, TerminalConfigOf(entry), entry.Name)),
+            : new LaunchPlan(terminal.ExePath, TerminalDetectionService.BuildArgs(terminal, TerminalConfigOf(entry), entry.Name),
+                entry.Terminal?.StartingDirectory ?? entry.Command),
 
         ShortcutType.SwitchToProcess => null,
 
         _ => SplitCommand(entry.Command),
     };
+
+    private static LaunchPlan FolderPlan(string folder)
+    {
+        folder = AppPaths.FromApplication(Environment.ExpandEnvironmentVariables(folder));
+        return new LaunchPlan("explorer.exe", $"\"{folder}\"", folder);
+    }
 
     /// <summary>
     /// Dossier et commande d'une tuile Terminal ; sans dossier, le dossier utilisateur, que les
@@ -77,6 +84,15 @@ public static class ShortcutLauncher
 
         var terminal = entry.Type == ShortcutType.OpenTerminal ? TerminalDetectionService.ResolveDefault() : null;
 
+        if (terminal != null)
+        {
+            var cfg = TerminalConfigOf(entry);
+            string folder = LaunchWorkingDirectory.For(terminal.ExePath, entry.Terminal?.StartingDirectory ?? entry.Command);
+            Start(new LaunchPlan(terminal.ExePath, TerminalDetectionService.BuildArgs(terminal,
+                new TerminalConfig { StartingDirectory = folder, RunCommand = cfg.RunCommand, TabColor = cfg.TabColor }, entry.Name), folder));
+            return;
+        }
+
         if (Plan(entry, terminal) is not { } plan)
             throw new InvalidOperationException(Localization.Loc.T("Quick_NoTerminal"));
 
@@ -87,20 +103,25 @@ public static class ShortcutLauncher
     /// Lance une ligne de commande brute — celle d'une entrée du menu contextuel de dossier, où
     /// <c>%V</c> a déjà été substitué. Laisse remonter l'exception, comme <see cref="Launch"/>.
     /// </summary>
-    public static void RunCommandLine(string command) => Start(SplitCommand(command));
+    public static void RunCommandLine(string command, string? folder = null) =>
+        Start(SplitCommand(command) with { PreferredDirectory = folder });
 
     /// <summary>
     /// Ouvre <paramref name="terminal"/> sur un dossier et y lance une commande : le bouton Tester des Options.
     /// </summary>
-    public static void OpenTerminal(TerminalInfo terminal, string folder, string command) =>
+    public static void OpenTerminal(TerminalInfo terminal, string folder, string command)
+    {
+        folder = LaunchWorkingDirectory.For(terminal.ExePath, folder);
         Start(new LaunchPlan(terminal.ExePath, TerminalDetectionService.BuildArgs(terminal,
-            new TerminalConfig { StartingDirectory = folder, RunCommand = command })));
+            new TerminalConfig { StartingDirectory = folder, RunCommand = command }), folder));
+    }
 
     // Le programme d'un terminal personnalisé peut porter %LocalAppData%, que Process.Start ne développe pas.
     public static void Start(LaunchPlan plan) =>
-        Process.Start(new ProcessStartInfo(Environment.ExpandEnvironmentVariables(plan.FileName), plan.Arguments)
+        Process.Start(new ProcessStartInfo(LaunchWorkingDirectory.ResolveExecutable(plan.FileName), plan.Arguments)
         {
             UseShellExecute = true,
+            WorkingDirectory = LaunchWorkingDirectory.For(plan.FileName, plan.PreferredDirectory),
         });
 
     /// <summary>

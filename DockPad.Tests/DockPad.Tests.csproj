@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- Hôte MCP de fixture : les tests de durée de vie ne lancent jamais DockPad.exe. -->
+    <OutputType>Exe</OutputType>
+    <StartupObject>DockPad.Tests.McpTestHost</StartupObject>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Platforms>x64</Platforms>

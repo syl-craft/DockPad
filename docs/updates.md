@@ -12,6 +12,26 @@ Les profils restent dans `%APPDATA%/DockPad` ou `DOCKPAD_PROFILE_DIR`. Un profil
 
 Le lanceur racine transmet directement les arguments à `current/DockPad.exe`. Les événements d’installation et de redémarrage sont reconnus avant le relais. Le relais courant sort avant l’initialisation Velopack et la construction WPF ; l’entretien des paquets est réservé aux lancements persistants. Pendant l’application de la mise à jour, un marqueur retient les nouveaux lancements à la racine ; leurs arguments restent en mémoire. Les requêtes déjà acceptées mais pas encore traitées sont transférées au lanceur avant la sortie. Le pipe acquitte la prise en charge ; s’il ferme avant l’acquittement, le client utilise son repli. Il s’agit d’une remise au moins une fois, pas d’une transaction garantissant l’absence de doublon dans toute course de fermeture. Le marqueur expire après cinq minutes si l’updater ne revient pas.
 
+## Dossier de travail : rien ne doit rester dans `current\`
+
+Velopack doit renommer `current\` pour remplacer la version installée. Sous Windows, un processus
+qui garde ce dossier comme dossier de travail empêche ce renommage (`os error 32`), même si son
+exécutable se trouve ailleurs. Ses enfants héritent du même dossier : terminaux, consoles et
+programmes ouverts depuis les tuiles ou la recherche peuvent donc bloquer la mise à jour sans
+apparaître parmi les bloqueurs détectés par leur chemin d'exécutable.
+
+`Program` quitte ce dossier avant tout relais ou démarrage WPF, y compris en mode MCP, URL et
+injection : profil utilisateur, puis dossier temporaire si nécessaire, avec échec journalisé par
+`LogService`. Les chemins relatifs de l'application sont ancrés à `AppContext.BaseDirectory` ;
+les données et le journal passent par `AppPaths`.
+
+Chaque lancement pose `WorkingDirectory` via `LaunchWorkingDirectory.For` : dossier demandé s'il
+existe, sinon dossier connu du programme s'il existe, sinon profil utilisateur. L'installation
+entière est exclue, même si le dossier a été demandé explicitement. Les plans de terminaux
+transmettent aussi le dossier retenu à leurs arguments. Une garde des sources et des tests de
+la règle et du démarrage protègent cet invariant, y compris pour `DockPadTerminal` et les relais.
+Les processus lancés par une ancienne version gardent leur ancien dossier jusqu'à leur fermeture.
+
 ## Bibliothèque Mue
 
 Mue 0.4.0 : DockPad conserve `Refuse` et un `Summary` nul, donc ni confirmation ni Ignorer, et n'appelle ni

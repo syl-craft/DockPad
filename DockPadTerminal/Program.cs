@@ -19,7 +19,11 @@ public static class Program
         if (InstanceIsRunning() && TrySend(TerminalRequest.Encode(request))) return 0;
 
         // Pas d'instance qui réponde : DockPad calcule et lance lui-même, sans démarrer l'application.
-        var start = new ProcessStartInfo(DockPadExe()) { UseShellExecute = false };
+        var start = new ProcessStartInfo(DockPadExe())
+        {
+            UseShellExecute = false,
+            WorkingDirectory = LaunchWorkingDirectory.For(DockPadExe(), request.Folder),
+        };
         foreach (var arg in args) start.ArgumentList.Add(arg);
         using var dockPad = Process.Start(start);
         return dockPad == null ? 1 : 0;

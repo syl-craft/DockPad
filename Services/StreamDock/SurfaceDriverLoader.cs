@@ -28,7 +28,7 @@ public static class SurfaceDriverLoader
             if (string.IsNullOrWhiteSpace(pluginsFolder))
                 return Failure(name, "The plugins folder must not be empty.");
 
-            var assemblyPath = Path.GetFullPath(Path.Combine(pluginsFolder, name, $"DockPad.{name}.dll"));
+            var assemblyPath = Path.GetFullPath(Path.Combine(pluginsFolder, name, $"DockPad.{name}.dll"), AppContext.BaseDirectory);
             // GetOrAdd peut appeler plusieurs factories ; seule la Lazy retenue construit le pilote.
             var result = Drivers.GetOrAdd(assemblyPath, path =>
                 new Lazy<DriverLoadResult>(() => LoadOnce(name, path), LazyThreadSafetyMode.ExecutionAndPublication));

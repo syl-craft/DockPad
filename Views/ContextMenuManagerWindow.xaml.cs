@@ -43,6 +43,7 @@ public partial class ContextMenuManagerWindow : Window
             Process.Start(new ProcessStartInfo(DockPad.Services.UpdateHost.AppInstallation.Executable)
             {
                 UseShellExecute = true,
+                WorkingDirectory = LaunchWorkingDirectory.For(DockPad.Services.UpdateHost.AppInstallation.Executable),
                 Verb = "runas"
             });
             Application.Current.Shutdown();

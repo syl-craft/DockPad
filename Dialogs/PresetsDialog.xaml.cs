@@ -34,6 +34,7 @@ public partial class PresetsDialog : Window
             Process.Start(new ProcessStartInfo(DockPad.Services.UpdateHost.AppInstallation.Executable)
             {
                 UseShellExecute = true,
+                WorkingDirectory = LaunchWorkingDirectory.For(DockPad.Services.UpdateHost.AppInstallation.Executable),
                 Verb = "runas"
             });
             App.Exit();

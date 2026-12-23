@@ -113,6 +113,8 @@ public class ShortcutLauncherTests
 
         string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         string user = TerminalDetectionService.FolderName(home);
+        // L'aperçu a un dossier ; le processus garde le choix dossier de l'exécutable / profil de la règle commune.
+        Assert.Equal("", plan.PreferredDirectory);
         Assert.Equal($@"-w ""{user}"" new-tab --tabColor {TerminalDetectionService.TabColor(user)} --startingDirectory ""{home}"" -- claude", plan.Arguments);
     }
 

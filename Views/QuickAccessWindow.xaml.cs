@@ -563,7 +563,11 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         if (Path.GetExtension(path).Length == 0) Directory.CreateDirectory(path);
         else Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
-        Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(path)
+        {
+            UseShellExecute = true,
+            WorkingDirectory = LaunchWorkingDirectory.For(preferredDirectory: Directory.Exists(path) ? path : null),
+        });
     }
 
     public void ShowInfo(string message) => AppDialog.Info(message, owner: this);
@@ -1248,7 +1252,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             {
                 try
                 {
-                    ShortcutLauncher.RunCommandLine(cmd);
+                    ShortcutLauncher.RunCommandLine(cmd, folderPath);
                 }
                 catch (Exception ex)
                 {
