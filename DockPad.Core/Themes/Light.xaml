@@ -64,4 +64,13 @@
     <SolidColorBrush x:Key="Brush.DangerSurface" Color="#FDF0EF"/>   <!-- fond d'erreur doux -->
     <SolidColorBrush x:Key="Brush.DangerBorder" Color="#F1C3BE"/>   <!-- bordure d'erreur douce -->
     <SolidColorBrush x:Key="Brush.AccentText" Color="#005A9E"/>   <!-- texte d'accent sur fond doux -->
+    <SolidColorBrush x:Key="Brush.CreationFolder" Color="#C27C0E"/>
+    <SolidColorBrush x:Key="Brush.CreationWeb" Color="#2E8540"/>
+    <SolidColorBrush x:Key="Brush.CreationTerminal" Color="#8764B8"/>
+    <SolidColorBrush x:Key="Brush.CreationSwitch" Color="#C4314B"/>
+    <SolidColorBrush x:Key="Brush.CreationTeal" Color="#038387"/>
+    <SolidColorBrush x:Key="Brush.CreationOrange" Color="#CA5010"/>
+    <SolidColorBrush x:Key="Brush.CreationPink" Color="#E3008C"/>
+    <SolidColorBrush x:Key="Brush.CreationGray" Color="#5D5A58"/>
+    <SolidColorBrush x:Key="Brush.CreationNavy" Color="#004E8C"/>
 </ResourceDictionary>

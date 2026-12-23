@@ -144,6 +144,9 @@ internal static class Program
             "terminals" => TerminalsWindow(),
             // Trois fenetres n'avaient aucune couverture de capture : celles d'ajout/modification
             // d'une tuile et d'une entree de registre. Un defaut de couleur y serait passe inapercu.
+            "tile-new" => new NewTileDialog(readClipboard: false, allowNetworkPreview: false),
+            "tile-folder" => new NewTileDialog(source: @"C:\Projets\Atlas", directoryExists: _ => true, readClipboard: false, allowNetworkPreview: false),
+            "tile-error" => NewTileError(),
             "shortcut" => new ShortcutDialog(row: 0, col: 0),
             "shortcut-folder" => FolderShortcutWindow(),
             // Tuile Terminal : le terminal n'est plus choisi ici, il vient des Options.
@@ -186,6 +189,14 @@ internal static class Program
     /// <summary>
     /// La fenetre Usage IA sur une config donnee, ecrite dans le profil de fixture et jamais dans celui de l'utilisateur.
     /// </summary>
+    private static Window NewTileError()
+    {
+        var window = new NewTileDialog(source: @"C:\Projets\Atlas-ancien", directoryExists: _ => false, readClipboard: false, allowNetworkPreview: false);
+        typeof(NewTileDialog).GetField("_showError", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(window, true);
+        typeof(NewTileDialog).GetMethod("Refresh", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(window, null);
+        return window;
+    }
+
     private static Window UsageConfigWindow(UsagePlacement placement, SideStripStyle style = SideStripStyle.Columns,
                                             bool enabled = true)
     {

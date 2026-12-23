@@ -2212,4 +2212,52 @@ This cannot be undone.</value>
   <data name="Quick_NoProcessSwitch" xml:space="preserve">
     <value>The process switch configuration is missing.</value>
   </data>
+  <data name="Creation_Title" xml:space="preserve"><value>New tile</value></data>
+  <data name="Creation_Source" xml:space="preserve"><value>Paste a path, URL or command</value></data>
+  <data name="Creation_Create" xml:space="preserve"><value>Create tile</value></data>
+  <data name="Creation_OtherType" xml:space="preserve"><value>← Other type</value></data>
+  <data name="Creation_ChooseType" xml:space="preserve"><value>Or choose a type</value></data>
+  <data name="Creation_TypeLaunch" xml:space="preserve"><value>Launch</value></data>
+  <data name="Creation_TypeFolder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Creation_TypeWeb" xml:space="preserve"><value>Website</value></data>
+  <data name="Creation_TypeTerminal" xml:space="preserve"><value>Terminal</value></data>
+  <data name="Creation_TypeSwitch" xml:space="preserve"><value>Switch</value></data>
+  <data name="Creation_HeadingLaunch" xml:space="preserve"><value>Launch a program</value></data>
+  <data name="Creation_HeadingFolder" xml:space="preserve"><value>Open a folder</value></data>
+  <data name="Creation_HeadingWeb" xml:space="preserve"><value>Open a website</value></data>
+  <data name="Creation_HeadingTerminal" xml:space="preserve"><value>Open a terminal</value></data>
+  <data name="Creation_HeadingSwitch" xml:space="preserve"><value>Switch to an app</value></data>
+  <data name="Creation_Intro" xml:space="preserve"><value>Paste what the tile should open, or choose a type.</value></data>
+  <data name="Creation_Guessed" xml:space="preserve"><value>Type detected from your input.</value></data>
+  <data name="Creation_TerminalDirectory" xml:space="preserve"><value>Starting directory</value></data>
+  <data name="Creation_TerminalCommand" xml:space="preserve"><value>Startup command · optional</value></data>
+  <data name="Creation_TerminalHelp" xml:space="preserve"><value>A terminal tab opened in the right folder.</value></data>
+  <data name="Creation_TerminalChoice" xml:space="preserve"><value>Opens in {0} · change</value></data>
+  <data name="Creation_Window" xml:space="preserve"><value>Window to find</value></data>
+  <data name="Creation_WindowHelp" xml:space="preserve"><value>One press brings the window to the front.</value></data>
+  <data name="Creation_Customize" xml:space="preserve"><value>Customize · name, color, icon</value></data>
+  <data name="Creation_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Creation_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Creation_TabColor" xml:space="preserve"><value>Tab color</value></data>
+  <data name="Creation_OtherColor" xml:space="preserve"><value>Other color…</value></data>
+  <data name="Creation_AutomaticIcon" xml:space="preserve"><value>Automatic icon</value></data>
+  <data name="Creation_ChangeIcon" xml:space="preserve"><value>Change…</value></data>
+  <data name="Creation_Auto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Creation_Advanced" xml:space="preserve"><value>Advanced…</value></data>
+  <data name="Creation_Paste" xml:space="preserve"><value>Paste {0}</value></data>
+  <data name="Creation_Required" xml:space="preserve"><value>Enter a path, URL or command.</value></data>
+  <data name="Creation_FolderMissing" xml:space="preserve"><value>This folder does not exist</value></data>
+  <data name="Creation_FileMissing" xml:space="preserve"><value>This file does not exist</value></data>
+  <data name="Creation_InvalidUrl" xml:space="preserve"><value>Invalid address</value></data>
+  <data name="Creation_SelectWindow" xml:space="preserve"><value>Choose an open window.</value></data>
+  <data name="Creation_ColorFolder" xml:space="preserve"><value>Amber</value></data>
+  <data name="Creation_ColorWeb" xml:space="preserve"><value>Green</value></data>
+  <data name="Creation_ColorTerminal" xml:space="preserve"><value>Purple</value></data>
+  <data name="Creation_ColorSwitch" xml:space="preserve"><value>Red</value></data>
+  <data name="Creation_ColorTeal" xml:space="preserve"><value>Teal</value></data>
+  <data name="Creation_ColorOrange" xml:space="preserve"><value>Orange</value></data>
+  <data name="Creation_ColorPink" xml:space="preserve"><value>Pink</value></data>
+  <data name="Creation_ColorGray" xml:space="preserve"><value>Gray</value></data>
+  <data name="Creation_ColorNavy" xml:space="preserve"><value>Navy</value></data>
+<data name="Creation_ColorBlue" xml:space="preserve"><value>Blue</value></data>
 </root>

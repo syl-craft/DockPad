@@ -1090,7 +1090,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     /// </remarks>
     private async Task AddTile(int row, int col, int? slot = null)
     {
-        var dlg = new ShortcutDialog(row: row, col: col) { Owner = this };
+        var dlg = new NewTileDialog(row: row, col: col) { Owner = this };
         if (dlg.ShowDialog() != true) return;
 
         var item = new ShortcutAddItem
