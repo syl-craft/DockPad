@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.35.3] — 2026-12-23
+
+### Corrections
+
+- **Les mises à jour s'installent à nouveau.** Depuis la 1.35.0, l'installation revenait en arrière sans rien dire : les programmes lancés depuis DockPad (terminaux, DockPad Terminal Control…) gardaient son dossier d'installation ouvert. DockPad et tout ce qu'il lance travaillent maintenant hors de ce dossier. Pour passer à cette version, fermez une dernière fois les programmes lancés par l'ancienne.
+- **La mise à jour montre ce qui la bloque.** Une fenêtre animée regroupe les programmes à fermer, suit leur fermeture une à une, ferme de nouveau ceux qui se relancent (relais MCP des sessions IA), puis déroule les étapes de l'installation. Si elle échoue quand même, DockPad explique au redémarrage ce qui l'a empêchée et propose de fermer le programme fautif puis de réessayer.
+
 ## [1.35.2] — 2026-12-22
 
 ### Corrections
