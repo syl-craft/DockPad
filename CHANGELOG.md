@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.36.1] — 2026-12-23
+
+### Nouveautés
+
+- **Les nouveautés s'affichent dans DockPad.** À la fin d'une mise à jour, l'écran « Terminé » fait défiler en images ce qui change, GIF animés compris. « Toutes les nouveautés » ouvre une fenêtre qui liste, mise en forme, chaque version publiée depuis la vôtre, même hors ligne ; le lien vers la page GitHub reste.
+
+### Corrections
+
+- **Découvrir DockPad : chaque étape se coche à la main**, et se décoche. « Montrer » assombrit la fenêtre, entoure la zone concernée et explique quoi faire dans une bulle, avec « J'ai compris » et « Marquer comme fait ».
+- **La fenêtre reprend sa largeur** une fois le panneau Découvrir masqué.
+- **Le cadre de survol d'une cellule libre** n'est plus coupé quand le panneau est ouvert.
+- **Raccourcis et Favoris en icônes seules**, dans la bascule de la barre d'outils.
+- **Arrondis harmonisés** dans la création de tuile et la découverte, alignés sur le reste de l'application.
+
+![Raccourcis et Favoris](https://raw.githubusercontent.com/syl-craft/DockPad-media/main/releases/1.36/grid-shortcuts-light.png)
+
+![Découvrir DockPad](https://raw.githubusercontent.com/syl-craft/DockPad-media/main/releases/1.36/discovery-open-light.png)
+
 ## [1.36.0] — 2026-12-23
 
 ### Nouveautés
@@ -8,6 +26,11 @@
 - **Raccourcis et Favoris côte à côte.** Les deux modes sont visibles dans la barre d'outils, en bascule : un clic choisit le mode, la recherche indique celui qu'elle filtre, et chaque grille garde sa page.
 - **Déposer dans une cellule libre.** Au survol, une cellule libre affiche « Cliquer ou déposer ». Un dossier, un fichier, un raccourci Internet ou un lien déposé dessus crée la tuile à cet endroit.
 - **Découvrir DockPad.** Un panneau à droite de la grille liste les gestes utiles (raccourci global, dépôt, overlay clavier, pages, Usage IA, MCP…) et les coche à mesure que vous les faites ; « Montrer » désigne la zone concernée. Il se replie en pastille, se masque, et se rouvre depuis le menu ☰.
+
+![Créer une tuile en une saisie](https://raw.githubusercontent.com/syl-craft/DockPad-media/main/releases/1.36/tile-new-light.png)
+
+![Déposer depuis l'Explorateur](https://raw.githubusercontent.com/syl-craft/DockPad-media/main/videos/12-explorer-drop-light.gif)
+
 ## [1.35.3] — 2026-12-23
 
 ### Corrections
