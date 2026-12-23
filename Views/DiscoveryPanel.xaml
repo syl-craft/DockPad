@@ -5,17 +5,19 @@
  FontFamily="Segoe UI" FontSize="13" Foreground="{DynamicResource Brush.Text}">
  <UserControl.Resources>
   <Style x:Key="DiscoveryStepToggle" TargetType="ToggleButton">
+   <Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
    <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Background" Value="Transparent"/>
    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="ToggleButton">
-      <Border x:Name="Hover" Background="{TemplateBinding Background}" CornerRadius="4">
+      <Border x:Name="Hover" Background="{TemplateBinding Background}" CornerRadius="4" SnapsToDevicePixels="True" UseLayoutRounding="True">
        <ContentPresenter VerticalAlignment="Center"/>
       </Border>
       <ControlTemplate.Triggers>
        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Background" Value="{DynamicResource Brush.SurfaceMuted}"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Hover" Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/><Setter TargetName="Hover" Property="BorderThickness" Value="1"/></Trigger>
       </ControlTemplate.Triggers>
      </ControlTemplate>
     </Setter.Value>
@@ -35,7 +37,7 @@
     <Button Content="{loc:T Discovery_Hide}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Padding="8,4" Click="Hide_Click"/>
    </Border>
    <TextBlock x:Name="Completion" DockPanel.Dock="Bottom" Text="{loc:T Discovery_Complete}" TextWrapping="Wrap" Margin="16,10" Foreground="{DynamicResource Brush.CreationWeb}"/>
-   <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="340"><StackPanel x:Name="Steps" Margin="8,0,8,8"/></ScrollViewer>
+   <ScrollViewer x:Name="StepsScroll" VerticalScrollBarVisibility="Auto" MaxHeight="340"><StackPanel x:Name="Steps" Margin="8,0,8,8"/></ScrollViewer>
   </DockPanel>
  </Border>
 </UserControl>

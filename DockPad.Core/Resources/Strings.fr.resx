@@ -2474,4 +2474,19 @@ Cette action est irréversible.</value>
 <data name="Discovery_O11" xml:space="preserve"><value>Suivre ses quotas IA</value></data>
 <data name="Discovery_O12" xml:space="preserve"><value>Brancher Claude</value></data>
 <data name="Creation_WindowLaunchHelp" xml:space="preserve"><value>Pas ouverte ? DockPad la lance au premier appui.</value></data>
+<data name="Discovery_O1_Help" xml:space="preserve"><value>Appuyez sur {0}, même depuis une autre application, pour faire apparaître DockPad.</value></data>
+<data name="Discovery_O2_Help" xml:space="preserve"><value>Cliquez sur le + d’une case vide, choisissez ce qu’elle doit ouvrir, puis cliquez sur « Créer ».</value></data>
+<data name="Discovery_O3_Help" xml:space="preserve"><value>Depuis l’Explorateur Windows, faites glisser un dossier sur une case vide de DockPad, puis relâchez la souris.</value></data>
+<data name="Discovery_O4_Help" xml:space="preserve"><value>Maintenez {0} pour afficher les touches des tuiles de gauche, ou {1} pour celles de droite. Sans relâcher, appuyez sur la touche d’une tuile pour la lancer.</value></data>
+<data name="Discovery_O5_Help" xml:space="preserve"><value>Cliquez sur le cadenas pour déverrouiller la grille, puis faites glisser une tuile vers une autre case.</value></data>
+<data name="Discovery_O6_Help" xml:space="preserve"><value>Cliquez sur le + à côté des numéros de page, en bas de la fenêtre, pour ajouter une page vide.</value></data>
+<data name="Discovery_O7_Help" xml:space="preserve"><value>Faites un clic droit sur une tuile, puis choisissez « Disposition » → « Grille 2 × 2 — 4 raccourcis ». Les + du groupe permettent d’y ajouter des tuiles.</value></data>
+<data name="Discovery_O8_Help" xml:space="preserve"><value>Dans ☰ → « Navigateurs », enregistrez DockPad comme navigateur et choisissez-le par défaut dans Windows. Ouvrez ensuite un lien et cliquez sur l’étoile en bas à droite du sélecteur pour l’ajouter aux favoris.</value></data>
+<data name="Discovery_O9_Help" xml:space="preserve"><value>Dans ☰ → « Terminaux », sélectionnez votre terminal, puis cliquez sur « ★ Utiliser par défaut ».</value></data>
+<data name="Discovery_O10_Help" xml:space="preserve"><value>Dans ☰ → « Raccourcis prédéfinis », cochez un raccourci, puis cliquez sur « Installer / Mettre à jour » pour l’ajouter au menu clic droit de Windows.</value></data>
+<data name="Discovery_O11_Help" xml:space="preserve"><value>Dans ☰ → « Usage IA », activez le bandeau et affichez un fournisseur détecté. Ses quotas apparaissent dans la fenêtre DockPad.</value></data>
+<data name="Discovery_O12_Help" xml:space="preserve"><value>Dans ☰ → « Serveur MCP », activez le serveur et copiez puis exécutez la commande d’installation dans un terminal. Demandez ensuite à Claude de lire votre grille DockPad.</value></data>
+<data name="Discovery_Understood" xml:space="preserve"><value>J’ai compris</value></data>
+<data name="Discovery_ExampleUrl" xml:space="preserve"><value>https://example.com</value></data>
+<data name="Discovery_PickerPreview" xml:space="preserve"><value>Aperçu du sélecteur de navigateur</value></data>
 </root>

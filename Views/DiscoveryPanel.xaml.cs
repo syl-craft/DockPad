@@ -11,6 +11,7 @@ namespace DockPad.Views;
 public partial class DiscoveryPanel : UserControl
 {
     public event Action<string>? ShowRequested;
+    public Func<string, string>? Explain { get; set; }
     public DiscoveryPanel() => InitializeComponent();
     public void Refresh(DiscoveryProgress state, IReadOnlyList<string> visible, string? justCompleted = null)
     {
@@ -50,12 +51,22 @@ public partial class DiscoveryPanel : UserControl
             AutomationProperties.SetName(toggle, StepLabel(id));
             toggle.Click += (_, _) => DiscoveryService.SetCompleted(id, toggle.IsChecked == true);
             row.Children.Add(toggle);
-            var border = new Border { Child = row, CornerRadius = new CornerRadius(6), Padding = new Thickness(8, 0, 8, 0), SnapsToDevicePixels = true, UseLayoutRounding = true };
+            var content = new StackPanel { Children = { row } };
+            if (id == current)
+            {
+                var help = new TextBlock { Text = Explain?.Invoke(id) ?? StepExplanation(id), TextWrapping = TextWrapping.Wrap,
+                    FontSize = 12, Margin = new Thickness(26, 0, 4, 10) };
+                help.SetResourceReference(TextBlock.ForegroundProperty, "Brush.TextLabel");
+                content.Children.Add(help);
+            }
+            var border = new Border { Child = content, CornerRadius = new CornerRadius(6), Padding = new Thickness(8, 0, 8, 0), SnapsToDevicePixels = true, UseLayoutRounding = true };
             if (id == current) border.SetResourceReference(BackgroundProperty, "Brush.AccentSoft");
             Steps.Children.Add(border);
             if (id == justCompleted && SystemParameters.ClientAreaAnimation)
                 check.BeginAnimation(OpacityProperty, new DoubleAnimation(0.2, 1, TimeSpan.FromMilliseconds(250)));
         }
+        var index = visible.ToList().IndexOf(current ?? "");
+        StepsScroll.ScrollToVerticalOffset(Math.Max(0, index * 34 - 110));
     }
     public static string StepLabel(string id) => Loc.T(id switch
     {
@@ -63,6 +74,16 @@ public partial class DiscoveryPanel : UserControl
         "O5" => "Discovery_O5", "O6" => "Discovery_O6", "O7" => "Discovery_O7", "O8" => "Discovery_O8",
         "O9" => "Discovery_O9", "O10" => "Discovery_O10", "O11" => "Discovery_O11", _ => "Discovery_O12",
     });
+    public static string StepExplanation(string id, string hotkey = "", string first = "Ctrl", string second = "Shift") => id switch
+    {
+        "O1" => Loc.F("Discovery_O1_Help", hotkey),
+        "O2" => Loc.T("Discovery_O2_Help"), "O3" => Loc.T("Discovery_O3_Help"),
+        "O4" => Loc.F("Discovery_O4_Help", first, second),
+        "O5" => Loc.T("Discovery_O5_Help"), "O6" => Loc.T("Discovery_O6_Help"),
+        "O7" => Loc.T("Discovery_O7_Help"), "O8" => Loc.T("Discovery_O8_Help"),
+        "O9" => Loc.T("Discovery_O9_Help"), "O10" => Loc.T("Discovery_O10_Help"),
+        "O11" => Loc.T("Discovery_O11_Help"), _ => Loc.T("Discovery_O12_Help"),
+    };
     private void Collapse_Click(object sender, RoutedEventArgs e) => DiscoveryService.SetDisplay(true);
     private void Hide_Click(object sender, RoutedEventArgs e) => DiscoveryService.SetDisplay(true, true);
 }

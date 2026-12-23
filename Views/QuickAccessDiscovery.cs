@@ -5,6 +5,9 @@ using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using DockPad.Models;
 using DockPad.Services;
+using DockPad.Views;
+using System.Windows.Input;
+using System.Windows.Automation;
 
 namespace DockPad;
 
@@ -14,9 +17,12 @@ public partial class QuickAccessWindow
     private const double DiscoveryWidthAdded = 300;
     private bool _discoveryReserved;
     private DispatcherTimer? _discoveryCompletionTimer;
+    private DiscoveryGuide? _discoveryGuide;
+    private IInputElement? _discoveryReturnFocus;
     private void InitializeDiscovery()
     {
         DiscoveryPanel.ShowRequested += ShowDiscoveryTarget;
+        DiscoveryPanel.Explain = ExplainDiscovery;
         DiscoveryService.Changed += DiscoveryChanged;
         Loc.LanguageChanged += DiscoveryLanguageChanged;
         RefreshDiscovery();
@@ -26,8 +32,9 @@ public partial class QuickAccessWindow
         DiscoveryService.Changed -= DiscoveryChanged;
         Loc.LanguageChanged -= DiscoveryLanguageChanged;
         _discoveryCompletionTimer?.Stop();
+        CloseDiscoveryGuide();
     }
-    private void DiscoveryLanguageChanged(object? sender, EventArgs e) => RefreshDiscovery();
+    private void DiscoveryLanguageChanged(object? sender, EventArgs e) { CloseDiscoveryGuide(); RefreshDiscovery(); }
     private void DiscoveryChanged(string? id)
     {
         if (Dispatcher.CheckAccess()) RefreshDiscovery(id);
@@ -35,6 +42,8 @@ public partial class QuickAccessWindow
     }
     private void RefreshDiscovery(string? justCompleted = null)
     {
+        _discoveryCompletionTimer?.Stop();
+        CloseDiscoveryGuide();
         var state = AppSettingsService.Current.Discovery;
         var providers = UsageConfigService.Load().Providers;
         var visible = DiscoveryProgress.VisibleSteps(providers.Any(p => p.Detected), providers.Any(p => p.Detected && p.Id == "claude"));
@@ -80,16 +89,67 @@ public partial class QuickAccessWindow
     private void OpenDiscovery_Click(object sender, RoutedEventArgs e) => DiscoveryService.SetDisplay(false);
     private void ShowDiscoveryTarget(string id)
     {
+        CloseDiscoveryGuide();
+        _discoveryReturnFocus = Keyboard.FocusedElement;
+        if (id is "O2" or "O3" or "O4" or "O7")
+        {
+            ClearSearch();
+            if (_mode.IsFavorites) ToggleTileMode();
+            ShortcutsGrid.UpdateLayout();
+        }
+        FrameworkElement? empty = Enumerable.Range(0, 24).Select(TileAt).FirstOrDefault(t => t?.DataContext is TileCell { IsEmpty: true });
+        if (id is "O2" or "O3" && empty == null)
+        {
+            var all = ShortcutService.Load(Files.EntriesPath);
+            GoToPage(all.Count == 0 ? 0 : all.Max(t => t.Page) + 1);
+            ShortcutsGrid.UpdateLayout();
+            empty = TileAt(0);
+        }
+        var occupied = Enumerable.Range(0, 24).Select(TileAt).FirstOrDefault(t => t?.DataContext is TileCell { IsEmpty: false });
+        FrameworkElement? preview = null;
         FrameworkElement target = id switch
         {
-            "O1" => TxtHotkey, "O2" or "O3" or "O4" or "O7" => ShortcutsGrid,
-            "O5" => TileLockButton, "O6" => PaginationBar, "O8" => ModeTrack,
-            "O9" or "O10" or "O12" => MenuButton, "O11" => UsageBanner.Visibility == Visibility.Visible ? UsageBanner : UsageBar,
+            "O1" => TxtHotkey, "O2" or "O3" => empty ?? ShortcutsGrid,
+            "O4" => ShortcutsGrid, "O7" => occupied ?? empty ?? ShortcutsGrid,
+            "O5" => TileLockButton, "O6" => PaginationBar.Children.OfType<Button>().Last(),
+            "O9" or "O10" or "O12" => MenuButton,
+            "O11" => UsageBanner.Visibility == Visibility.Visible ? UsageBanner : UsageBar.Visibility == Visibility.Visible ? UsageBar : MenuButton,
             _ => ShortcutsGrid,
         };
+        if (id == "O8")
+        {
+            // Le vrai gabarit du sélecteur, en aperçu inerte : aucune URL ouverte et aucun favori écrit.
+            var picker = new BrowserPickerWindow(Loc.T("Discovery_ExampleUrl"), new BrowsersConfig { AutoOpenSeconds = 0 });
+            target = (FrameworkElement)picker.FindName("BtnFavorite");
+            preview = (FrameworkElement)picker.Content;
+            picker.Content = null;
+            preview.Width = 440;
+            picker.Close();
+            AutomationProperties.SetName(preview, Loc.T("Discovery_PickerPreview"));
+        }
         target.BringIntoView();
-        if (!SystemParameters.ClientAreaAnimation) { target.Focus(); return; }
-        target.BeginAnimation(OpacityProperty, new DoubleAnimation(1, .3, TimeSpan.FromMilliseconds(300))
-        { AutoReverse = true, RepeatBehavior = new RepeatBehavior(3), FillBehavior = FillBehavior.Stop });
+        if (id == "O4") ShowHintOverlay(true);
+        var root = (Grid)Content;
+        _discoveryGuide = new DiscoveryGuide(target, DockPad.Views.DiscoveryPanel.StepLabel(id), ExplainDiscovery(id), CloseDiscoveryGuide,
+            () => { CloseDiscoveryGuide(); DiscoveryService.Complete(id); SearchBox.Focus(); }, preview);
+        Grid.SetRowSpan(_discoveryGuide, root.RowDefinitions.Count);
+        Panel.SetZIndex(_discoveryGuide, 1000);
+        root.Children.Add(_discoveryGuide);
+        root.UpdateLayout();
+        _discoveryGuide.Position();
+        _discoveryGuide.Understood.Focus();
+    }
+    private string ExplainDiscovery(string id) => DockPad.Views.DiscoveryPanel.StepExplanation(id, TxtHotkey.Text,
+        _triggerFirst == ModifierKeys.Control ? "Ctrl" : _triggerFirst.ToString(),
+        _triggerSecond == ModifierKeys.Control ? "Ctrl" : _triggerSecond.ToString());
+
+    private void CloseDiscoveryGuide()
+    {
+        if (_discoveryGuide == null) return;
+        if (_discoveryGuide.Parent is Panel parent) parent.Children.Remove(_discoveryGuide);
+        _discoveryGuide = null;
+        HideHintOverlay();
+        if (_discoveryReturnFocus is UIElement { IsVisible: true } element) element.Focus();
+        _discoveryReturnFocus = null;
     }
 }

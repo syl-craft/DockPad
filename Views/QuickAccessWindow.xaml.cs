@@ -411,7 +411,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     /// Retraduit ce que la fenêtre construit en code : les libellés liés par <c>{loc:T}</c> se
     /// mettent à jour seuls, pas les tuiles ni le badge de raccourci.
     /// </summary>
-    private void OnThemeChanged() => PopulateGrid();
+    private void OnThemeChanged() { CloseDiscoveryGuide(); PopulateGrid(); }
 
     /// <summary>
     /// Change la page Raccourcis sur le thread UI, sans afficher la fenêtre ni quitter les favoris.
@@ -632,12 +632,18 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     protected override void OnDeactivated(EventArgs e)
     {
         base.OnDeactivated(e);
+        CloseDiscoveryGuide();
         if (_hintIsCtrl != null) { _hintIsCtrl = null; HideHintOverlay(); }
     }
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
+        if (_discoveryGuide != null)
+        {
+            if (e.Key == Key.Escape) { CloseDiscoveryGuide(); e.Handled = true; }
+            return;
+        }
 
         // Avant l'overlay : Ctrl seul l'a peut-être ouvert, et Ctrl + Tab ne doit pas laisser la touche à un focus.
         var step = UsageBarShortcut.Handles(e.Key, Keyboard.Modifiers, _usage.Config.Enabled, _usage.Config.Placement,
@@ -736,6 +742,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     protected override void OnPreviewKeyUp(KeyEventArgs e)
     {
         base.OnPreviewKeyUp(e);
+        if (_discoveryGuide != null) return;
         if (_hintIsCtrl == null) return;
 
         if (IsModifierReleased(e, _triggerFirst) || IsModifierReleased(e, _triggerSecond))
@@ -921,7 +928,14 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             FontSize = 15,
             FontWeight = FontWeights.Light,
         };
-        addBtn.Click += (_, _) => GoToPage(lastShown + 1);
+        System.Windows.Automation.AutomationProperties.SetName(addBtn, Loc.T("Quick_AddPage"));
+        addBtn.Click += (_, _) =>
+        {
+            var result = PageActionService.Add(files: Files);
+            if (!result.Ok) { AppDialog.Error(result.Error!, owner: this); return; }
+            GoToPage(PageConfigService.Load(Files.PagesPath).Max(p => p.Index));
+            TileEvents.RaiseGridChanged();
+        };
         PaginationBar.Children.Add(addBtn);
     }
 
