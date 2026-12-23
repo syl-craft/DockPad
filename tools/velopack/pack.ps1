@@ -30,7 +30,7 @@ foreach ($name in @('update', 'setup', 'stub')) {
 }
 # Unique staging directory: no stale binaries or profile files from a previous publish.
 $stage = Join-Path $repo ('.tools/staging-' + [Guid]::NewGuid().ToString('N'))
-dotnet publish "$repo/DockPad.csproj" -c Release -r win-x64 --self-contained false -p:SkipLegacyZip=true -p:UseSharedCompilation=false -m:1 -p:IncludeSourceRevisionInInformationalVersion=false "-p:Version=$Version" -o $stage
+dotnet publish "$repo/DockPad.csproj" -c Release -r win-x64 --self-contained false -p:SkipLegacyZip=true -p:UseSharedCompilation=false -m:4 -p:IncludeSourceRevisionInInformationalVersion=false "-p:Version=$Version" -o $stage
 if ($LASTEXITCODE) { throw 'Publish failed' }
 Copy-Item -LiteralPath "$Native/Velopack.LICENSE.txt" -Destination $stage
 if (!$ReleaseNotes) {

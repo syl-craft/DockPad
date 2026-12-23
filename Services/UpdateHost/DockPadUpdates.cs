@@ -24,6 +24,7 @@ public static class DockPadUpdates
         Log = new DockPadUpdateLog(),
         Schedule = new DockPadUpdateSchedule(),
         PendingStore = new FileUpdatePendingStore(AppPaths.UpdatePending),
+        NotesSource = ChangelogNotesSource.Instance,
     };
     public static UpdatesDialogOptions DialogOptions => new()
     {

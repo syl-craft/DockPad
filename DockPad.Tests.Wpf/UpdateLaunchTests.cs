@@ -60,7 +60,7 @@ public class UpdateLaunchTests
             {
                 Assert.NotNull(dialog);
                 Assert.Same(options.ApplicationIcon, dialog.ApplicationIcon);
-                Assert.Equal(Loc.F(rollback ? "Install_FailedTitle" : "Install_SuccessTitle", "v2.0.0"), ((TextBlock)dialog.FindName("Heading")).Text);
+                Assert.Equal(rollback ? Loc.F("Install_FailedTitle", "v2.0.0") : Loc.T("Notes_Heading"), ((TextBlock)dialog.FindName("Heading")).Text);
                 Assert.Equal(rollback ? Loc.T("Install_Retry") : Loc.T("Common_Close"), ((Button)dialog.FindName("CloseButton")).Content);
                 var before = Assert.IsType<SolidColorBrush>(dialog.Background).Color;
                 ThemeService.Apply(!dark);

@@ -32,21 +32,56 @@ transmettent aussi le dossier retenu à leurs arguments. Une garde des sources e
 la règle et du démarrage protègent cet invariant, y compris pour `DockPadTerminal` et les relais.
 Les processus lancés par une ancienne version gardent leur ancien dossier jusqu'à leur fermeture.
 
-## Bibliothèque Mue 0.8.0
+## Bibliothèque Mue 0.9.0
 
-Le moteur et les fenêtres viennent de [Mue](https://github.com/syl-craft/Mue), version **0.8.0** :
+Le moteur et les fenêtres viennent de [Mue](https://github.com/syl-craft/Mue), version **0.9.0** :
 `Mue` porte le cœur sans WPF ni Velopack, `Mue.Velopack` le backend **Velopack 1.2.161** et ses
 chemins, `Mue.Wpf` les dialogues. DockPad ne référence pas `Mue.Avalonia` : son passage à Avalonia
 12.2.2 en 0.7.1 ne le concerne pas. L'option `AutomaticCheck.AtStartup` de 0.7.0 reste inutilisée ;
 DockPad conserve la recherche `Periodic` (20 secondes, réveil toutes les 15 minutes, six heures
-entre recherches). Les signatures existantes sont conservées en 0.8.0, mais la présentation et
-le propriétaire reçu par l'hôte changent.
+entre recherches). La présentation animée et le propriétaire de préparation introduits en 0.8.0
+restent utilisés.
 
 `Services/UpdateHost` conserve les adaptateurs DockPad : textes, journal, réglages, classification
 MCP, `AppInstallation`, `PendingRelays`, préparation et sortie. `DockPadUpdates.CreateDialog()`
 fournit le dialogue et les mêmes `UpdatesDialogOptions` que le traitement du lancement, avec
 `ApplicationIcon` chargé depuis `DockPad;component/app.ico` (plus grande image du fichier ICO).
 Le crédit Mue reste affiché. `ShutdownBehavior` reste `Refuse`, `LatestReleaseOnly` reste faux.
+
+### Nouveautés intégrées et historique hors ligne (0.9.0)
+
+Après une installation réussie, l'écran « Terminé » affiche les nouveautés de la version installée
+en diaporama lorsqu'elles portent des images ou GIF HTTPS. Les compteurs cumulent les versions
+strictement après l'ancienne, jusqu'à l'installée incluse : **1.35.0 → 1.36.0 = 4 nouveautés et
+6 corrections**. « Voir toutes les nouveautés » ouvre `ReleaseNotesDialog`, avec sélection des
+versions, dates et Markdown rendu en contrôles WPF natifs. « Voir sur GitHub » conserve le lien
+vers la release de la version sélectionnée, via `ReleasePage(version)`.
+
+`CHANGELOG.md` est embarqué intégralement sous le nom de manifeste `DockPad.CHANGELOG.md`, en plus
+de sa copie de publication. `ChangelogNotesSource` le lit depuis l'assembly DockPad et le fait
+analyser par `UpdateHistory.ParseChangelog`, sans accès réseau ni fichier annexe. Le service
+reçoit cette source dans `UpdateServiceOptions.NotesSource` pour les prochains reçus ;
+`DockPadUpdateDialogHost.NotesSource` la fournit aussi au redémarrage. Ce second branchement est
+indispensable pour le **premier passage depuis Mue 0.8**, dont le reçu ne contient pas l'historique.
+Le flux Velopack seul ne garantit pas de conserver toutes les versions. Mue écarte les versions
+futures et garde les anciennes consultables.
+
+Le CHANGELOG actuel ne porte pas encore de médias : en production, le succès affiche donc les
+nouveautés en texte. La release pourra ajouter `![alt](https://...)` à une puce ou au paragraphe
+suivant. `pack.ps1` et `publish.ps1` conservent déjà ces images sans transformation ;
+`pwsh -NoProfile -File tools/velopack/test-release-notes.ps1` exécute leurs véritables expressions
+d'extraction et leur écriture UTF-8 sur une entrée PNG/GIF, sans empaquetage ni publication.
+Le publish interne de `pack.ps1` utilise désormais lui aussi `-m:4`.
+
+Les huit brosses `Brush.Notes{Check,NewText,FixText,FixSurface,Side,Card,Stage,Code}` sont fournies
+dans les deux palettes. Les tests vérifient leur présence et le contraste des textes sur leurs
+surfaces. Les 17 clés `Notes_*` complètent les trois langues. Le gestionnaire de classe
+`Window.Loaded` de `App.ApplyWpfLanguage` couvre déjà `ReleaseNotesDialog`, y compris sa barre
+de titre : aucun abonnement particulier à `MueStyles.WindowOpened` n'est nécessaire.
+Mue.Wpf ajoute SkiaSharp et ses binaires natifs pour décoder les médias ; les captures vérifient
+leur chargement. Les médias HTTPS disponibles sont mis en cache par Mue pour les consultations
+suivantes ; embarquer les notes ne rend pas les illustrations distantes disponibles avant leur
+premier téléchargement.
 
 ### Lancement et reprise après échec
 
@@ -94,8 +129,8 @@ suivent la bascule à chaud. DockPad n'appelle ni `AddMissingDefaults` ni `SetTh
 titre et sa palette restent gérées par `ThemeService`. Les tests contrôlent la complétude du
 contrat de styles et le contraste AA des nouvelles paires dans les deux thèmes.
 
-`LocUpdateTexts` fournit les **152 clés Mue**, dont les 62 nouvelles chaînes `Update_*` et
-`Install_*`, dans les trois RESX. `{AppName}` devient explicitement `DockPad` dans les textes de
+`LocUpdateTexts` fournit les **169 clés Mue**, dont les chaînes `Update_*`, `Install_*` et les
+17 nouvelles `Notes_*`, dans les trois RESX. `{AppName}` devient explicitement `DockPad` dans les textes de
 l'hôte : Mue ne substitue ce jeton que dans ses propres ressources. La langue 1337 est régénérée
 par `tools/generate-leet-resx.ps1`. Les gardes utilisent `UpdateTextKeys.All` pour reconnaître les
 clés externes, et signalent toute nouvelle traduction manquante.
@@ -108,7 +143,43 @@ courants ne peuvent jamais être délégués à l'installeur, même avec une aut
 `Mue.UpdatePaths.LeaveInstallDirectory()` n'essaie que le profil utilisateur, sans repli Temp ni
 journalisation d'échec. `LaunchWorkingDirectory` reste responsable de chaque programme lancé.
 
-### Validation et captures
+### Validation et captures 0.9.0
+
+Validation locale du 23 décembre 2026, commandes avec `-m:4` : build de la solution, de DialogShot
+et d'AppAcceptanceHook ; **2 216 tests de cœur et 155 tests WPF réussis**, aucun échec ni test ignoré.
+`ChangelogNotesTests` charge la ressource embarquée, retrouve 1.36.0, 1.35.3, 1.35.2, 1.35.1 et
+1.35.0, contrôle le cumul 4/6 et simule le premier reçu Mue 0.8. Les tests WPF attendent désormais
+le titre « Quoi de neuf dans DockPad » au succès et vérifient le contraste des nouvelles brosses.
+Les avertissements existants NU1903 (YamlDotNet et ILCompiler) restent présents.
+
+Captures françaises inspectées dans
+`C:\Users\Sylvain\Documents\Perso\Claude\DockPad\DockPad-media\captures\nouveautes-mue09\` :
+`termine-{clair,sombre}-fr.png`, `termine-gif-{clair,sombre}-fr.png` (720 × 668) et
+`nouveautes-{clair,sombre}-fr.png` (1 000 × 688). Compteurs, versions intermédiaires, pied fixe,
+texte, médias et palettes contrôlés. Les illustrations claires fournies restent claires en sombre.
+
+```powershell
+dotnet build tools/DialogShot -m:4
+$env:DOCKPAD_SHOT_MEDIA = 'C:\Users\Sylvain\Documents\Perso\Claude\DockPad\DockPad-media'
+$env:DOCKPAD_SHOT_THEME = 'light' # puis dark
+./tools/DialogShot/bin/Debug/net8.0-windows/DialogShot.exe update-news-success fr <sortie.png>
+./tools/DialogShot/bin/Debug/net8.0-windows/DialogShot.exe update-news-success fr <sortie-gif.png> gif
+./tools/DialogShot/bin/Debug/net8.0-windows/DialogShot.exe update-news-history fr <historique.png>
+```
+
+Ces deux cibles utilisent les vraies fenêtres Mue avec le CHANGELOG embarqué, enrichi **en mémoire
+pour les captures seulement** de deux URL HTTPS factices, servies par un cache local prérempli :
+`captures/creation-tuile/tile-new-light.png` et `videos/12-explorer-drop-light.gif`. Le fichier
+CHANGELOG reste intact. Le mouvement réduit stabilise le rendu ; la capture GIF photographie
+la trame 90, car sa première trame est un fondu presque blanc. Rendu logiciel réservé à l'outil.
+L'outil passe par `ShotApp`, sans démarrage de DockPad, scan de processus ni installateur.
+
+Frictions du contrat : `host.NotesSource` doit être fourni en plus de la source du service pour
+la migration initiale ; les ressources de l'hôte doivent remplacer `{AppName}` elles-mêmes ;
+l'API interne de capture `ShowSuccess` reçoit maintenant aussi l'historique et le cache (trois
+arguments à la réflexion, même si les deux derniers valent `null`). Aucun code de Mue modifié.
+
+### Validation et captures de la migration 0.8.0
 
 ```powershell
 dotnet build DockPad.sln -m:4
@@ -147,11 +218,11 @@ restent littéraux (par exemple « 1 programmes à fermer ») ; DockPad reprend 
 Aucun défaut bloquant du paquet n'a été constaté ; aucune source Mue n'a été modifiée.
 
 Le flux local est `MueFeed` dans `Directory.Build.props`, par défaut
-`C:\Users\Sylvain\nuget-local`, surchargeable avec `-p:MueFeed=...`. `MueVersion` vaut `0.8.0` et
+`C:\Users\Sylvain\nuget-local`, surchargeable avec `-p:MueFeed=...`. `MueVersion` vaut `0.9.0` et
 se surcharge pour les trois références. Une version publiée ne s'écrase pas (cache NuGet).
-Dans `package.yml`, CI extrait Mue au tag `v0.8.0`, empaquette vers un flux temporaire et le passe
+Dans `package.yml`, CI extrait Mue au tag `v0.9.0`, empaquette vers un flux temporaire et le passe
 aux tests. Ce tag doit exister avant exécution du workflow ; aucune publication n'est effectuée
-par cette migration. Pour une préversion, passer `-p:MueFeed=<TMP>/feed -p:MueVersion=0.8.0-bN.M`
+par cette migration. Pour une préversion, passer `-p:MueFeed=<TMP>/feed -p:MueVersion=0.9.0-bN.M`
 aux builds et tests. Ne pas exécuter `test-app.ps1` pour cette validation : il lance DockPad.
 
 ## Adaptation native à maintenir

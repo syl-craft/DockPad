@@ -87,6 +87,12 @@ internal static class Program
         // WPF, dont dependent les StringFormat de liaison.
         App.ApplyWpfLanguage();
 
+        if (target is "update-news-success" or "update-news-history")
+        {
+            ReleaseNotesShots.Render(target, outPath, args.Length > 3 && args[3] == "gif");
+            return;
+        }
+
         if (target.StartsWith("retouches-"))
         {
             CreationShots.Render(target, outPath, lang);

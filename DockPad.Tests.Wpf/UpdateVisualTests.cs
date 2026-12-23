@@ -27,6 +27,10 @@ public class UpdateVisualTests
                 ("Brush.Warning", "Brush.WarningSurface"), ("Brush.Success", "Brush.Surface"),
                 ("Brush.GroupRelay", "Brush.SurfaceCard"), ("Brush.GroupDirectory", "Brush.SurfaceCard"),
                 ("Brush.GroupFiles", "Brush.SurfaceCard"), ("Brush.TextSubtle", "Brush.Footer"),
+                ("Brush.NotesNewText", "Brush.AccentTint"), ("Brush.NotesNewText", "Brush.NotesCard"),
+                ("Brush.NotesNewText", "Brush.NotesSide"), ("Brush.NotesFixText", "Brush.NotesFixSurface"),
+                ("Brush.NotesFixText", "Brush.NotesCard"), ("Brush.NotesFixText", "Brush.NotesSide"),
+                ("Brush.Text", "Brush.NotesCard"), ("Brush.Text", "Brush.NotesCode"),
             })
             {
                 Color C(string key) => Assert.IsType<SolidColorBrush>(Application.Current.FindResource(key)).Color;
