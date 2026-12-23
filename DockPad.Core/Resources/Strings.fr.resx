@@ -2455,6 +2455,8 @@ Cette action est irréversible.</value>
 <data name="Discovery_Title" xml:space="preserve"><value>Découvrir DockPad</value></data>
 <data name="Discovery_Collapse" xml:space="preserve"><value>Replier</value></data>
 <data name="Discovery_Show" xml:space="preserve"><value>Montrer</value></data>
+<data name="Discovery_MarkDone" xml:space="preserve"><value>Marquer comme fait</value></data>
+<data name="Discovery_MarkTodo" xml:space="preserve"><value>Marquer comme à faire</value></data>
 <data name="Discovery_Hide" xml:space="preserve"><value>Masquer définitivement</value></data>
 <data name="Discovery_Complete" xml:space="preserve"><value>Vous connaissez l’essentiel. La liste reste dans ☰ › Découvrir DockPad.</value></data>
 <data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>

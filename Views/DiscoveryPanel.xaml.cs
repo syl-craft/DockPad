@@ -1,5 +1,7 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media.Animation;
 using DockPad.Models;
 using DockPad.Services;
@@ -29,7 +31,6 @@ public partial class DiscoveryPanel : UserControl
                 check.SetResourceReference(BackgroundProperty, "Brush.CreationWeb");
                 check.Child = new TextBlock { Text = "✓", FontSize = 12, Foreground = System.Windows.Media.Brushes.White, HorizontalAlignment = HorizontalAlignment.Center };
             }
-            row.Children.Add(check);
             if (id == current)
             {
                 var button = new Button { Content = Loc.T("Discovery_Show"), Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(6, 3, 6, 3), FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
@@ -40,7 +41,15 @@ public partial class DiscoveryPanel : UserControl
             var label = new TextBlock { Text = StepLabel(id), FontSize = 12, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 4, 4) };
             label.SetResourceReference(TextBlock.ForegroundProperty, done ? "Brush.TextSubtle" : "Brush.Text");
             if (done) label.TextDecorations = TextDecorations.Strikethrough;
-            row.Children.Add(label);
+            var toggle = new ToggleButton
+            {
+                IsChecked = done, Style = (Style)FindResource("DiscoveryStepToggle"),
+                Content = new DockPanel { Children = { check, label } },
+                ToolTip = Loc.T(done ? "Discovery_MarkTodo" : "Discovery_MarkDone"),
+            };
+            AutomationProperties.SetName(toggle, StepLabel(id));
+            toggle.Click += (_, _) => DiscoveryService.SetCompleted(id, toggle.IsChecked == true);
+            row.Children.Add(toggle);
             var border = new Border { Child = row, CornerRadius = new CornerRadius(6), Padding = new Thickness(8, 0, 8, 0), SnapsToDevicePixels = true, UseLayoutRounding = true };
             if (id == current) border.SetResourceReference(BackgroundProperty, "Brush.AccentSoft");
             Steps.Children.Add(border);

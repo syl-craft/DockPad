@@ -10,6 +10,8 @@ namespace DockPad;
 
 public partial class QuickAccessWindow
 {
+    /// <summary>Largeur que la fenêtre gagne quand le panneau Découvrir est ouvert.</summary>
+    private const double DiscoveryWidthAdded = 190;
     private bool _discoveryReserved;
     private DispatcherTimer? _discoveryCompletionTimer;
     private void InitializeDiscovery()
@@ -44,8 +46,8 @@ public partial class QuickAccessWindow
         DiscoveryPill.Visibility = state.Collapsed && !state.Dismissed ? Visibility.Visible : Visibility.Collapsed;
         if (open != _discoveryReserved)
         {
-            Width += open ? 190 : -190;
-            MinWidth += open ? 190 : -190;
+            Width += open ? DiscoveryWidthAdded : -DiscoveryWidthAdded;
+            MinWidth += open ? DiscoveryWidthAdded : -DiscoveryWidthAdded;
             _discoveryReserved = open;
         }
         var barSpace = _widthPlacement == UsagePlacement.Right ? _barReservedWidth : 0;

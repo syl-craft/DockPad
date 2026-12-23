@@ -21,6 +21,14 @@ public class DiscoveryPanelTests
             DiscoveryService.Complete("O2");
             Assert.Contains("O2", AppSettingsService.Current.Discovery.Completed);
             Assert.Equal(1, ((ProgressBar)panel.FindName("Progress")).Value);
+            var steps = (StackPanel)panel.FindName("Steps");
+            var toggle = (System.Windows.Controls.Primitives.ToggleButton)((DockPanel)((Border)steps.Children[0]).Child).Children.OfType<System.Windows.Controls.Primitives.ToggleButton>().Single();
+            toggle.IsChecked = true;
+            toggle.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            Assert.Contains("O1", AppSettingsService.Current.Discovery.Completed);
+            DiscoveryService.SetCompleted("O1", false);
+            Assert.DoesNotContain("O1", AppSettingsService.Current.Discovery.Completed);
+            Assert.Equal(1, ((ProgressBar)panel.FindName("Progress")).Value);
             DiscoveryService.SetDisplay(true);
             Assert.Equal(Visibility.Collapsed, panel.Visibility);
             Assert.Equal(850, window.Width);

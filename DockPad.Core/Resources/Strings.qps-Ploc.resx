@@ -2455,6 +2455,8 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
 <data name="Discovery_Title" xml:space="preserve"><value>D3c0uvr1r D0ckP4d</value></data>
 <data name="Discovery_Collapse" xml:space="preserve"><value>R3pl13r</value></data>
 <data name="Discovery_Show" xml:space="preserve"><value>M0ntr3r</value></data>
+<data name="Discovery_MarkDone" xml:space="preserve"><value>M4rqu3r c0mm3 f41t</value></data>
+<data name="Discovery_MarkTodo" xml:space="preserve"><value>M4rqu3r c0mm3 4 f41r3</value></data>
 <data name="Discovery_Hide" xml:space="preserve"><value>M45qu3r d3f1n1t1v3m3nt</value></data>
 <data name="Discovery_Complete" xml:space="preserve"><value>V0u5 c0nn41553z l’3553nt13l. L4 l15t3 r35t3 d4n5 ☰ › D3c0uvr1r D0ckP4d.</value></data>
 <data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>

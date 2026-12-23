@@ -332,7 +332,10 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         if (_barAddedWidth == null)
         {
             // Mesurée avant le premier placement : c'est la marge extérieure visible de la position En bas.
-            var outerMargin = origin.X + tile.Margin.Left;
+            // Panneau Découvrir ouvert, les marges sont resserrées : on prend celle de la grille centrée sans lui,
+            // sinon la fenêtre garderait une largeur en trop une fois le panneau fermé.
+            var closedLeft = _discoveryReserved ? (TilesRow.ActualWidth - DiscoveryWidthAdded - ShortcutsGrid.ActualWidth) / 2 : origin.X;
+            var outerMargin = closedLeft + tile.Margin.Left;
             _barReservedWidth = barWidth + gap;
             _barAddedWidth = UsageBarLayout.AddedWidth(barWidth, gap, outerMargin);
             ApplyUsagePlacement();

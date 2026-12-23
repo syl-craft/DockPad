@@ -12,6 +12,7 @@ public sealed class DiscoveryProgress
     public HashSet<string> Completed { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public static bool IsStep(string id) => id.Length is 2 or 3 && id[0] == 'O' && int.TryParse(id[1..], out var n) && n is >= 1 and <= 12 && id == $"O{n}";
     public bool Complete(string id) => IsStep(id) && Completed.Add(id);
+    public bool Uncomplete(string id) => Completed.Remove(id);
     public static IReadOnlyList<string> VisibleSteps(bool ai, bool claude) => Enumerable.Range(1, claude && ai ? 12 : ai ? 11 : 10).Select(n => $"O{n}").ToArray();
     public int Count(IEnumerable<string> visible) => visible.Count(Completed.Contains);
 }

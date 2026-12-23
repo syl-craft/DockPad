@@ -19,6 +19,16 @@ public class DiscoveryProgressTests
         Assert.Equal(1, state.Count(DiscoveryProgress.VisibleSteps(false, false)));
     }
 
+    [Fact]
+    public void Decocher_RetireLEtape()
+    {
+        var state = new DiscoveryProgress();
+        state.Complete("O3");
+        Assert.True(state.Uncomplete("O3"));
+        Assert.False(state.Uncomplete("O3"));
+        Assert.Empty(state.Completed);
+    }
+
     [Theory]
     [InlineData(false, false, 10)]
     [InlineData(true, false, 11)]
