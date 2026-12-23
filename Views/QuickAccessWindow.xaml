@@ -66,12 +66,14 @@
             <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}"/>
             <Setter Property="Opacity" Value="0.7"/>
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-             <Grid><Rectangle RadiusX="8" RadiusY="8" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeDashArray="3,3" StrokeThickness="1"/><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4"/></Grid>
+             <Grid SnapsToDevicePixels="True" UseLayoutRounding="True">
+              <Rectangle RadiusX="6" RadiusY="6" Margin="1" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeDashArray="3,3" StrokeThickness="1"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4"/>
+             </Grid>
             </ControlTemplate></Setter.Value></Setter>
             <Style.Triggers>
-             <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="1"/><Setter Property="Background" Value="{DynamicResource Brush.AccentSoft}"/></Trigger>
+             <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="1"/><Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/><Setter Property="Background" Value="{DynamicResource Brush.AccentSoft}"/></Trigger>
              <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Opacity" Value="1"/><Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/></Trigger>
-             <Trigger Property="views:TileDropFeedback.Label" Value=""><Setter Property="Opacity" Value="0.7"/></Trigger>
             </Style.Triggers>
         </Style>
 
@@ -121,7 +123,7 @@
                 </Button.ContextMenu>
                 <StackPanel>
                  <TextBlock Text="+" FontSize="22" Foreground="{DynamicResource Brush.TextMuted}" HorizontalAlignment="Center"/>
-                 <TextBlock FontSize="11" TextAlignment="Center" MaxWidth="98" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Brush.TextSubtle}">
+                 <TextBlock FontSize="11" TextAlignment="Center" MaxWidth="96" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSubtle}">
                   <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="{Binding Path=(views:TileDropFeedback.Label), RelativeSource={RelativeSource AncestorType=Button}}"/><Setter Property="Visibility" Value="Hidden"/><Style.Triggers>
                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
                    <DataTrigger Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource AncestorType=Button}}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
@@ -530,7 +532,7 @@
              et hors du défilement : le code la cale sur le bloc de tuiles (voir SyncUsageBarGeometry). -->
         <Grid x:Name="TilesRow" Grid.Row="1">
 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition x:Name="DiscoveryColumn" Width="0"/></Grid.ColumnDefinitions>
-        <ScrollViewer x:Name="TilesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer x:Name="TilesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
             <!-- Marge basse à 5 : ajoutée aux 5 px de marge d'une tuile, l'écart entre la dernière
                  rangée et le bandeau vaut 10 px, soit le pas entre deux tuiles. Avec une ligne Auto
                  il n'y a plus de mou, donc l'écart est déterminé sans avoir à ancrer la grille. -->
@@ -544,7 +546,9 @@
                             Style="{StaticResource SecondaryButton}" Padding="8,3"/>
                     <TextBlock Text="{loc:T Group_MoveHint}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="570"/>
                 </DockPanel>
-                <ItemsControl x:Name="ShortcutsGrid" Grid.Row="1"
+                <!-- Six cases de 108 + deux marges de 5. Une largeur négociable comprime les
+                     conteneurs de l'UniformGrid, qui rognent alors les boutons restés à 108. -->
+                <ItemsControl x:Name="ShortcutsGrid" Grid.Row="1" Width="708"
                               ItemTemplateSelector="{StaticResource TileSelector}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>

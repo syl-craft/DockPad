@@ -87,6 +87,12 @@ internal static class Program
         // WPF, dont dependent les StringFormat de liaison.
         App.ApplyWpfLanguage();
 
+        if (target.StartsWith("retouches-"))
+        {
+            CreationShots.Render(target, outPath, lang);
+            return;
+        }
+
         // Cible de verification, sans capture : monte les fenetres et ecoute la trace de liaison.
         if (target == "bindings")
         {
@@ -546,7 +552,7 @@ internal static class Program
         return dialog;
     }
 
-    private static void Render(Window window, string outPath, string target, string lang)
+    internal static void Render(Window window, string outPath, string target, string lang, Action? prepareCapture = null)
     {
         // Résout aussi les déclencheurs de style de Window (hauteur selon l'état) avant la mesure.
         // ShotApp a déjà annulé OnStartup : ce passage ne démarre jamais l'application réelle.
@@ -583,6 +589,9 @@ internal static class Program
             root.UpdateLayout();
         }
 
+        // Une bascule de thème réévalue l'état souris hors écran. Reposer le survol simulé après elle.
+        prepareCapture?.Invoke();
+        root.UpdateLayout();
         // PresentationSource.FromVisual est nul ici : l'échelle DPI vient de VisualTreeHelper.
         var dpi = VisualTreeHelper.GetDpi(root);
         var bitmap = new RenderTargetBitmap(
