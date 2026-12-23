@@ -17,7 +17,7 @@ public class DiscoveryPanelTests
         {
             var panel = (DockPad.Views.DiscoveryPanel)window.FindName("DiscoveryPanel");
             Assert.Equal(Visibility.Visible, panel.Visibility);
-            Assert.Equal(1040, window.Width);
+            Assert.Equal(1150, window.Width);
             DiscoveryService.Complete("O2");
             Assert.Contains("O2", AppSettingsService.Current.Discovery.Completed);
             Assert.Equal(1, ((ProgressBar)panel.FindName("Progress")).Value);

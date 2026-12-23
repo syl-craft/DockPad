@@ -11,7 +11,7 @@ namespace DockPad;
 public partial class QuickAccessWindow
 {
     /// <summary>Largeur que la fenêtre gagne quand le panneau Découvrir est ouvert.</summary>
-    private const double DiscoveryWidthAdded = 190;
+    private const double DiscoveryWidthAdded = 300;
     private bool _discoveryReserved;
     private DispatcherTimer? _discoveryCompletionTimer;
     private void InitializeDiscovery()
