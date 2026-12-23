@@ -218,6 +218,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         // Brancher chaque Show()/Hide() du code laisserait passer les prochains appels ajoutés.
         IsVisibleChanged += (_, _) => SyncWindowActivity();
         StateChanged += (_, _) => SyncWindowActivity();
+        InitializeDiscovery();
     }
 
     /// <summary>
@@ -238,6 +239,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     /// </summary>
     internal void DetachFromStatics()
     {
+        DetachDiscovery();
         Loc.LanguageChanged -= OnLanguageChanged;
         ShortcutPage.Changed -= OnShortcutPageChanged;
         ThemeService.ThemeChanged -= OnThemeChanged;
@@ -256,6 +258,8 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     {
         _usage.ApplyConfig();
         ApplyUsagePlacement();
+        RefreshDiscovery();
+        if (IsVisible && UsageConfigService.Load().Enabled && UsageConfigService.Load().Providers.Any(p => p.Detected)) DiscoveryService.Complete("O11");
     });
 
     /// <summary>
@@ -305,9 +309,9 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
         // La grille garde à sa droite la place entière de la barre et de son écart, même quand la fenêtre en gagne moins.
         var addedRight = placement == UsagePlacement.Right ? _barReservedWidth : 0;
-        TilesBlock.Margin = new Thickness(_tilesBlockMargin.Left, _tilesBlockMargin.Top,
-            _tilesBlockMargin.Right + addedRight, _tilesBlockMargin.Bottom);
-        PaginationBar.Margin = new Thickness(0, 0, addedRight, 0);
+        TilesBlock.Margin = new Thickness(_discoveryReserved ? 16 : _tilesBlockMargin.Left, _tilesBlockMargin.Top,
+            (_discoveryReserved ? 16 : _tilesBlockMargin.Right) + addedRight, _tilesBlockMargin.Bottom);
+        PaginationBar.Margin = new Thickness(0, 0, addedRight + (_discoveryReserved ? 300 : 0), 0);
     }
 
     /// <summary>
@@ -376,6 +380,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         if (IsVisible && WindowState != WindowState.Minimized)
         {
             UsageBanner.Start();
+            if (UsageConfigService.Load().Enabled && UsageConfigService.Load().Providers.Any(p => p.Detected)) DiscoveryService.Complete("O11");
             SyncLoadFeed();
             return;
         }
@@ -809,6 +814,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         if (msg == HotkeyService.WM_HOTKEY && wParam.ToInt32() == HotkeyService.HotkeyId)
         {
             BringToFront();
+            DiscoveryService.Complete("O1");
             handled = true;
         }
         return IntPtr.Zero;
@@ -1118,6 +1124,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             ? await ShortcutActionService.AddInGroupAsync(item, childSlot, Files)
             : await ShortcutActionService.AddAsync([item], Files);
         if (!r.Ok) { AppDialog.Error(r.Error!, owner: this); return; }
+        DiscoveryService.Complete("O2");
         PopulateGrid();
         TileEvents.RaiseGridChanged();
     }
@@ -1313,9 +1320,10 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         LaunchEntry(entry);
     }
 
-    private async void LaunchEntry(ShortcutEntry entry)
+    private async void LaunchEntry(ShortcutEntry entry, bool fromKeyboard = false)
     {
         bool succeeded = await Launch.RunAsync(entry, LaunchWithFeedbackAsync);
+        if (succeeded && fromKeyboard) DiscoveryService.Complete("O4");
         bool isWindowAvailable = IsVisible && WindowState != WindowState.Minimized;
         bool needsDialog = !succeeded && !isWindowAvailable;
         if (needsDialog && Launch.Error is { } error)
@@ -1546,7 +1554,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             all => TileGroupService.MoveCore(all, TileAddress.Of(_dragSource), _dragSource.IsGroup ? cell.Address.Root : cell.Address));
         if (!result.Ok) AppDialog.Info(result.Error!, owner: this);
         PopulateGrid();
-        if (result.Ok) TileEvents.RaiseGridChanged();
+        if (result.Ok) { DiscoveryService.Complete("O5"); TileEvents.RaiseGridChanged(); }
     }
 
     /// <summary>Le presse-papiers de glissement porte-t-il un dépôt dont on sait faire une tuile ?</summary>
@@ -1626,7 +1634,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         });
         if (!result.Ok) AppDialog.Error(result.Error!, owner: this);
         PopulateGrid();
-        if (result.Ok) TileEvents.RaiseGridChanged();
+        if (result.Ok) { DiscoveryService.Complete("O2"); DiscoveryService.Complete("O3"); TileEvents.RaiseGridChanged(); }
     }
 
     private static string? EnsureDefaultBrowserIcon()
@@ -1743,7 +1751,10 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         var entry = ShortcutService.Load(Files.EntriesPath)
             .FirstOrDefault(s => s.Page == CurrentPage && s.Row == row && s.Col == col);
         if (entry != null)
-            ExecuteEntry(entry);
+        {
+            if (entry.IsGroup) OpenGroupLauncher(entry);
+            else LaunchEntry(entry, fromKeyboard: true);
+        }
     }
 
     // Retourne 0-9 pour les chiffres, 10 pour ↑, 11 pour ↓, null sinon.

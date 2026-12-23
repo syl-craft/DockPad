@@ -174,6 +174,12 @@ internal static partial class Program
     {
         // Les relevés et la charge viennent de la fixture : ni les vrais fournisseurs ni le vrai processeur.
         var usage = barStyle == null ? FixtureViewModel() : BarViewModel();
+        var discovery = Environment.GetEnvironmentVariable("DOCKPAD_SHOT_DISCOVERY");
+        AppSettingsService.Update(s => s.Discovery = new DiscoveryProgress
+        {
+            Dismissed = discovery == null, Collapsed = discovery == "pill",
+            Completed = new HashSet<string> { "O1", "O2", "O3" },
+        });
         var quick = new QuickAccessWindow(usage, new SeriesLoadMonitor(DefaultLoad));
         quick.UsageBannerPanel.ViewModel = usage;
         quick.UsageBannerPanel.Start();

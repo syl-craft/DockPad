@@ -365,6 +365,7 @@
                              reste nul tant que le menu n'est pas ouvert. Le contexte est donc pose
                              une fois pour toutes a la construction de la fenetre. -->
                         <ContextMenu>
+                            <MenuItem Header="{loc:T Discovery_Title}" Click="OpenDiscovery_Click"/>
                             <MenuItem Header="{loc:T Quick_Menu_ContextMenu}" IsEnabled="False" FontWeight="SemiBold"/>
                             <MenuItem Header="{loc:T Quick_Menu_Manage}" Command="{Binding Commands.OpenContextMenuManager}">
                                 <MenuItem.Icon><TextBlock Text="☰"/></MenuItem.Icon>
@@ -427,7 +428,7 @@
                      couleur de mise au point restee en place — invisible en theme clair, la barre
                      de recherche la recouvrant, mais elle reapparaissait dans les angles arrondis
                      en theme sombre. -->
-                <Grid Grid.Column="1" Margin="20,0" VerticalAlignment="Stretch" Background="Transparent">
+                <Grid Grid.Column="1" Margin="20,0" MaxWidth="340" VerticalAlignment="Stretch" Background="Transparent">
                     <TextBox x:Name="SearchBox" AutomationProperties.Name="{loc:T Quick_Search}"
                              Style="{StaticResource SearchTextBox}"
                              TextChanged="SearchBox_TextChanged"
@@ -499,7 +500,7 @@
                          recherche comprise, se décale à chaque bascule.
                          Pas de {loc:T} sur ToolTip : l'affectation en code est une valeur locale,
                          elle remplacerait la liaison dès l'initialisation. -->
-                    <Border x:Name="ModeTrack" Background="{DynamicResource Brush.SurfaceMuted}" CornerRadius="8" Padding="3" Margin="0,0,8,0" SnapsToDevicePixels="True" UseLayoutRounding="True">
+                    <Border x:Name="ModeTrack" Background="{DynamicResource Brush.ModeTrack}" CornerRadius="8" Padding="3" Margin="0,0,8,0" SnapsToDevicePixels="True" UseLayoutRounding="True">
                      <Grid>
                       <Border x:Name="ModePill" Width="116" HorizontalAlignment="Left" CornerRadius="6" Background="{DynamicResource Brush.SurfaceCard}" SnapsToDevicePixels="True" UseLayoutRounding="True"><Border.RenderTransform><TranslateTransform x:Name="ModeTransform"/></Border.RenderTransform></Border>
                       <StackPanel Orientation="Horizontal">
@@ -528,6 +529,7 @@
         <!-- Grille de raccourcis 4 × 6. La barre Usage IA à droite est posée dans la même cellule, par-dessus
              et hors du défilement : le code la cale sur le bloc de tuiles (voir SyncUsageBarGeometry). -->
         <Grid x:Name="TilesRow" Grid.Row="1">
+<Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition x:Name="DiscoveryColumn" Width="0"/></Grid.ColumnDefinitions>
         <ScrollViewer x:Name="TilesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <!-- Marge basse à 5 : ajoutée aux 5 px de marge d'une tuile, l'écart entre la dernière
                  rangée et le bandeau vaut 10 px, soit le pas entre deux tuiles. Avec une ligne Auto
@@ -564,6 +566,7 @@
              la ligne. Visible dès que Usage IA est activé et la position à droite, données ou non. -->
         <views:UsageBar x:Name="UsageBar" HorizontalAlignment="Left" VerticalAlignment="Top"
                         Width="0" Height="0" Visibility="Collapsed"/>
+        <views:DiscoveryPanel x:Name="DiscoveryPanel" Grid.Column="1" Width="280" Margin="0,20,20,5" VerticalAlignment="Top"/>
         </Grid>
 
         <!-- Bandeau Usage IA. Masqué, il ne prend aucune place (Collapsed, pas Hidden).
@@ -624,5 +627,8 @@
                 </Border>
             </Grid>
         </Border>
+        <Button x:Name="DiscoveryPill" Grid.Row="3" HorizontalAlignment="Right" Margin="0,0,140,0" Padding="4,0" Style="{StaticResource SecondaryButton}" Click="OpenDiscovery_Click">
+         <StackPanel Orientation="Horizontal"><Grid Width="36" Height="36"><Ellipse Stroke="{DynamicResource Brush.Border}" StrokeThickness="3" Margin="4"/><Path x:Name="DiscoveryRing" Stroke="{DynamicResource Brush.Accent}" StrokeThickness="3"/><TextBlock Text="✓" VerticalAlignment="Center" HorizontalAlignment="Center"/></Grid><TextBlock Text="{loc:T Discovery_Title}" VerticalAlignment="Center" Margin="4,0,8,0"/></StackPanel>
+        </Button>
     </Grid>
 </Window>

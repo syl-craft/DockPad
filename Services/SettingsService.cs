@@ -149,8 +149,11 @@ public static class SettingsService
 
     public static string LoadDefaultTerminal() => AppSettingsService.Current.DefaultTerminal;
 
-    public static void SaveDefaultTerminal(string terminalId) =>
+    public static void SaveDefaultTerminal(string terminalId)
+    {
         AppSettingsService.Update(s => s.DefaultTerminal = terminalId);
+        if (!string.IsNullOrEmpty(terminalId)) DiscoveryService.Complete("O9");
+    }
 
 
     public static string LoadBitwardenCliPath() => AppSettingsService.Current.BitwardenCliPath;

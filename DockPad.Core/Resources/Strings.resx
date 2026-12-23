@@ -382,10 +382,10 @@ This cannot be undone.</value>
     <value>Folders</value>
   </data>
   <data name="Entry_Title_Edit" xml:space="preserve">
-    <value>Edit shortcut</value>
+    <value>Edit Windows menu entry</value>
   </data>
   <data name="Entry_Title_New" xml:space="preserve">
-    <value>New shortcut</value>
+    <value>New Windows menu entry</value>
   </data>
   <data name="Key_Delete" xml:space="preserve">
     <value>Del</value>
@@ -2266,4 +2266,24 @@ This cannot be undone.</value>
 <data name="Grid_SearchFavorites" xml:space="preserve"><value>Search favorites</value></data>
 <data name="Grid_EmptyHint" xml:space="preserve"><value>Click or drop</value></data>
 <data name="Grid_DropHint" xml:space="preserve"><value>Drop · {0}</value></data>
+<data name="Discovery_Title" xml:space="preserve"><value>Discover DockPad</value></data>
+<data name="Discovery_Collapse" xml:space="preserve"><value>Collapse</value></data>
+<data name="Discovery_Show" xml:space="preserve"><value>Show</value></data>
+<data name="Discovery_Hide" xml:space="preserve"><value>Hide permanently</value></data>
+<data name="Discovery_Complete" xml:space="preserve"><value>You know the essentials. Find this list in ☰ › Discover DockPad.</value></data>
+<data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>
+<data name="Discovery_Progress" xml:space="preserve"><value>Discover DockPad · {0} / {1}</value></data>
+<data name="Discovery_O1" xml:space="preserve"><value>Open DockPad with the keyboard</value></data>
+<data name="Discovery_O2" xml:space="preserve"><value>Create a tile</value></data>
+<data name="Discovery_O3" xml:space="preserve"><value>Drop a folder</value></data>
+<data name="Discovery_O4" xml:space="preserve"><value>Launch with the keyboard</value></data>
+<data name="Discovery_O5" xml:space="preserve"><value>Move a tile</value></data>
+<data name="Discovery_O6" xml:space="preserve"><value>Add a page</value></data>
+<data name="Discovery_O7" xml:space="preserve"><value>Group tiles</value></data>
+<data name="Discovery_O8" xml:space="preserve"><value>Add a web favorite</value></data>
+<data name="Discovery_O9" xml:space="preserve"><value>Choose your terminal</value></data>
+<data name="Discovery_O10" xml:space="preserve"><value>Add DockPad to the context menu</value></data>
+<data name="Discovery_O11" xml:space="preserve"><value>Track AI quotas</value></data>
+<data name="Discovery_O12" xml:space="preserve"><value>Connect Claude</value></data>
+<data name="Creation_WindowLaunchHelp" xml:space="preserve"><value>Not open? DockPad launches it on the first press.</value></data>
 </root>

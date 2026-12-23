@@ -382,10 +382,10 @@ Cette action est irréversible.</value>
     <value>Dossiers</value>
   </data>
   <data name="Entry_Title_Edit" xml:space="preserve">
-    <value>Modifier le raccourci</value>
+    <value>Modifier l’entrée du menu Windows</value>
   </data>
   <data name="Entry_Title_New" xml:space="preserve">
-    <value>Nouveau raccourci</value>
+    <value>Nouvelle entrée du menu Windows</value>
   </data>
   <data name="Key_Delete" xml:space="preserve">
     <value>Suppr</value>
@@ -2266,4 +2266,24 @@ Cette action est irréversible.</value>
 <data name="Grid_SearchFavorites" xml:space="preserve"><value>Rechercher dans les favoris</value></data>
 <data name="Grid_EmptyHint" xml:space="preserve"><value>Cliquer ou déposer</value></data>
 <data name="Grid_DropHint" xml:space="preserve"><value>Déposer · {0}</value></data>
+<data name="Discovery_Title" xml:space="preserve"><value>Découvrir DockPad</value></data>
+<data name="Discovery_Collapse" xml:space="preserve"><value>Replier</value></data>
+<data name="Discovery_Show" xml:space="preserve"><value>Montrer</value></data>
+<data name="Discovery_Hide" xml:space="preserve"><value>Masquer définitivement</value></data>
+<data name="Discovery_Complete" xml:space="preserve"><value>Vous connaissez l’essentiel. La liste reste dans ☰ › Découvrir DockPad.</value></data>
+<data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>
+<data name="Discovery_Progress" xml:space="preserve"><value>Découvrir DockPad · {0} / {1}</value></data>
+<data name="Discovery_O1" xml:space="preserve"><value>Ouvrir DockPad au clavier</value></data>
+<data name="Discovery_O2" xml:space="preserve"><value>Créer une tuile</value></data>
+<data name="Discovery_O3" xml:space="preserve"><value>Déposer un dossier</value></data>
+<data name="Discovery_O4" xml:space="preserve"><value>Lancer au clavier</value></data>
+<data name="Discovery_O5" xml:space="preserve"><value>Déplacer une tuile</value></data>
+<data name="Discovery_O6" xml:space="preserve"><value>Ajouter une page</value></data>
+<data name="Discovery_O7" xml:space="preserve"><value>Grouper des tuiles</value></data>
+<data name="Discovery_O8" xml:space="preserve"><value>Ajouter un favori web</value></data>
+<data name="Discovery_O9" xml:space="preserve"><value>Choisir son terminal</value></data>
+<data name="Discovery_O10" xml:space="preserve"><value>Ajouter DockPad au clic droit</value></data>
+<data name="Discovery_O11" xml:space="preserve"><value>Suivre ses quotas IA</value></data>
+<data name="Discovery_O12" xml:space="preserve"><value>Brancher Claude</value></data>
+<data name="Creation_WindowLaunchHelp" xml:space="preserve"><value>Pas ouverte ? DockPad la lance au premier appui.</value></data>
 </root>

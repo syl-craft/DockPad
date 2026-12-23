@@ -382,10 +382,10 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>D05513r5</value>
   </data>
   <data name="Entry_Title_Edit" xml:space="preserve">
-    <value>M0d1f13r l3 r4cc0urc1</value>
+    <value>M0d1f13r l’3ntr33 du m3nu W1nd0w5</value>
   </data>
   <data name="Entry_Title_New" xml:space="preserve">
-    <value>N0uv34u r4cc0urc1</value>
+    <value>N0uv3ll3 3ntr33 du m3nu W1nd0w5</value>
   </data>
   <data name="Key_Delete" xml:space="preserve">
     <value>5uppr</value>
@@ -2266,4 +2266,24 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
 <data name="Grid_SearchFavorites" xml:space="preserve"><value>R3ch3rch3r d4n5 l35 f4v0r15</value></data>
 <data name="Grid_EmptyHint" xml:space="preserve"><value>Cl1qu3r 0u d3p053r</value></data>
 <data name="Grid_DropHint" xml:space="preserve"><value>D3p053r · {0}</value></data>
+<data name="Discovery_Title" xml:space="preserve"><value>D3c0uvr1r D0ckP4d</value></data>
+<data name="Discovery_Collapse" xml:space="preserve"><value>R3pl13r</value></data>
+<data name="Discovery_Show" xml:space="preserve"><value>M0ntr3r</value></data>
+<data name="Discovery_Hide" xml:space="preserve"><value>M45qu3r d3f1n1t1v3m3nt</value></data>
+<data name="Discovery_Complete" xml:space="preserve"><value>V0u5 c0nn41553z l’3553nt13l. L4 l15t3 r35t3 d4n5 ☰ › D3c0uvr1r D0ckP4d.</value></data>
+<data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>
+<data name="Discovery_Progress" xml:space="preserve"><value>D3c0uvr1r D0ckP4d · {0} / {1}</value></data>
+<data name="Discovery_O1" xml:space="preserve"><value>0uvr1r D0ckP4d 4u cl4v13r</value></data>
+<data name="Discovery_O2" xml:space="preserve"><value>Cr33r un3 tu1l3</value></data>
+<data name="Discovery_O3" xml:space="preserve"><value>D3p053r un d05513r</value></data>
+<data name="Discovery_O4" xml:space="preserve"><value>L4nc3r 4u cl4v13r</value></data>
+<data name="Discovery_O5" xml:space="preserve"><value>D3pl4c3r un3 tu1l3</value></data>
+<data name="Discovery_O6" xml:space="preserve"><value>4j0ut3r un3 p4g3</value></data>
+<data name="Discovery_O7" xml:space="preserve"><value>Gr0up3r d35 tu1l35</value></data>
+<data name="Discovery_O8" xml:space="preserve"><value>4j0ut3r un f4v0r1 w3b</value></data>
+<data name="Discovery_O9" xml:space="preserve"><value>Ch0151r 50n t3rm1n4l</value></data>
+<data name="Discovery_O10" xml:space="preserve"><value>4j0ut3r D0ckP4d 4u cl1c dr01t</value></data>
+<data name="Discovery_O11" xml:space="preserve"><value>5u1vr3 535 qu0t45 14</value></data>
+<data name="Discovery_O12" xml:space="preserve"><value>Br4nch3r Cl4ud3</value></data>
+<data name="Creation_WindowLaunchHelp" xml:space="preserve"><value>P45 0uv3rt3 ? D0ckP4d l4 l4nc3 4u pr3m13r 4ppu1.</value></data>
 </root>

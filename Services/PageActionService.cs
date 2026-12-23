@@ -14,7 +14,7 @@ public static class PageActionService
             var configs = PageConfigService.Load(files.PagesPath);
             string? profile = string.IsNullOrEmpty(iconPath) ? null : IconStoreService.CopyToProfile(iconPath);
             var result = AddCore(all, configs, iconPath ?? "", profile);
-            if (result.Ok) PageConfigService.Save(configs, files.PagesPath);
+            if (result.Ok) { PageConfigService.Save(configs, files.PagesPath); DiscoveryService.Complete("O6"); }
             return result;
         }
     }

@@ -20,6 +20,7 @@ namespace DockPad.Models;
 /// </remarks>
 public class AppSettings
 {
+    public DiscoveryProgress Discovery { get; set; } = new();
     public bool CheckForUpdates { get; set; } = true;
     public DateTimeOffset LastUpdateCheck { get; set; } = DateTimeOffset.MinValue;
     /// <summary>Étiquette de langue, ou vide pour « suivre Windows ».</summary>

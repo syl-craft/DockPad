@@ -31,7 +31,11 @@ public partial class NewTileDialog : Window
     public string? ValidationError { get; private set; }
     private sealed record WindowChoice(string Title, string Executable, string ProcessName, ImageSource? Icon);
     internal static readonly string[] TypeBrushes = ["Brush.Accent", "Brush.CreationFolder", "Brush.CreationWeb", "Brush.CreationTerminal", "Brush.CreationSwitch"];
-    private static readonly string[] Glyphs = ["\uE768", "\uE8B7", "\uE774", "\uE756", "\uE8AB"];
+    private static readonly string[] Glyphs = [
+        "M7 5 L19 12 7 19 Z",
+        "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V17 A2 2 0 0 1 19 19 H5 A2 2 0 0 1 3 17 Z",
+        "M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M3 12 H21 M12 3 C14.5 5.7 14.5 18.3 12 21 M12 3 C9.5 5.7 9.5 18.3 12 21",
+        "M4 17 L10 12 4 7 M12 19 H20", "M4 7 H16 L13 4 M20 17 H8 L11 20"];
     private static string TypeLabel(ShortcutType type) => Loc.T(type switch {
         ShortcutType.OpenFolder => "Creation_TypeFolder", ShortcutType.OpenUrl => "Creation_TypeWeb",
         ShortcutType.OpenTerminal => "Creation_TypeTerminal", ShortcutType.SwitchToProcess => "Creation_TypeSwitch", _ => "Creation_TypeLaunch" });
@@ -57,10 +61,7 @@ public partial class NewTileDialog : Window
         foreach (var type in Enum.GetValues<ShortcutType>())
         {
             var content = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            var glyph = new TextBlock { Text = Glyphs[(int)type], FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 20, HorizontalAlignment = HorizontalAlignment.Center };
-            glyph.SetResourceReference(TextBlock.ForegroundProperty, TypeBrushes[(int)type]);
-            glyph.Foreground = System.Windows.Media.Brushes.White;
-            glyph.VerticalAlignment = VerticalAlignment.Center;
+            var glyph = new System.Windows.Shapes.Path { Data = Geometry.Parse(Glyphs[(int)type]), Width = 18, Height = 18, Stretch = Stretch.Uniform, Stroke = System.Windows.Media.Brushes.White, StrokeThickness = 1.8, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             var badge = new Border { Width = 34, Height = 34, CornerRadius = new CornerRadius(9), Child = glyph, SnapsToDevicePixels = true, UseLayoutRounding = true };
             badge.SetResourceReference(BackgroundProperty, TypeBrushes[(int)type]);
             content.Children.Add(badge);
@@ -72,7 +73,7 @@ public partial class NewTileDialog : Window
             TypeCards.Children.Add(button);
         }
         FillSwatches(Colors, value => { _color = value; Refresh(); });
-        FillSwatches(TabColors, value => _tabColor = value);
+        FillSwatches(TabColors, value => { _tabColor = value; Refresh(); });
         if (readClipboard)
         {
             try { if (Clipboard.ContainsText()) _clipboard = Clipboard.GetText().Trim(); }
@@ -91,7 +92,7 @@ public partial class NewTileDialog : Window
     {
         foreach (var key in TypeBrushes.Concat(new[] { "Brush.CreationTeal", "Brush.CreationOrange", "Brush.CreationPink", "Brush.CreationGray", "Brush.CreationNavy" }))
         {
-            var button = new Button { Width = 24, Height = 24, Margin = new Thickness(0, 0, 6, 0), Padding = new Thickness(0), Style = (Style)FindResource("SecondaryButton") };
+            var button = new Button { Width = 24, Height = 24, Margin = new Thickness(0, 0, 6, 0), Padding = new Thickness(0), Tag = key, Style = (Style)FindResource("Swatch") };
             button.SetResourceReference(BackgroundProperty, key);
             button.ToolTip = Loc.T(key switch { "Brush.Accent" => "Creation_ColorBlue", "Brush.CreationFolder" => "Creation_ColorFolder", "Brush.CreationWeb" => "Creation_ColorWeb", "Brush.CreationTerminal" => "Creation_ColorTerminal", "Brush.CreationSwitch" => "Creation_ColorSwitch", "Brush.CreationTeal" => "Creation_ColorTeal", "Brush.CreationOrange" => "Creation_ColorOrange", "Brush.CreationPink" => "Creation_ColorPink", "Brush.CreationGray" => "Creation_ColorGray", _ => "Creation_ColorNavy" });
             System.Windows.Automation.AutomationProperties.SetName(button, button.ToolTip.ToString());
@@ -117,6 +118,7 @@ public partial class NewTileDialog : Window
         BackButton.Visibility = _manual != null ? Visibility.Visible : Visibility.Collapsed;
         TypeChip.Visibility = type != null && _manual == null ? Visibility.Visible : Visibility.Collapsed;
         TypeChip.Content = type == null ? "" : TypeLabel(type.Value) + "  ⌄";
+        TypeChip.SetResourceReference(BorderBrushProperty, type == null ? "Brush.Border" : TypeBrushes[(int)type]);
         Heading.Text = TypeHeading(type);
         Subtitle.Text = Loc.T(type == null ? "Creation_Intro" : terminal ? "Creation_TerminalHelp" : windows ? "Creation_WindowHelp" : "Creation_Guessed");
         TerminalChoice.Content = Loc.F("Creation_TerminalChoice", _terminal?.DisplayName ?? Loc.T("Shortcut_Terminal_None"));
@@ -135,7 +137,11 @@ public partial class NewTileDialog : Window
             ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(_color)) : (Brush)FindResource(type == null ? "Brush.Border" : TypeBrushes[(int)type]);
         PreviewBand.Background = brush;
         PreviewIconBackground.Background = brush;
-        PreviewGlyph.Text = type == null ? "\uE710" : Glyphs[(int)type];
+        foreach (var swatch in Colors.Children.OfType<Button>())
+            swatch.BorderBrush = Equals(((SolidColorBrush)FindResource(swatch.Tag)).Color, ((SolidColorBrush)brush).Color) ? (Brush)FindResource("Brush.Text") : System.Windows.Media.Brushes.Transparent;
+        foreach (var swatch in TabColors.Children.OfType<Button>())
+            swatch.BorderBrush = _tabColor == "#" + ((SolidColorBrush)FindResource(swatch.Tag)).Color.ToString()[3..] ? (Brush)FindResource("Brush.Text") : System.Windows.Media.Brushes.Transparent;
+        PreviewGlyph.Data = Geometry.Parse(type == null ? "M12 5 V19 M5 12 H19" : Glyphs[(int)type]);
         var iconPath = _icon.Length > 0 ? _icon : windows ? (OpenWindows.SelectedItem as WindowChoice)?.Executable : terminal ? _terminal?.ExePath : type == ShortcutType.RunCommand ? TileCreation.Executable(SourceBox.Text) : null;
         PreviewIcon.Source = IconStoreService.LoadImage(iconPath);
         if (type == ShortcutType.OpenUrl && _icon.Length == 0)
@@ -181,10 +187,15 @@ public partial class NewTileDialog : Window
     private void Field_Changed(object sender, TextChangedEventArgs e) => Refresh();
     private void Field_Blur(object sender, RoutedEventArgs e) { _showError = true; Refresh(); }
     private void Name_Changed(object sender, TextChangedEventArgs e) { if (!_settingName) { _nameChosen = true; Refresh(); } }
-    private void Color_Changed(object sender, TextChangedEventArgs e) { if (!_ready) return; _color = ColorBox.Text.Trim(); Refresh(); }
+    private void Color_Changed(object sender, TextChangedEventArgs e) { if (!_ready) return; _color = string.IsNullOrWhiteSpace(ColorBox.Text) ? null : ColorBox.Text.Trim(); Refresh(); }
     private void Window_Changed(object sender, SelectionChangedEventArgs e) => Refresh();
     private void ChooseType_Click(object sender, RoutedEventArgs e) { _pick = true; Refresh(); }
-    private void Back_Click(object sender, RoutedEventArgs e) { _manual = null; _pick = true; Refresh(); }
+    private void Back_Click(object sender, RoutedEventArgs e)
+    {
+        _manual = null; _nameChosen = false; _color = null; _tabColor = null; _icon = ""; _showError = false;
+        Customize.IsExpanded = false; TerminalDirectory.Text = ""; TerminalCommand.Text = ""; SourceBox.Text = "";
+        _pick = true; Refresh();
+    }
     private void Paste_Click(object sender, RoutedEventArgs e) => SourceBox.Text = _clipboard;
     private void Browse_Click(object sender, RoutedEventArgs e)
     {

@@ -59,6 +59,7 @@ public static class ShortcutActionService
                 ApplyIcon(s);
             }
             ShortcutService.Save(all, files.EntriesPath);
+            if (staged.Count > 0) DiscoveryService.Complete("O2");
             return result;
         }
     }

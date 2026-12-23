@@ -14,13 +14,25 @@
    <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/>
    <Setter Property="Foreground" Value="{DynamicResource Brush.AccentText}"/><Setter Property="Padding" Value="4"/>
   </Style>
+  <Style x:Key="TypePill" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+   <Setter Property="Background" Value="{DynamicResource Brush.SurfaceCard}"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="14" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="10,4" SnapsToDevicePixels="True" UseLayoutRounding="True"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Swatch" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="12" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" SnapsToDevicePixels="True" UseLayoutRounding="True"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ListBoxItem">
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="Row" Padding="10,2" Background="{DynamicResource Brush.SurfaceCard}"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource Brush.AccentSelected}"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource Brush.AccentSoft}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
  </Window.Resources>
  <DockPanel LastChildFill="True">
   <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush.SurfaceAlt}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="20,14">
    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
     <Button x:Name="BackButton" Content="{loc:T Creation_OtherType}" Style="{StaticResource Link}" HorizontalAlignment="Left" Click="Back_Click"/>
     <Button Grid.Column="1" Content="{loc:T Common_Cancel}" Style="{StaticResource SecondaryButton}" IsCancel="True" Margin="0,0,8,0"/>
-    <Button x:Name="CreateButton" Grid.Column="2" Content="{loc:T Creation_Create}" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="Create_Click"/>
+    <Button x:Name="CreateButton" Grid.Column="2" Content="{loc:T Creation_Create}" IsDefault="True" Click="Create_Click"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}"><Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{DynamicResource Brush.TextSubtle}"/></Trigger></Style.Triggers></Style></Button.Style></Button>
    </Grid>
   </Border>
   <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -30,7 +42,7 @@
       <Grid><Border x:Name="PreviewBand" Width="6" HorizontalAlignment="Right" CornerRadius="0,9,9,0" SnapsToDevicePixels="True" UseLayoutRounding="True"/>
        <StackPanel VerticalAlignment="Center" Margin="8,0,14,0">
         <Grid Width="40" Height="40"><Border x:Name="PreviewIconBackground" CornerRadius="10" SnapsToDevicePixels="True" UseLayoutRounding="True"/>
-         <TextBlock x:Name="PreviewGlyph" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+         <Path x:Name="PreviewGlyph" Width="22" Height="22" Stretch="Uniform" Stroke="White" StrokeThickness="1.8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          <Image x:Name="PreviewIcon" Width="36" Height="36"/>
         </Grid>
         <TextBlock x:Name="PreviewName" TextAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12" Margin="0,8,0,0"/>
@@ -40,7 +52,7 @@
      <StackPanel Grid.Column="2" VerticalAlignment="Center">
       <TextBlock x:Name="Heading" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
       <TextBlock x:Name="Subtitle" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSubtle}" Margin="0,6,0,6"/>
-      <Button x:Name="TypeChip" HorizontalAlignment="Left" Style="{StaticResource SecondaryButton}" Padding="8,3" Click="ChooseType_Click"/>
+      <Button x:Name="TypeChip" HorizontalAlignment="Left" Style="{StaticResource TypePill}" Click="ChooseType_Click" ToolTip="{loc:T Creation_ChooseType}"/>
      </StackPanel>
     </Grid>
     <StackPanel x:Name="SourcePanel" Margin="0,0,0,14">
@@ -60,7 +72,7 @@
     <StackPanel x:Name="WindowsPanel" Margin="0,0,0,14"><TextBlock Text="{loc:T Creation_Window}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
      <ListBox x:Name="OpenWindows" MaxHeight="168" SelectionChanged="Window_Changed" AutomationProperties.Name="{loc:T Creation_Window}">
       <ListBox.ItemTemplate><DataTemplate><DockPanel Height="34"><Image Source="{Binding Icon}" Width="22" Height="22" Margin="0,0,10,0"/><TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel></DataTemplate></ListBox.ItemTemplate>
-     </ListBox><TextBlock Text="{loc:T Creation_WindowHelp}" FontSize="12" Foreground="{DynamicResource Brush.TextSubtle}" Margin="0,6,0,0"/>
+     </ListBox><TextBlock Text="{loc:T Creation_WindowLaunchHelp}" FontSize="12" Foreground="{DynamicResource Brush.TextSubtle}" Margin="0,6,0,0"/>
     </StackPanel>
     <TextBlock x:Name="ErrorText" Foreground="{DynamicResource Brush.Danger}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
     <Expander x:Name="Customize" Header="{loc:T Creation_Customize}" Foreground="{DynamicResource Brush.Text}" Margin="0,0,0,6">
