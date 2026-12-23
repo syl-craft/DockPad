@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.36.0] — 2026-12-23
+
+### Nouveautés
+
+- **Créer une tuile en une saisie.** Un clic sur une cellule libre ouvre la fenêtre « Nouvelle tuile » : collez un chemin, un programme ou une adresse, DockPad reconnaît le type, propose le nom et l'icône, et montre l'aperçu de la tuile. « Personnaliser » règle le nom, les couleurs et l'icône ; « Avancé » ouvre l'éditeur complet. Les erreurs s'affichent sous le champ, et une adresse sans protocole passe en HTTPS.
+- **Raccourcis et Favoris côte à côte.** Les deux modes sont visibles dans la barre d'outils, en bascule : un clic choisit le mode, la recherche indique celui qu'elle filtre, et chaque grille garde sa page.
+- **Déposer dans une cellule libre.** Au survol, une cellule libre affiche « Cliquer ou déposer ». Un dossier, un fichier, un raccourci Internet ou un lien déposé dessus crée la tuile à cet endroit.
+- **Découvrir DockPad.** Un panneau à droite de la grille liste les gestes utiles (raccourci global, dépôt, overlay clavier, pages, Usage IA, MCP…) et les coche à mesure que vous les faites ; « Montrer » désigne la zone concernée. Il se replie en pastille, se masque, et se rouvre depuis le menu ☰.
 ## [1.35.3] — 2026-12-23
 
 ### Corrections
