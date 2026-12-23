@@ -59,7 +59,7 @@ public partial class DiscoveryPanel : UserControl
                 help.SetResourceReference(TextBlock.ForegroundProperty, "Brush.TextLabel");
                 content.Children.Add(help);
             }
-            var border = new Border { Child = content, CornerRadius = new CornerRadius(6), Padding = new Thickness(8, 0, 8, 0), SnapsToDevicePixels = true, UseLayoutRounding = true };
+            var border = new Border { Child = content, CornerRadius = new CornerRadius(4), Padding = new Thickness(8, 0, 8, 0), SnapsToDevicePixels = true, UseLayoutRounding = true };
             if (id == current) border.SetResourceReference(BackgroundProperty, "Brush.AccentSoft");
             Steps.Children.Add(border);
             if (id == justCompleted && SystemParameters.ClientAreaAnimation)

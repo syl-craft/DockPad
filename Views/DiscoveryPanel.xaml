@@ -24,7 +24,7 @@
    </Setter>
   </Style>
  </UserControl.Resources>
- <Border CornerRadius="12" Background="{DynamicResource Brush.SurfaceCard}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" SnapsToDevicePixels="True" UseLayoutRounding="True">
+ <Border CornerRadius="10" Background="{DynamicResource Brush.SurfaceCard}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" SnapsToDevicePixels="True" UseLayoutRounding="True">
   <DockPanel>
    <StackPanel DockPanel.Dock="Top" Margin="16,12,16,10">
     <DockPanel><Button DockPanel.Dock="Right" Content="⌄" Padding="4" Style="{StaticResource SecondaryButton}" AutomationProperties.Name="{loc:T Discovery_Collapse}" ToolTip="{loc:T Discovery_Collapse}" Click="Collapse_Click"/>
