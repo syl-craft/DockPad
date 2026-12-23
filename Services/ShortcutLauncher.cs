@@ -42,7 +42,7 @@ public static class ShortcutLauncher
         ShortcutType.OpenTerminal => terminal == null
             ? null
             : new LaunchPlan(terminal.ExePath, TerminalDetectionService.BuildArgs(terminal, TerminalConfigOf(entry), entry.Name),
-                entry.Terminal?.StartingDirectory ?? entry.Command),
+                TerminalConfigOf(entry).StartingDirectory),
 
         ShortcutType.SwitchToProcess => null,
 
@@ -87,7 +87,8 @@ public static class ShortcutLauncher
         if (terminal != null)
         {
             var cfg = TerminalConfigOf(entry);
-            string folder = LaunchWorkingDirectory.For(terminal.ExePath, entry.Terminal?.StartingDirectory ?? entry.Command);
+            // Pas de repli sur le dossier du terminal : sans dossier valide, le profil, comme TerminalConfigOf.
+            string folder = LaunchWorkingDirectory.For(null, cfg.StartingDirectory);
             Start(new LaunchPlan(terminal.ExePath, TerminalDetectionService.BuildArgs(terminal,
                 new TerminalConfig { StartingDirectory = folder, RunCommand = cfg.RunCommand, TabColor = cfg.TabColor }, entry.Name), folder));
             return;
@@ -111,7 +112,7 @@ public static class ShortcutLauncher
     /// </summary>
     public static void OpenTerminal(TerminalInfo terminal, string folder, string command)
     {
-        folder = LaunchWorkingDirectory.For(terminal.ExePath, folder);
+        folder = LaunchWorkingDirectory.For(null, folder);
         Start(new LaunchPlan(terminal.ExePath, TerminalDetectionService.BuildArgs(terminal,
             new TerminalConfig { StartingDirectory = folder, RunCommand = command }), folder));
     }

@@ -75,7 +75,7 @@ public static class TerminalLaunch
         try
         {
             var terminal = TerminalDetectionService.ResolveDefault();
-            request = request with { Folder = LaunchWorkingDirectory.For(terminal?.ExePath, request.Folder) };
+            request = request with { Folder = LaunchWorkingDirectory.For(null, request.Folder) };
             if (Plan(terminal, request) is not { } plan)
             {
                 ShowError(Localization.Loc.T("Quick_NoTerminal"));
