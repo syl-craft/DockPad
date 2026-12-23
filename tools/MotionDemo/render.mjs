@@ -5,55 +5,27 @@
 //   node render.mjs --clip 01-connect,02-keyboard --theme dark --lang fr
 //   node render.mjs --clip 01-connect --stills 1,2.5  images clés en PNG dans out/stills, pour relecture
 //   node render.mjs --check-text                     contrôle seul de la taille des textes dans le GIF, sans encodage
-//   node render.mjs --serve                          aperçu interactif sur le port de motion.config.json
-import http from 'node:http';
+//   node render.mjs --clip 01-connect --out out/essai --fps 20   essai rapide, hors du dossier publié
+//   node render.mjs --serve [--port 4180]            aperçu interactif sur le port de motion.config.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { chromium } from 'playwright';
-import { here, FPS, WIDTH, HEIGHT, loadConfig, expand, clipNames, variants, fileName, gifPlan } from './motion-lib.mjs';
+import { here, FPS as DEFAULT_FPS, WIDTH, HEIGHT, loadConfig, options, plan, startServer, clipNames, fileName, gifPlan } from './motion-lib.mjs';
 
-const config = loadConfig();
 const args = process.argv.slice(2);
-const opt = key => { const i = args.indexOf(`--${key}`); return i < 0 ? null : args[i + 1]; };
-const list = key => opt(key)?.split(',').map(x => x.trim()).filter(Boolean) ?? null;
+const { opt, list, has } = options(args);
+// --out : dossier de sortie d'essai, prioritaire sur la variable du projet ; --fps : cadence d'essai du MP4.
+const config = loadConfig(opt('out'));
+const FPS = Number(opt('fps') ?? DEFAULT_FPS);
+if (!(FPS > 0)) throw Error('Cadence invalide');
 
-const clips = clipNames();
-const selected = list('clip') ?? clips;
-const unknown = selected.filter(c => !clips.includes(c));
-if (unknown.length) throw Error(`Clip inconnu : ${unknown.join(', ')}`);
+const work = plan(config, list('clip') ?? clipNames(), list('theme'), list('lang'));
 const stills = list('stills')?.map(Number);
 if (stills?.some(t => !Number.isFinite(t) || t < 0)) throw Error('Instants invalides');
 
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.gif': 'image/gif', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json' };
-
-// Dossiers servis hors du dépôt (logos de produits, icônes extraites) : premier fichier trouvé.
-function staticFile(url) {
-  for (const [prefix, dirs] of Object.entries(config.staticDirs)) {
-    if (!url.startsWith(prefix)) continue;
-    // Le reste de l'adresse garde ses sous-dossiers, sans pouvoir sortir du dossier servi.
-    const rest = url.slice(prefix.length);
-    const inside = (dir, file) => { const rel = path.relative(dir, file); return rel && !rel.startsWith('..') && !path.isAbsolute(rel); };
-    const found = dirs.map(expand).filter(Boolean).map(d => [d, path.resolve(d, rest)])
-      .find(([d, f]) => inside(d, f) && fs.existsSync(f) && fs.statSync(f).isFile())?.[1];
-    if (!found) console.warn(`  fichier absent : ${url}`);
-    return found ?? null;
-  }
-  const file = path.resolve(here, '.' + url);
-  const rel = path.relative(here, file);
-  return !rel.startsWith('..') && !path.isAbsolute(rel) && fs.existsSync(file) && fs.statSync(file).isFile() ? file : null;
-}
-
-const server = http.createServer((req, res) => {
-  const file = staticFile(decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
-  if (!file) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'Content-Type': mime[path.extname(file).toLowerCase()] || 'application/octet-stream' });
-  fs.createReadStream(file).pipe(res);
-});
-server.listen(args.includes('--serve') ? config.port : 0, '127.0.0.1');
-await once(server, 'listening');
-const base = `http://127.0.0.1:${server.address().port}`;
+const { server, base } = await startServer(config, has('serve') ? Number(opt('port') ?? config.port) : 0);
 
 function encoder(argv) {
   const p = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-threads', '2', ...argv], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -74,7 +46,7 @@ const megabytes = file => fs.statSync(file).size / 1e6;
  * est mesuré avec les zooms et mises à l'échelle, puis ramené à la largeur du GIF. Les textes à lire (composants
  * du kit, éléments marqués data-read) doivent atteindre text.minGifPx ; le décor d'interface, text.ambientMinGifPx.
  * Les glyphes d'icônes (zone privée Unicode) sont ignorés, comme un texte petit moins de 0,5 s (apparition ou
- * zoom en cours). Renvoie le plus petit relevé par texte sous son seuil.
+ * zoom en cours). Renvoie, par élément, le plus petit relevé sous son seuil.
  */
 async function smallTexts(page, duration, clip) {
   // clips.<nom>.text remplace les seuils pour un clip (écran d'appareil miniature, par exemple).
@@ -87,6 +59,8 @@ async function smallTexts(page, duration, clip) {
     await page.evaluate(x => window.seek(x), t);
     const found = await page.evaluate(({ min, ambient, ratio, readSel }) => {
       const st = document.getElementById('stage'), sr = st.getBoundingClientRect(), out = [];
+      // Chaque élément garde le même numéro d'un instant à l'autre : textContent remplace le nœud de texte, pas l'élément.
+      const ids = window.__textIds ??= new WeakMap();
       const walker = document.createTreeWalker(st, NodeFilter.SHOW_TEXT);
       for (let n; (n = walker.nextNode());) {
         const text = n.textContent.trim(), e = n.parentElement;
@@ -102,15 +76,17 @@ async function smallTexts(page, duration, clip) {
         if (!r.width || !r.height || r.right <= sr.left || r.left >= sr.right || r.bottom <= sr.top || r.top >= sr.bottom) continue;
         const scale = e.offsetHeight ? e.getBoundingClientRect().height / e.offsetHeight : 1;
         const px = parseFloat(cs.fontSize) * scale * ratio;
-        if (px < (read ? min : ambient)) out.push({ text: text.slice(0, 48), px, read });
+        if (!ids.has(e)) ids.set(e, window.__textNext = (window.__textNext ?? 0) + 1);
+        if (px < (read ? min : ambient)) out.push({ id: ids.get(e), text: text.slice(0, 48), px, read });
       }
       return out;
     }, { min, ambient, ratio, readSel: ['.kit-legend', '.kit-card', '.kit-counter', '.kit-keys', '[data-read]', ...(text.read ?? [])].join(', ') });
-    const seen = new Set(found.map(f => f.text));
-    for (const key of [...streak.keys()]) if (!seen.has(key)) streak.delete(key);
-    for (const f of found) {
-      streak.set(f.text, (streak.get(f.text) ?? 0) + 1);
-      if (streak.get(f.text) >= 3 && (!worst.has(f.text) || worst.get(f.text).px > f.px)) worst.set(f.text, { ...f, t });
+    // Un nœud compte une fois par instant ; il faut trois instants de suite (0,5 s) pour retenir un texte.
+    const seen = new Map(found.map(f => [f.id, f]));
+    for (const id of [...streak.keys()]) if (!seen.has(id)) streak.delete(id);
+    for (const [id, f] of seen) {
+      streak.set(id, (streak.get(id) ?? 0) + 1);
+      if (streak.get(id) >= 3 && (!worst.has(id) || worst.get(id).px > f.px)) worst.set(id, { ...f, t });
     }
   }
   return [...worst.values()].sort((a, b) => a.px - b.px);
@@ -145,7 +121,7 @@ async function render(browser, clip, variant) {
   }
 
   const small = await smallTexts(page, duration, clip);
-  if (args.includes('--check-text')) {
+  if (has('check-text')) {
     await page.close();
     if (errors.length) throw Error(errors.join('\n'));
     console.log(small.length ? describe(name, small) : `${name} : textes lisibles dans le GIF`);
@@ -182,12 +158,12 @@ async function render(browser, clip, variant) {
   console.log(`${name} : ${duration} s, MP4 ${megabytes(mp4).toFixed(2)} Mo, GIF ${megabytes(gif).toFixed(2)} Mo — ${Math.round((Date.now() - start) / 1000)} s de rendu${warning}`);
 }
 
-if (args.includes('--serve')) {
-  console.log(`${base}/clips/${selected[0]}.html — Espace : pause, flèches : image suivante/précédente, ?theme=dark${config.langs.length ? ', &lang=' + config.langs[0] : ''}`);
+if (has('serve')) {
+  console.log(`${base}/clips/${work[0].clip}.html — Espace : pause, flèches : image suivante/précédente, ?theme=dark${config.langs.length ? ', &lang=' + config.langs[0] : ''}`);
 } else {
   let browser;
   try {
     browser = await chromium.launch();
-    for (const clip of selected) for (const variant of variants(config, clip, list('theme'), list('lang'))) await render(browser, clip, variant);
+    for (const { clip, variants } of work) for (const variant of variants) await render(browser, clip, variant);
   } finally { await browser?.close(); server.close(); }
 }
