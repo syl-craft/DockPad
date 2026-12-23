@@ -237,6 +237,7 @@ internal static partial class Program
                 }
                 button.Opacity = 1;
             }
+            root.UpdateLayout();
         }
 
         Save(root, width, height, outPath, "window", overlay: barStyle == null ? null : HoverOverlay(root, width, height));
