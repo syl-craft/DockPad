@@ -2455,6 +2455,8 @@ This cannot be undone.</value>
 <data name="Discovery_Title" xml:space="preserve"><value>Discover DockPad</value></data>
 <data name="Discovery_Collapse" xml:space="preserve"><value>Collapse</value></data>
 <data name="Discovery_Show" xml:space="preserve"><value>Show</value></data>
+<data name="Discovery_MarkDone" xml:space="preserve"><value>Mark as done</value></data>
+<data name="Discovery_MarkTodo" xml:space="preserve"><value>Mark as to do</value></data>
 <data name="Discovery_Hide" xml:space="preserve"><value>Hide permanently</value></data>
 <data name="Discovery_Complete" xml:space="preserve"><value>You know the essentials. Find this list in ☰ › Discover DockPad.</value></data>
 <data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>
@@ -2472,4 +2474,19 @@ This cannot be undone.</value>
 <data name="Discovery_O11" xml:space="preserve"><value>Track AI quotas</value></data>
 <data name="Discovery_O12" xml:space="preserve"><value>Connect Claude</value></data>
 <data name="Creation_WindowLaunchHelp" xml:space="preserve"><value>Not open? DockPad launches it on the first press.</value></data>
+<data name="Discovery_O1_Help" xml:space="preserve"><value>Press {0}, even from another application, to bring DockPad into view.</value></data>
+<data name="Discovery_O2_Help" xml:space="preserve"><value>Click the + in an empty slot, choose what it should open, then click “Create”.</value></data>
+<data name="Discovery_O3_Help" xml:space="preserve"><value>Drag a folder from Windows Explorer onto an empty DockPad slot, then release the mouse button.</value></data>
+<data name="Discovery_O4_Help" xml:space="preserve"><value>Hold {0} to reveal the keys for tiles on the left, or {1} for those on the right. While holding it, press a tile’s key to launch it.</value></data>
+<data name="Discovery_O5_Help" xml:space="preserve"><value>Click the padlock to unlock the grid, then drag a tile to another slot.</value></data>
+<data name="Discovery_O6_Help" xml:space="preserve"><value>Click the + beside the page numbers at the bottom of the window to add an empty page.</value></data>
+<data name="Discovery_O7_Help" xml:space="preserve"><value>Right-click a tile, then choose “Layout” → “2 × 2 grid — 4 shortcuts”. Use the group’s + buttons to add tiles to it.</value></data>
+<data name="Discovery_O8_Help" xml:space="preserve"><value>In ☰ → “Browsers”, register DockPad as a browser and choose it as the default in Windows. Then open a link and click the star at the bottom right of the picker to add it to your favorites.</value></data>
+<data name="Discovery_O9_Help" xml:space="preserve"><value>In ☰ → “Terminals”, select your terminal, then click “★ Use as default”.</value></data>
+<data name="Discovery_O10_Help" xml:space="preserve"><value>In ☰ → “Predefined shortcuts”, check a shortcut, then click “Install / Update” to add it to the Windows context menu.</value></data>
+<data name="Discovery_O11_Help" xml:space="preserve"><value>In ☰ → “AI usage”, enable the banner and show a detected provider. Its quotas will appear in the DockPad window.</value></data>
+<data name="Discovery_O12_Help" xml:space="preserve"><value>In ☰ → “MCP server”, enable the server and copy and run the installation command in a terminal. Then ask Claude to read your DockPad grid.</value></data>
+<data name="Discovery_Understood" xml:space="preserve"><value>Got it</value></data>
+<data name="Discovery_ExampleUrl" xml:space="preserve"><value>https://example.com</value></data>
+<data name="Discovery_PickerPreview" xml:space="preserve"><value>Browser picker preview</value></data>
 </root>

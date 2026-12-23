@@ -66,12 +66,14 @@
             <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}"/>
             <Setter Property="Opacity" Value="0.7"/>
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-             <Grid><Rectangle RadiusX="8" RadiusY="8" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeDashArray="3,3" StrokeThickness="1"/><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4"/></Grid>
+             <Grid SnapsToDevicePixels="True" UseLayoutRounding="True">
+              <Rectangle RadiusX="6" RadiusY="6" Margin="1" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeDashArray="3,3" StrokeThickness="1"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4"/>
+             </Grid>
             </ControlTemplate></Setter.Value></Setter>
             <Style.Triggers>
-             <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="1"/><Setter Property="Background" Value="{DynamicResource Brush.AccentSoft}"/></Trigger>
+             <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="1"/><Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/><Setter Property="Background" Value="{DynamicResource Brush.AccentSoft}"/></Trigger>
              <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Opacity" Value="1"/><Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/></Trigger>
-             <Trigger Property="views:TileDropFeedback.Label" Value=""><Setter Property="Opacity" Value="0.7"/></Trigger>
             </Style.Triggers>
         </Style>
 
@@ -121,7 +123,7 @@
                 </Button.ContextMenu>
                 <StackPanel>
                  <TextBlock Text="+" FontSize="22" Foreground="{DynamicResource Brush.TextMuted}" HorizontalAlignment="Center"/>
-                 <TextBlock FontSize="11" TextAlignment="Center" MaxWidth="98" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Brush.TextSubtle}">
+                 <TextBlock FontSize="11" TextAlignment="Center" MaxWidth="96" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSubtle}">
                   <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="{Binding Path=(views:TileDropFeedback.Label), RelativeSource={RelativeSource AncestorType=Button}}"/><Setter Property="Visibility" Value="Hidden"/><Style.Triggers>
                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
                    <DataTrigger Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource AncestorType=Button}}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
@@ -494,22 +496,17 @@
                          ApplyTileLock depuis TileLockState — l'état par défaut est le verrou.
                          Pas de {loc:T} sur ToolTip : l'affectation en code est une valeur locale,
                          elle remplacerait la liaison des l'initialisation. -->
-                    <!-- Bascule Raccourcis / Favoris. Comme le verrou : glyphe, infobulle et style
-                         posés par ApplyTileMode depuis TileModeState, et MinWidth="40" parce que
-                         ★ et ▦ n'ont pas la même largeur — sans elle toute la toolbar, barre de
-                         recherche comprise, se décale à chaque bascule.
-                         Pas de {loc:T} sur ToolTip : l'affectation en code est une valeur locale,
-                         elle remplacerait la liaison dès l'initialisation. -->
-                    <Border x:Name="ModeTrack" Background="{DynamicResource Brush.ModeTrack}" CornerRadius="8" Padding="3" Margin="0,0,8,0" SnapsToDevicePixels="True" UseLayoutRounding="True">
-                     <Grid>
-                      <Border x:Name="ModePill" Width="116" HorizontalAlignment="Left" CornerRadius="6" Background="{DynamicResource Brush.SurfaceCard}" SnapsToDevicePixels="True" UseLayoutRounding="True"><Border.RenderTransform><TranslateTransform x:Name="ModeTransform"/></Border.RenderTransform></Border>
-                      <StackPanel Orientation="Horizontal">
-                       <Button x:Name="ShortcutsModeButton" Width="116" Height="30" Background="Transparent" BorderThickness="0" Padding="4" Style="{StaticResource SecondaryButton}" Command="{Binding ShortcutsModeCommand}"><StackPanel Orientation="Horizontal"><TextBlock Text="▦" Margin="0,0,6,0"/><TextBlock Text="{loc:T Grid_Shortcuts}"/></StackPanel></Button>
-                       <Button x:Name="TileModeButton" Width="116" Height="30" Background="Transparent" BorderThickness="0" Padding="4" Style="{StaticResource SecondaryButton}" Command="{Binding FavoritesModeCommand}"><StackPanel Orientation="Horizontal"><TextBlock x:Name="FavoritesStar" Text="☆" Margin="0,0,6,0"/><TextBlock Text="{loc:T Grid_Favorites}"/></StackPanel></Button>
-                      </StackPanel>
-                     </Grid>
-                    </Border>
-                    <Button x:Name="TileLockButton" Content="🔒"
+                    <StackPanel x:Name="ModeTrack" Orientation="Horizontal" Margin="0,0,8,0">
+                        <Button x:Name="ShortcutsModeButton" Content="▦" MinWidth="40"
+                                Padding="10,6" Margin="0,0,4,0" Style="{StaticResource SecondaryButton}"
+                                ToolTip="{loc:T Grid_Shortcuts}" AutomationProperties.Name="{loc:T Grid_Shortcuts}"
+                                Command="{Binding ShortcutsModeCommand}"/>
+                        <Button x:Name="TileModeButton" MinWidth="40" Padding="10,6"
+                                Style="{StaticResource SecondaryButton}" ToolTip="{loc:T Grid_Favorites}"
+                                AutomationProperties.Name="{loc:T Grid_Favorites}" Command="{Binding FavoritesModeCommand}">
+                            <TextBlock x:Name="FavoritesStar" Text="☆"/>
+                        </Button>
+                    </StackPanel>                    <Button x:Name="TileLockButton" Content="🔒"
                             Style="{StaticResource SecondaryButton}"
                             FontFamily="Segoe UI Symbol, Segoe UI Emoji, Segoe UI"
                             Padding="10,6" Margin="0,0,8,0" MinWidth="40"
@@ -530,7 +527,7 @@
              et hors du défilement : le code la cale sur le bloc de tuiles (voir SyncUsageBarGeometry). -->
         <Grid x:Name="TilesRow" Grid.Row="1">
 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition x:Name="DiscoveryColumn" Width="0"/></Grid.ColumnDefinitions>
-        <ScrollViewer x:Name="TilesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer x:Name="TilesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
             <!-- Marge basse à 5 : ajoutée aux 5 px de marge d'une tuile, l'écart entre la dernière
                  rangée et le bandeau vaut 10 px, soit le pas entre deux tuiles. Avec une ligne Auto
                  il n'y a plus de mou, donc l'écart est déterminé sans avoir à ancrer la grille. -->
@@ -544,7 +541,9 @@
                             Style="{StaticResource SecondaryButton}" Padding="8,3"/>
                     <TextBlock Text="{loc:T Group_MoveHint}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="570"/>
                 </DockPanel>
-                <ItemsControl x:Name="ShortcutsGrid" Grid.Row="1"
+                <!-- Six cases de 108 + deux marges de 5. Une largeur négociable comprime les
+                     conteneurs de l'UniformGrid, qui rognent alors les boutons restés à 108. -->
+                <ItemsControl x:Name="ShortcutsGrid" Grid.Row="1" Width="708"
                               ItemTemplateSelector="{StaticResource TileSelector}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>

@@ -21,6 +21,19 @@ public static class DiscoveryService
         }
         catch (Exception ex) { LogService.Warn(ex, "Enregistrement de la découverte de DockPad"); }
     }
+    /// <summary>Coche ou décoche une étape à la main, depuis le panneau.</summary>
+    public static void SetCompleted(string id, bool done)
+    {
+        if (done) { Complete(id); return; }
+        bool changed = false;
+        try
+        {
+            lock (ConfigLock.Gate)
+                AppSettingsService.Update(s => changed = s.Discovery.Uncomplete(id));
+            if (changed) Notify(null);
+        }
+        catch (Exception ex) { LogService.Warn(ex, "Enregistrement de la découverte de DockPad"); }
+    }
     public static void SetDisplay(bool collapsed, bool dismissed = false)
     {
         AppSettingsService.Update(s => { s.Discovery.Collapsed = collapsed; s.Discovery.Dismissed = dismissed; });

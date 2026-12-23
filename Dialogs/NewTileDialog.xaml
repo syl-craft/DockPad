@@ -16,11 +16,11 @@
   </Style>
   <Style x:Key="TypePill" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
    <Setter Property="Background" Value="{DynamicResource Brush.SurfaceCard}"/><Setter Property="BorderThickness" Value="1"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="14" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="10,4" SnapsToDevicePixels="True" UseLayoutRounding="True"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="10,4" SnapsToDevicePixels="True" UseLayoutRounding="True"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="Swatch" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
    <Setter Property="BorderBrush" Value="Transparent"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="12" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" SnapsToDevicePixels="True" UseLayoutRounding="True"/></ControlTemplate></Setter.Value></Setter>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" SnapsToDevicePixels="True" UseLayoutRounding="True"/></ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType="ListBoxItem">
    <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
@@ -38,10 +38,10 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto">
    <StackPanel Margin="24,20,24,16">
     <Grid Margin="0,0,0,18"><Grid.ColumnDefinitions><ColumnDefinition Width="132"/><ColumnDefinition Width="20"/><ColumnDefinition/></Grid.ColumnDefinitions>
-     <Border Height="104" CornerRadius="10" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Background="{DynamicResource Brush.SurfaceCard}" SnapsToDevicePixels="True" UseLayoutRounding="True">
-      <Grid><Border x:Name="PreviewBand" Width="6" HorizontalAlignment="Right" CornerRadius="0,9,9,0" SnapsToDevicePixels="True" UseLayoutRounding="True"/>
+     <Border Height="104" CornerRadius="6" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Background="{DynamicResource Brush.SurfaceCard}" SnapsToDevicePixels="True" UseLayoutRounding="True">
+      <Grid><Border x:Name="PreviewBand" Width="4" HorizontalAlignment="Right" CornerRadius="0,6,6,0" SnapsToDevicePixels="True" UseLayoutRounding="True"/>
        <StackPanel VerticalAlignment="Center" Margin="8,0,14,0">
-        <Grid Width="40" Height="40"><Border x:Name="PreviewIconBackground" CornerRadius="10" SnapsToDevicePixels="True" UseLayoutRounding="True"/>
+        <Grid Width="40" Height="40"><Border x:Name="PreviewIconBackground" CornerRadius="4" SnapsToDevicePixels="True" UseLayoutRounding="True"/>
          <Path x:Name="PreviewGlyph" Width="22" Height="22" Stretch="Uniform" Stroke="White" StrokeThickness="1.8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
          <Image x:Name="PreviewIcon" Width="36" Height="36"/>
         </Grid>

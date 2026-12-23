@@ -182,6 +182,34 @@ public class UsageBarWindowTests
     }
 
     [Fact]
+    public Task Fenetre_DecouverteOuverteAuDemarrage_RendExactementLaLargeurSansPanneau() => WpfTestHost.Run(() =>
+    {
+        var previous = AppSettingsService.Current.Discovery;
+        AppSettingsService.Update(s => s.Discovery = new DiscoveryProgress());
+        try
+        {
+            using var rig = new Rig(ConfigFor(UsagePlacement.Right), new CountingProvider("claude"));
+            rig.Build();
+            Assert.Equal(850 + 300 + 42, rig.Window.Width);
+            rig.ChangePlacement(UsagePlacement.Bottom);
+            Assert.Equal(850 + 300, rig.Window.Width);
+            DiscoveryService.SetDisplay(true);
+            rig.Layout();
+            Assert.Equal(850, rig.Window.Width);
+            Assert.Equal(850, rig.Window.MinWidth);
+            rig.ChangePlacement(UsagePlacement.Right);
+            Assert.Equal(850 + 42, rig.Window.Width);
+            Assert.Equal(850 + 42, rig.Window.MinWidth);
+            DiscoveryService.SetDisplay(false);
+            rig.Layout();
+            DiscoveryService.SetDisplay(true);
+            rig.Layout();
+            Assert.Equal(850 + 42, rig.Window.Width);
+        }
+        finally { AppSettingsService.Update(s => s.Discovery = previous); }
+    });
+
+    [Fact]
     public Task Fenetre_BarreVisibleAvantLePremierReleve() => WpfTestHost.Run(() =>
     {
         using var rig = new Rig(ConfigFor(UsagePlacement.Right), new CountingProvider("claude"));

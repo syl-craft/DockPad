@@ -17,9 +17,17 @@ public class DiscoveryPanelTests
         {
             var panel = (DockPad.Views.DiscoveryPanel)window.FindName("DiscoveryPanel");
             Assert.Equal(Visibility.Visible, panel.Visibility);
-            Assert.Equal(1040, window.Width);
+            Assert.Equal(1150, window.Width);
             DiscoveryService.Complete("O2");
             Assert.Contains("O2", AppSettingsService.Current.Discovery.Completed);
+            Assert.Equal(1, ((ProgressBar)panel.FindName("Progress")).Value);
+            var steps = (StackPanel)panel.FindName("Steps");
+            var toggle = ((DockPanel)((StackPanel)((Border)steps.Children[0]).Child).Children[0]).Children.OfType<System.Windows.Controls.Primitives.ToggleButton>().Single();
+            toggle.IsChecked = true;
+            toggle.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            Assert.Contains("O1", AppSettingsService.Current.Discovery.Completed);
+            DiscoveryService.SetCompleted("O1", false);
+            Assert.DoesNotContain("O1", AppSettingsService.Current.Discovery.Completed);
             Assert.Equal(1, ((ProgressBar)panel.FindName("Progress")).Value);
             DiscoveryService.SetDisplay(true);
             Assert.Equal(Visibility.Collapsed, panel.Visibility);

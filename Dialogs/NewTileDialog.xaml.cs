@@ -62,7 +62,7 @@ public partial class NewTileDialog : Window
         {
             var content = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             var glyph = new System.Windows.Shapes.Path { Data = Geometry.Parse(Glyphs[(int)type]), Width = 18, Height = 18, Stretch = Stretch.Uniform, Stroke = System.Windows.Media.Brushes.White, StrokeThickness = 1.8, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-            var badge = new Border { Width = 34, Height = 34, CornerRadius = new CornerRadius(9), Child = glyph, SnapsToDevicePixels = true, UseLayoutRounding = true };
+            var badge = new Border { Width = 34, Height = 34, CornerRadius = new CornerRadius(4), Child = glyph, SnapsToDevicePixels = true, UseLayoutRounding = true };
             badge.SetResourceReference(BackgroundProperty, TypeBrushes[(int)type]);
             content.Children.Add(badge);
             content.Children.Add(new TextBlock { Text = TypeLabel(type), FontSize = 12, Margin = new Thickness(0, 10, 0, 0), TextAlignment = TextAlignment.Center });

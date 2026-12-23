@@ -2455,6 +2455,8 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
 <data name="Discovery_Title" xml:space="preserve"><value>D3c0uvr1r D0ckP4d</value></data>
 <data name="Discovery_Collapse" xml:space="preserve"><value>R3pl13r</value></data>
 <data name="Discovery_Show" xml:space="preserve"><value>M0ntr3r</value></data>
+<data name="Discovery_MarkDone" xml:space="preserve"><value>M4rqu3r c0mm3 f41t</value></data>
+<data name="Discovery_MarkTodo" xml:space="preserve"><value>M4rqu3r c0mm3 4 f41r3</value></data>
 <data name="Discovery_Hide" xml:space="preserve"><value>M45qu3r d3f1n1t1v3m3nt</value></data>
 <data name="Discovery_Complete" xml:space="preserve"><value>V0u5 c0nn41553z l’3553nt13l. L4 l15t3 r35t3 d4n5 ☰ › D3c0uvr1r D0ckP4d.</value></data>
 <data name="Discovery_Count" xml:space="preserve"><value>{0} / {1}</value></data>
@@ -2472,4 +2474,19 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
 <data name="Discovery_O11" xml:space="preserve"><value>5u1vr3 535 qu0t45 14</value></data>
 <data name="Discovery_O12" xml:space="preserve"><value>Br4nch3r Cl4ud3</value></data>
 <data name="Creation_WindowLaunchHelp" xml:space="preserve"><value>P45 0uv3rt3 ? D0ckP4d l4 l4nc3 4u pr3m13r 4ppu1.</value></data>
+<data name="Discovery_O1_Help" xml:space="preserve"><value>4ppuy3z 5ur {0}, m3m3 d3pu15 un3 4utr3 4ppl1c4t10n, p0ur f41r3 4pp4r41tr3 D0ckP4d.</value></data>
+<data name="Discovery_O2_Help" xml:space="preserve"><value>Cl1qu3z 5ur l3 + d’un3 c453 v1d3, ch0151553z c3 qu’3ll3 d01t 0uvr1r, pu15 cl1qu3z 5ur « Cr33r ».</value></data>
+<data name="Discovery_O3_Help" xml:space="preserve"><value>D3pu15 l’3xpl0r4t3ur W1nd0w5, f41t35 gl1553r un d05513r 5ur un3 c453 v1d3 d3 D0ckP4d, pu15 r3l4ch3z l4 50ur15.</value></data>
+<data name="Discovery_O4_Help" xml:space="preserve"><value>M41nt3n3z {0} p0ur 4ff1ch3r l35 t0uch35 d35 tu1l35 d3 g4uch3, 0u {1} p0ur c3ll35 d3 dr01t3. 54n5 r3l4ch3r, 4ppuy3z 5ur l4 t0uch3 d’un3 tu1l3 p0ur l4 l4nc3r.</value></data>
+<data name="Discovery_O5_Help" xml:space="preserve"><value>Cl1qu3z 5ur l3 c4d3n45 p0ur d3v3rr0u1ll3r l4 gr1ll3, pu15 f41t35 gl1553r un3 tu1l3 v3r5 un3 4utr3 c453.</value></data>
+<data name="Discovery_O6_Help" xml:space="preserve"><value>Cl1qu3z 5ur l3 + 4 c0t3 d35 num3r05 d3 p4g3, 3n b45 d3 l4 f3n3tr3, p0ur 4j0ut3r un3 p4g3 v1d3.</value></data>
+<data name="Discovery_O7_Help" xml:space="preserve"><value>F41t35 un cl1c dr01t 5ur un3 tu1l3, pu15 ch0151553z « D15p051t10n » → « Gr1ll3 2 × 2 — 4 r4cc0urc15 ». L35 + du gr0up3 p3rm3tt3nt d’y 4j0ut3r d35 tu1l35.</value></data>
+<data name="Discovery_O8_Help" xml:space="preserve"><value>D4n5 ☰ → « N4v1g4t3ur5 », 3nr3g15tr3z D0ckP4d c0mm3 n4v1g4t3ur 3t ch0151553z-l3 p4r d3f4ut d4n5 W1nd0w5. 0uvr3z 3n5u1t3 un l13n 3t cl1qu3z 5ur l’3t01l3 3n b45 4 dr01t3 du 53l3ct3ur p0ur l’4j0ut3r 4ux f4v0r15.</value></data>
+<data name="Discovery_O9_Help" xml:space="preserve"><value>D4n5 ☰ → « T3rm1n4ux », 53l3ct10nn3z v0tr3 t3rm1n4l, pu15 cl1qu3z 5ur « ★ Ut1l153r p4r d3f4ut ».</value></data>
+<data name="Discovery_O10_Help" xml:space="preserve"><value>D4n5 ☰ → « R4cc0urc15 pr3d3f1n15 », c0ch3z un r4cc0urc1, pu15 cl1qu3z 5ur « 1n5t4ll3r / M3ttr3 4 j0ur » p0ur l’4j0ut3r 4u m3nu cl1c dr01t d3 W1nd0w5.</value></data>
+<data name="Discovery_O11_Help" xml:space="preserve"><value>D4n5 ☰ → « U54g3 14 », 4ct1v3z l3 b4nd34u 3t 4ff1ch3z un f0urn1553ur d3t3ct3. 535 qu0t45 4pp4r41553nt d4n5 l4 f3n3tr3 D0ckP4d.</value></data>
+<data name="Discovery_O12_Help" xml:space="preserve"><value>D4n5 ☰ → « 53rv3ur MCP », 4ct1v3z l3 53rv3ur 3t c0p13z pu15 3x3cut3z l4 c0mm4nd3 d’1n5t4ll4t10n d4n5 un t3rm1n4l. D3m4nd3z 3n5u1t3 4 Cl4ud3 d3 l1r3 v0tr3 gr1ll3 D0ckP4d.</value></data>
+<data name="Discovery_Understood" xml:space="preserve"><value>J’41 c0mpr15</value></data>
+<data name="Discovery_ExampleUrl" xml:space="preserve"><value>http5://3x4mpl3.c0m</value></data>
+<data name="Discovery_PickerPreview" xml:space="preserve"><value>4p3rçu du 53l3ct3ur d3 n4v1g4t3ur</value></data>
 </root>
