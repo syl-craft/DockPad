@@ -180,6 +180,12 @@ public class ThemeTests
         foreach (var background in new[] { "Brush.Accent", "Brush.AccentHover", "Brush.AccentPressed" })
             foreach (var text in new[] { "Brush.OnAccent", "Brush.OnAccentMuted" })
                 Check(text, background);
+        foreach (var background in new[] { "Brush.DangerStrong", "Brush.DangerHover", "Brush.DangerPressed", "Brush.WarningStrong" })
+            Check("Brush.OnAccent", background);
+        foreach (var text in new[] { "Brush.WarnText", "Brush.WarnTextAlt", "Brush.WarnTextStrong" })
+            Check(text, "Brush.WarnSurface");
+        Check("Brush.AccentText", "Brush.AccentSoft");
+        Check("Brush.Demo", "Brush.DemoSurface");
     }
 
     // ---------------------------------------------------------------- lecture des fichiers

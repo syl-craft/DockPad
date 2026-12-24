@@ -52,7 +52,7 @@
     <SolidColorBrush x:Key="Brush.WarnAccent" Color="#FFB900"/>   <!-- accent d'avertissement -->
     <SolidColorBrush x:Key="Brush.WarnText" Color="#5C4800"/>   <!-- texte sur fond d'avertissement -->
     <SolidColorBrush x:Key="Brush.WarnTextAlt" Color="#5C3A00"/>   <!-- texte d'avertissement, variante -->
-    <SolidColorBrush x:Key="Brush.WarnTextStrong" Color="#B26A00"/>   <!-- texte d'avertissement marque -->
+    <SolidColorBrush x:Key="Brush.WarnTextStrong" Color="#8A4B00"/>   <!-- texte d'avertissement marque -->
     <SolidColorBrush x:Key="Brush.DemoSurface" Color="#F3F0FF"/>   <!-- fond du badge de demonstration -->
     <SolidColorBrush x:Key="Brush.DemoBorder" Color="#DDD6FE"/>   <!-- bordure du badge de demonstration -->
     <SolidColorBrush x:Key="Brush.DangerAlt" Color="#C0392B"/>   <!-- erreur, variante -->
@@ -97,6 +97,6 @@
     <SolidColorBrush x:Key="Brush.NotesStage" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="Brush.NotesCode" Color="#F0F0F0"/>
     <SolidColorBrush x:Key="Brush.NotesCheck" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Brush.WarningStrong" Color="#B56500"/> <!-- badge d’avertissement portant un pictogramme blanc -->
+    <SolidColorBrush x:Key="Brush.WarningStrong" Color="#A85A00"/> <!-- badge d’avertissement portant un pictogramme blanc -->
     <SolidColorBrush x:Key="Brush.OnAccent" Color="#FFFFFF"/>
 </ResourceDictionary>

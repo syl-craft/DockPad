@@ -57,7 +57,7 @@
     <SolidColorBrush x:Key="Brush.DemoBorder" Color="#4C3F73"/>   <!-- bordure du badge de demonstration -->
     <SolidColorBrush x:Key="Brush.DangerAlt" Color="#E8705F"/>   <!-- erreur, variante -->
     <SolidColorBrush x:Key="Brush.HintVeil" Color="#BB000000"/>   <!-- voile de l'overlay clavier -->
-    <SolidColorBrush x:Key="Brush.DangerHover" Color="#E14C46"/>   <!-- bouton de suppression au survol -->
+    <SolidColorBrush x:Key="Brush.DangerHover" Color="#C42B1C"/>   <!-- bouton de suppression au survol -->
     <SolidColorBrush x:Key="Brush.DangerPressed" Color="#B32E26"/>   <!-- bouton de suppression enfonce -->
     <SolidColorBrush x:Key="Brush.SurfacePressed" Color="#4A4A4A"/>   <!-- bouton secondaire enfonce -->
     <SolidColorBrush x:Key="Brush.OnAccentMuted" Color="#FFFFFF"/>   <!-- texte attenue POSE SUR l'accent : pale dans les deux themes -->
@@ -97,6 +97,6 @@
     <SolidColorBrush x:Key="Brush.NotesStage" Color="#161616"/>
     <SolidColorBrush x:Key="Brush.NotesCode" Color="#333333"/>
     <SolidColorBrush x:Key="Brush.NotesCheck" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Brush.WarningStrong" Color="#B56500"/> <!-- badge d’avertissement portant un pictogramme blanc -->
+    <SolidColorBrush x:Key="Brush.WarningStrong" Color="#A85A00"/> <!-- badge d’avertissement portant un pictogramme blanc -->
     <SolidColorBrush x:Key="Brush.OnAccent" Color="#FFFFFF"/>
 </ResourceDictionary>
