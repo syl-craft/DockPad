@@ -75,6 +75,7 @@ internal static partial class Program
     /// </summary>
     private static readonly BarCase[] BarCases =
     [
+        new("quota-plein", () => [Claude(Quota(100, SessionReset), Quota(100, WeekReset)), Codex(Quota(100, WeekReset))]),
         new("un-fournisseur", () => [Claude(Quota(62, SessionReset), Quota(44, WeekReset))]),
         new("deux-fournisseurs", () =>
             [Claude(Quota(62, SessionReset), Quota(44, WeekReset)), Codex(Quota(27, WeekReset))]),
@@ -169,11 +170,24 @@ internal static partial class Program
         /// <summary>
         /// Détache la fenêtre des événements statiques : Close() la masquerait seulement.
         /// </summary>
-        public void Dispose() => Quick.DetachFromStatics();
+        public void Dispose()
+        {
+            Quick.UsageBarPanel.ViewModel?.Dispose();
+            Quick.UsageBannerPanel.Stop();
+            Quick.DetachFromStatics();
+            // Ferme réellement la fenêtre de fixture : sinon Application.Windows conserve tous les rendus,
+            // et chaque bascule de thème reparcourt des centaines de fenêtres devenues inutiles.
+            var exiting = typeof(App).GetProperty(nameof(App.IsExiting))!;
+            exiting.SetValue(null, true);
+            try { Quick.Close(); }
+            finally { exiting.SetValue(null, false); }
+        }
     }
 
     private static BuiltWindow BuildBarWindow(BarCase barCase, SideStripStyle style, UsagePlacement placement)
     {
+        // Les mesures de la barre excluent le guide de découverte, vérifié séparément par IconShots.
+        AppSettingsService.Update(s => s.Discovery = new DiscoveryProgress { Dismissed = true });
         var providers = barCase.Providers();
         var config = MatrixConfig(barCase, providers, style, placement);
         var usage = new UsageViewModel(new UsageService(providers), () => config, () => BarNow);
