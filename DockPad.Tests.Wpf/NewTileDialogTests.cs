@@ -7,6 +7,26 @@ namespace DockPad.Tests;
 
 public class NewTileDialogTests
 {
+    [Fact]
+    public Task FenetreSelectionnee_ReutiliseSonIconeDansLApercu() => WpfTestHost.Run(() =>
+    {
+        var dialog = new NewTileDialog(readClipboard: false, allowNetworkPreview: false);
+        try
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var icon = new System.Windows.Media.DrawingImage();
+            var type = typeof(NewTileDialog).GetNestedType("WindowChoice", System.Reflection.BindingFlags.NonPublic)!;
+            var choice = Activator.CreateInstance(type, "Application", "missing.exe", "demo", icon)!;
+            typeof(NewTileDialog).GetField("_manual", flags)!.SetValue(dialog, DockPad.Models.ShortcutType.SwitchToProcess);
+            var list = (System.Windows.Controls.ListBox)dialog.FindName("OpenWindows");
+            list.ItemsSource = new[] { choice };
+            list.SelectedIndex = 0;
+            Assert.Same(icon, ((System.Windows.Controls.Image)dialog.FindName("PreviewIcon")).Source);
+            Assert.Equal(Visibility.Collapsed, ((DockPad.Controls.FaIcon)dialog.FindName("PreviewGlyph")).Visibility);
+        }
+        finally { dialog.Close(); }
+    });
+
     [Theory]
     [InlineData("git status", "git status")]
     [InlineData("C:\\Program Files\\Demo.exe", "\"C:\\Program Files\\Demo.exe\"")]

@@ -8,7 +8,7 @@
          verrait sinon que sur l'ecran concerne, dans le theme concerne.
          ============================================================================ -->
     <SolidColorBrush x:Key="Brush.Accent" Color="#0078D4"/>   <!-- bleu d'accent : boutons primaires, en-tetes, selection -->
-    <SolidColorBrush x:Key="Brush.AccentHover" Color="#1A86D9"/>   <!-- accent au survol -->
+    <SolidColorBrush x:Key="Brush.AccentHover" Color="#1076C6"/>   <!-- accent au survol -->
     <SolidColorBrush x:Key="Brush.AccentPressed" Color="#005A9E"/>   <!-- accent enfonce -->
     <SolidColorBrush x:Key="Brush.AccentSoft" Color="#16283A"/>   <!-- fond tres clair derive de l'accent -->
     <SolidColorBrush x:Key="Brush.Surface" Color="#202020"/>   <!-- fond de fenetre et des boutons secondaires -->
@@ -19,7 +19,7 @@
     <SolidColorBrush x:Key="Brush.BorderStrong" Color="#4D4D4D"/>   <!-- bordure de champ de saisie, texte desactive -->
     <SolidColorBrush x:Key="Brush.Text" Color="#F0F0F0"/>   <!-- texte principal -->
     <SolidColorBrush x:Key="Brush.TextSecondary" Color="#DADADA"/>   <!-- texte secondaire -->
-    <SolidColorBrush x:Key="Brush.TextMuted" Color="#949494"/>   <!-- texte d'appoint : unites, chemins, aide -->
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="#A0A0A0"/>   <!-- texte d'appoint : unites, chemins, aide -->
     <SolidColorBrush x:Key="Brush.Danger" Color="#FF6B5E"/>   <!-- erreur et suppression -->
     <SolidColorBrush x:Key="Brush.DangerStrong" Color="#D13438"/>   <!-- accent d'un dialogue d'erreur -->
     <SolidColorBrush x:Key="Brush.Demo" Color="#A78BFA"/>   <!-- violet du badge de demonstration -->
@@ -29,11 +29,11 @@
     <SolidColorBrush x:Key="Brush.TextSmall" Color="#C8C8C8"/>   <!-- petit libelle -->
     <SolidColorBrush x:Key="Brush.TextLabel" Color="#B8B8B8"/>   <!-- libelle de champ, texte d'aide -->
     <SolidColorBrush x:Key="Brush.TextSubtle" Color="#ABABAB"/>   <!-- texte secondaire discret -->
-    <SolidColorBrush x:Key="Brush.TextDetail" Color="#9E9E9E"/>   <!-- detail technique -->
-    <SolidColorBrush x:Key="Brush.TextHint" Color="#909090"/>   <!-- chemin, indication -->
-    <SolidColorBrush x:Key="Brush.TextFaint" Color="#808080"/>   <!-- texte tres attenue -->
-    <SolidColorBrush x:Key="Brush.TextMetricLabel" Color="#8C8C8C"/>   <!-- libelle d'une metrique du bandeau -->
-    <SolidColorBrush x:Key="Brush.TextDisabled" Color="#6E6E6E"/>   <!-- texte inactif -->
+    <SolidColorBrush x:Key="Brush.TextDetail" Color="#A0A0A0"/>   <!-- detail technique -->
+    <SolidColorBrush x:Key="Brush.TextHint" Color="#A0A0A0"/>   <!-- chemin, indication -->
+    <SolidColorBrush x:Key="Brush.TextFaint" Color="#A0A0A0"/>   <!-- texte tres attenue -->
+    <SolidColorBrush x:Key="Brush.TextMetricLabel" Color="#A0A0A0"/>   <!-- libelle d'une metrique du bandeau -->
+    <SolidColorBrush x:Key="Brush.TextDisabled" Color="#A0A0A0"/>   <!-- texte inactif -->
     <SolidColorBrush x:Key="Brush.GlyphMuted" Color="#A0A0A0"/>   <!-- glyphe attenue -->
     <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="#262626"/>   <!-- surface alternee d'une liste -->
     <SolidColorBrush x:Key="Brush.RowHover" Color="#3A3A3A"/>   <!-- ligne de liste au survol -->
@@ -57,10 +57,10 @@
     <SolidColorBrush x:Key="Brush.DemoBorder" Color="#4C3F73"/>   <!-- bordure du badge de demonstration -->
     <SolidColorBrush x:Key="Brush.DangerAlt" Color="#E8705F"/>   <!-- erreur, variante -->
     <SolidColorBrush x:Key="Brush.HintVeil" Color="#BB000000"/>   <!-- voile de l'overlay clavier -->
-    <SolidColorBrush x:Key="Brush.DangerHover" Color="#E14C46"/>   <!-- bouton de suppression au survol -->
+    <SolidColorBrush x:Key="Brush.DangerHover" Color="#C42B1C"/>   <!-- bouton de suppression au survol -->
     <SolidColorBrush x:Key="Brush.DangerPressed" Color="#B32E26"/>   <!-- bouton de suppression enfonce -->
     <SolidColorBrush x:Key="Brush.SurfacePressed" Color="#4A4A4A"/>   <!-- bouton secondaire enfonce -->
-    <SolidColorBrush x:Key="Brush.OnAccentMuted" Color="#B3D9F7"/>   <!-- texte attenue POSE SUR l'accent : pale dans les deux themes -->
+    <SolidColorBrush x:Key="Brush.OnAccentMuted" Color="#FFFFFF"/>   <!-- texte attenue POSE SUR l'accent : pale dans les deux themes -->
     <SolidColorBrush x:Key="Brush.DangerSurface" Color="#3A1F1D"/>   <!-- fond d'erreur doux -->
     <SolidColorBrush x:Key="Brush.DangerBorder" Color="#6B2B26"/>   <!-- bordure d'erreur douce -->
     <SolidColorBrush x:Key="Brush.AccentText" Color="#6CB8F6"/>   <!-- texte d'accent sur fond doux -->
@@ -97,6 +97,6 @@
     <SolidColorBrush x:Key="Brush.NotesStage" Color="#161616"/>
     <SolidColorBrush x:Key="Brush.NotesCode" Color="#333333"/>
     <SolidColorBrush x:Key="Brush.NotesCheck" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Brush.WarningStrong" Color="#B56500"/> <!-- badge d’avertissement portant un pictogramme blanc -->
+    <SolidColorBrush x:Key="Brush.WarningStrong" Color="#A85A00"/> <!-- badge d’avertissement portant un pictogramme blanc -->
     <SolidColorBrush x:Key="Brush.OnAccent" Color="#FFFFFF"/>
 </ResourceDictionary>

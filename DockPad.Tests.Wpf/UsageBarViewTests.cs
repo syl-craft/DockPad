@@ -18,6 +18,28 @@ namespace DockPad.Tests;
 /// </summary>
 public class UsageBarViewTests
 {
+    [Theory]
+    [InlineData(SideStripStyle.Columns)]
+    [InlineData(SideStripStyle.HeroStack)]
+    [InlineData(SideStripStyle.Rings)]
+    [InlineData(SideStripStyle.Reservoir)]
+    public Task PourcentagesEtLegendes_LisiblesDansLesQuatreStyles(SideStripStyle style) => WpfTestHost.Run(() =>
+    {
+        Loc.SetCulture(Loc.Parse("fr"));
+        var rig = Build(style);
+        try
+        {
+            var texts = Descendants<TextBlock>(rig.Control).ToList();
+            Assert.Contains(texts, t => t.Text == "62%");
+            Assert.Contains(texts, t => t.Text == "23%");
+            foreach (var text in texts.Where(t => t.Text is "5h" or "7j" or "CPU" or "RAM" or "CPU / RAM"))
+                Assert.True(text.FontSize >= 10, $"{text.Text}: {text.FontSize}");
+            Assert.Equal(108, rig.Control.ActualWidth);
+            Assert.Equal(390, rig.Control.ActualHeight);
+        }
+        finally { rig.Model.Dispose(); rig.Feed.Stop(); rig.Usage.Stop(); }
+    });
+
     private static readonly DateTime Now = new(2026, 8, 20, 12, 0, 0);
 
     private sealed class FixedProvider(string id, int? session, int? week, string? name = null, string notice = "",

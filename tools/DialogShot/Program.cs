@@ -222,7 +222,7 @@ internal static class Program
 
     private static Window IconDialog(AppDialogType type) => (Window)Activator.CreateInstance(typeof(AppDialog),
         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null,
-        [Loc.T(type switch { AppDialogType.Error => "Dialog_Title_Error", AppDialogType.Warning => "Dialog_Title_Warning", AppDialogType.Confirm => "Dialog_Title_Confirm", _ => "Dialog_Title_Info" }), Loc.T("Discovery_Title"), type, type == AppDialogType.Confirm], null)!;
+        [Loc.T(type switch { AppDialogType.Error => "Dialog_Title_Error", AppDialogType.Warning => "Dialog_Title_Warning", AppDialogType.Confirm => "Quick_Menu_Quit", _ => "Dialog_Title_Info" }), Loc.T(type == AppDialogType.Confirm ? "Quick_ConfirmQuit" : "Discovery_Title"), type, type == AppDialogType.Confirm], null)!;
 
     /// <summary>
     /// La fenetre Usage IA sur une config donnee, ecrite dans le profil de fixture et jamais dans celui de l'utilisateur.
@@ -251,9 +251,14 @@ internal static class Program
             {
                 var choiceType = typeof(NewTileDialog).GetNestedType("WindowChoice", System.Reflection.BindingFlags.NonPublic)!;
                 var choices = Array.CreateInstance(choiceType, 3);
-                var titles = new[] { "Spotify Premium", "Boîte de réception — Outlook", "Atlas — Figma" };
+                var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+                var executables = new[] { Path.Combine(windows, "System32", "notepad.exe"),
+                    Path.Combine(windows, "System32", "WindowsPowerShell", "v1.0", "powershell.exe"),
+                    Path.Combine(windows, "explorer.exe") };
+                var titles = new[] { "Notes — Bloc-notes", "PowerShell", "Projets — Explorateur de fichiers" };
                 for (int i = 0; i < titles.Length; i++)
-                    choices.SetValue(Activator.CreateInstance(choiceType, titles[i], @"C:\Demo\demo.exe", "demo", null), i);
+                    choices.SetValue(Activator.CreateInstance(choiceType, titles[i], executables[i],
+                        Path.GetFileNameWithoutExtension(executables[i]), IconStoreService.LoadImage(executables[i])), i);
                 var list = (System.Windows.Controls.ListBox)window.FindName("OpenWindows");
                 list.ItemsSource = choices; list.SelectedIndex = 0;
             }
@@ -424,7 +429,22 @@ internal static class Program
             _ => DockPad.Secrets.SecretLookup.Missing("absent"), Classify, writer, warning: null);
 
         Invoke(window, "ShowCreate", session);
+        foreach (var field in Fields((System.Windows.DependencyObject)window.FindName("CreateRows")))
+        {
+            field.Password = "valeur-de-demonstration";
+            break;
+        }
         return window;
+    }
+
+    private static IEnumerable<System.Windows.Controls.PasswordBox> Fields(System.Windows.DependencyObject root)
+    {
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+            if (child is System.Windows.Controls.PasswordBox field) yield return field;
+            foreach (var nested in Fields(child)) yield return nested;
+        }
     }
 
     /// <summary>Un inventaire de demonstration : noms neutres, aucune valeur.</summary>

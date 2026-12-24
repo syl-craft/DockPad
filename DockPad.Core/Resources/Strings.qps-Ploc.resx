@@ -177,7 +177,7 @@ L35 r3gl35 d3 d0m41n3 4550c1335 53r0nt 5uppr1m335 4u551.</value>
     <value>M0d1f13r</value>
   </data>
   <data name="Common_Elevate" xml:space="preserve">
-    <value>3l3v3r</value>
+    <value>R3l4nc3r 3n 4dm1n15tr4t3ur</value>
   </data>
   <data name="Common_MoveDown" xml:space="preserve">
     <value>D35c3ndr3</value>
@@ -207,7 +207,7 @@ L35 r3gl35 d3 d0m41n3 4550c1335 53r0nt 5uppr1m335 4u551.</value>
     <value>R4cc0urc1 « {0} » 4j0ut3 4v3c 5ucc35.</value>
   </data>
   <data name="CtxMenu_AdminBanner" xml:space="preserve">
-    <value>Dr01t5 4dm1n15tr4t3ur r3qu15 p0ur m0d1f13r l35 3ntr335. Cl1qu3z 5ur « 3l3v3r » p0ur r3l4nc3r 3n 4dm1n.</value>
+    <value>R3l4nc3 D0ckP4d 3n 4dm1n15tr4t3ur p0ur m0d1f13r c35 r4cc0urc15.</value>
   </data>
   <data name="CtxMenu_AlreadyExists" xml:space="preserve">
     <value>Un3 3ntr33 '{0}' 3x15t3 d3j4 p0ur c3tt3 c1bl3.
@@ -221,9 +221,6 @@ V0ul3z-v0u5 l4 r3mpl4c3r ?</value>
   </data>
   <data name="CtxMenu_Col_DisplayName" xml:space="preserve">
     <value>N0m 4ff1ch3</value>
-  </data>
-  <data name="CtxMenu_Col_Icon" xml:space="preserve">
-    <value>1c0n3</value>
   </data>
   <data name="CtxMenu_Col_RegistryKey" xml:space="preserve">
     <value>Cl3 d3 r3g15tr3</value>
@@ -364,10 +361,10 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>1c0n35 3t 3x3cut4bl35 (*.1c0;*.3x3;*.dll)|*.1c0;*.3x3;*.dll|T0u5 (*.*)|*.*</value>
   </data>
   <data name="Entry_RegistryKey" xml:space="preserve">
-    <value>Cl3 d3 r3g15tr3 *</value>
+    <value>1d3nt1f14nt d4n5 l3 r3g15tr3 *</value>
   </data>
   <data name="Entry_RegistryKey_Hint" xml:space="preserve">
-    <value>1d3nt1f14nt 1nt3rn3 un1qu3, 54n5 35p4c35 n1 c4r4ct3r35 5p3c14ux.</value>
+    <value>N0m 1nt3rn3 du r4cc0urc1 d4n5 W1nd0w5, p4r 3x3mpl3 M0n4pp. 1l d01t 3tr3 un1qu3, 54n5 35p4c35 n1 c4r4ct3r35 5p3c14ux.</value>
   </data>
   <data name="Entry_RegistryKey_Tip" xml:space="preserve">
     <value>1d3nt1f14nt un1qu3 (54n5 35p4c35, 3x: M0n4pp)</value>
@@ -424,7 +421,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>4ut0r153r Cl4ud3 4 5uppr1m3r (tu1l35, p4g35, r3gl35)</value>
   </data>
   <data name="Mcp_AllowDelete_Hint" xml:space="preserve">
-    <value>D3c0ch3 (d3f4ut) : d0ckp4d_5h0rtcut_d3l3t3, d0ckp4d_p4g3_d3l3t3 3t d0ckp4d_rul3_d3l3t3 50nt r3fu535.</value>
+    <value>P3rm3t 4u551 d3 5uppr1m3r d35 tu1l35, p4g35 3t r3gl35 d3 n4v1g4t3ur. D354ct1v3 c3tt3 0pt10n p0ur bl0qu3r c35 5uppr35510n5.</value>
   </data>
   <data name="Mcp_ClaudeDesktop" xml:space="preserve">
     <value>Cl4ud3 D35kt0p (cl4ud3_d35kt0p_c0nf1g.j50n)</value>
@@ -433,19 +430,19 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>4ct1v3r l3 53rv3ur MCP</value>
   </data>
   <data name="Mcp_Enable_Hint" xml:space="preserve">
-    <value>D3c0ch3 : t0ut35 l35 r3qu3t35 d3 Cl4ud3 50nt r3fu5335 4v3c un m3554g3 3xpl1c1t3.</value>
+    <value>P3rm3t 4ux 45515t4nt5 c0nn3ct35 d’4g1r 5ur D0ckP4d. D354ct1v3 c3tt3 0pt10n p0ur r3fu53r t0ut35 l3ur5 d3m4nd35.</value>
   </data>
   <data name="Mcp_LogCount" xml:space="preserve">
     <value>{0} {0:plural:action|actions} MCP c3tt3 535510n</value>
   </data>
   <data name="Mcp_Register_AllProjects" xml:space="preserve">
-    <value>P0ur t0u5 l35 pr0j3t5 (p0rt33 ut1l154t3ur, -5 u53r)</value>
+    <value>D15p0n1bl3 d4n5 t0u5 l35 pr0j3t5</value>
   </data>
   <data name="Mcp_Register_ClaudeCode" xml:space="preserve">
     <value>3nr3g15tr3m3nt d4n5 Cl4ud3 C0d3</value>
   </data>
   <data name="Mcp_Register_Scope_Hint" xml:space="preserve">
-    <value>D3c0ch3 : 3nr3g15tr3m3nt l1m1t3 4u pr0j3t c0ur4nt (p0rt33 l0c4l3, d3f4ut d3 cl4ud3 mcp 4dd).</value>
+    <value>4ct1v3 c3tt3 0pt10n p0ur t0u5 t35 pr0j3t5, 0u d354ct1v3-l4 p0ur l3 pr0j3t c0ur4nt un1qu3m3nt.</value>
   </data>
   <data name="Mcp_Tab_Journal" xml:space="preserve">
     <value>J0urn4l</value>
@@ -751,7 +748,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>D3m4rr3r 4v3c W1nd0w5</value>
   </data>
   <data name="Settings_Tiles_Help" xml:space="preserve">
-    <value>M0d1f1c4t3ur + 1-9 / 0 / ↑ / ↓ 3x3cut3 un3 tu1l3 d3 l4 m01t13 g4uch3 0u dr01t3 d3 l4 gr1ll3.</value>
+    <value>M41nt13n5 l3 m0d1f1c4t3ur ch0151, pu15 4ppu13 5ur 1 4 9, 0, ↑ 0u ↓ p0ur 0uvr1r un3 tu1l3. Ch4qu3 m01t13 d3 l4 gr1ll3 ut1l153 50n pr0pr3 m0d1f1c4t3ur.</value>
   </data>
   <data name="Settings_Tiles_LeftHalf" xml:space="preserve">
     <value>M01t13 g4uch3 :</value>
@@ -1387,10 +1384,10 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>C35 v4l3ur5 53r0nt 3cr1t35 d4n5 t0n c0ffr3 p3r50nn3l.</value>
   </data>
   <data name="Inject_Create_NewItem" xml:space="preserve">
-    <value>n0uv3l 1t3m</value>
+    <value>n0uv3ll3 f1ch3</value>
   </data>
   <data name="Inject_Create_ExistingItem" xml:space="preserve">
-    <value>1t3m 3x15t4nt</value>
+    <value>f1ch3 3x15t4nt3</value>
   </data>
   <data name="Inject_Create_Collection" xml:space="preserve">
     <value>C0ll3ct10n</value>
@@ -1399,7 +1396,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>L4 c0ll3ct10n « {0} » n'3x15t3 p45 d4n5 l'0rg4n154t10n : l4 pr3m13r3 35t pr0p0533.</value>
   </data>
   <data name="Inject_Create_NoCollection" xml:space="preserve">
-    <value>L'0rg4n154t10n n'4 4ucun3 c0ll3ct10n : l35 1t3m5 4b53nt5 n3 p3uv3nt p45 3tr3 cr335.</value>
+    <value>L’0rg4n154t10n n’4 4ucun3 c0ll3ct10n : l35 f1ch35 4b53nt35 n3 p3uv3nt p45 3tr3 cr3335.</value>
   </data>
   <data name="Inject_Create_EmptyHint" xml:space="preserve">
     <value>Un ch4mp l41553 v1d3 n3 53r4 p45 cr33.</value>
@@ -1732,7 +1729,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>4ut0m4t1qu3</value>
   </data>
   <data name="Shortcut_TabColor_Hint" xml:space="preserve">
-    <value>Ut1l1533 p4r l4 v4r14bl3 {color} du t3rm1n4l. V1d3 : un3 c0ul3ur t1r33 du n0m du d05513r.</value>
+    <value>C0ul3ur h3x4d3c1m4l3, p4r 3x3mpl3 #0078D4, ut1l1533 p4r l4 v4r14bl3 {color} du t3rm1n4l. V1d3 : un3 c0ul3ur ch01513 d’4pr35 l3 n0m du d05513r.</value>
   </data>
   <data name="Shortcut_Err_TabColor" xml:space="preserve">
     <value>C0ul3ur 1nv4l1d3 : ut1l153z #RGB 0u #RRGGBB, 0u l41553z l3 ch4mp v1d3.</value>
@@ -1765,7 +1762,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>m45qu3</value>
   </data>
   <data name="Terminals_Badge_Missing" xml:space="preserve">
-    <value>1ntr0uv4bl3</value>
+    <value>pr0gr4mm3 4b53nt</value>
   </data>
   <data name="Terminals_Name" xml:space="preserve">
     <value>N0m</value>
@@ -2111,7 +2108,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>C0ul3ur du typ3</value>
   </data>
   <data name="Shortcut_BandColor_Hint" xml:space="preserve">
-    <value>#RRGGBB. L35 n0uv3ll35 tu1l35 d3 d05513r r3pr3nn3nt l4 c0ul3ur d3 l3ur 0ngl3t t3rm1n4l.</value>
+    <value>C0ul3ur 4u f0rm4t h3x4d3c1m4l, p4r 3x3mpl3 #0078D4. L35 tu1l35 d3 d05513r r3pr3nn3nt p4r d3f4ut l4 c0ul3ur d3 l3ur 0ngl3t t3rm1n4l.</value>
   </data>
   <data name="Shortcut_Err_BandColor" xml:space="preserve">
     <value>C0ul3ur d3 b4nd3 1nv4l1d3 : f0rm4t #RRGGBB 4tt3ndu, 0u v4l3ur v1d3 p0ur l4 c0ul3ur du typ3.</value>
@@ -2506,4 +2503,28 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
   <data name="Notes_VersionTitle" xml:space="preserve"><value>D0ckP4d {0}</value></data>
   <data name="Notes_GitHub" xml:space="preserve"><value>V01r 5ur G1tHub ↗</value></data>
   <data name="Notes_FinishedTransition" xml:space="preserve"><value>T3rm1n3 · {0} → {1}</value></data>
+  <data name="Browsers_DeleteTitle" xml:space="preserve">
+    <value>5uppr1m3r c3 n4v1g4t3ur 0u pr0f1l</value>
+  </data>
+  <data name="Terminals_DeleteTitle" xml:space="preserve">
+    <value>5uppr1m3r c3 t3rm1n4l</value>
+  </data>
+  <data name="CtxMenu_NonAdmin" xml:space="preserve">
+    <value>M0d3 54n5 dr01t5 4dm1n15tr4t3ur</value>
+  </data>
+  <data name="CtxMenu_CopyName" xml:space="preserve">
+    <value>{0} (c0p13)</value>
+  </data>
+  <data name="Settings_Startup_PathHint" xml:space="preserve">
+    <value>Pr0gr4mm3 l4nc3 4u d3m4rr4g3 (ch3m1n 3n 1nf0bull3).</value>
+  </data>
+  <data name="Common_IconPlaceholder" xml:space="preserve">
+    <value>4ucun3 1c0n3 ch01513</value>
+  </data>
+  <data name="Mcp_Intro" xml:space="preserve">
+    <value>L3 53rv3ur MCP p3rm3t 4 un 45515t4nt 14 d3 g3r3r t35 r4cc0urc15, p4g35 3t n4v1g4t3ur5 d4n5 D0ckP4d. 4ct1v3-l3, pu15 c0p13 l35 r3gl4g35 c1-d3550u5 d4n5 t0n 45515t4nt.</value>
+  </data>
+  <data name="Terminals_VisibilityHelp" xml:space="preserve">
+    <value>L4 c0ch3 4ff1ch3 l3 t3rm1n4l d4n5 l35 0pt10n5, m3m3 51 50n pr0gr4mm3 35t 4b53nt.</value>
+  </data>
 </root>

@@ -66,7 +66,7 @@ public partial class QuickAccessWindow
         var barSpace = _widthPlacement == UsagePlacement.Right ? _barReservedWidth : 0;
         TilesBlock.Margin = new Thickness(open ? 16 : _tilesBlockMargin.Left, _tilesBlockMargin.Top,
             (open ? 16 : _tilesBlockMargin.Right) + barSpace, _tilesBlockMargin.Bottom);
-        PaginationBar.Margin = new Thickness(0, 0, barSpace + (open ? 300 : 0), 0);
+
         DiscoveryPanel.Refresh(state, visible, justCompleted);
         var done = state.Count(visible);
         DiscoveryPill.ToolTip = Loc.F("Discovery_Progress", done, visible.Count);
@@ -83,11 +83,13 @@ public partial class QuickAccessWindow
     private static Geometry RingGeometry(double progress)
     {
         if (progress <= 0) return Geometry.Empty;
-        if (progress >= 1) return new EllipseGeometry(new Point(18, 18), 14, 14);
+        // Même cercle que l'Ellipse : case de 28, marge de 4, trait de 3.
+        const double center = 14, radius = 8.5;
+        if (progress >= 1) return new EllipseGeometry(new Point(center, center), radius, radius);
         var angle = progress * 2 * Math.PI;
-        var end = new Point(18 + 14 * Math.Sin(angle), 18 - 14 * Math.Cos(angle));
-        var figure = new PathFigure { StartPoint = new Point(18, 4) };
-        figure.Segments.Add(new ArcSegment(end, new Size(14, 14), 0, progress > .5, SweepDirection.Clockwise, true));
+        var end = new Point(center + radius * Math.Sin(angle), center - radius * Math.Cos(angle));
+        var figure = new PathFigure { StartPoint = new Point(center, center - radius) };
+        figure.Segments.Add(new ArcSegment(end, new Size(radius, radius), 0, progress > .5, SweepDirection.Clockwise, true));
         return new PathGeometry([figure]);
     }
     private void OpenDiscovery_Click(object sender, RoutedEventArgs e) => DiscoveryService.SetDisplay(false);

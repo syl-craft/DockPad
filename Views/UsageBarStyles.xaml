@@ -260,12 +260,14 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Grid.Row="0" Style="{StaticResource BarNumber}" Text="{Binding NumberText}" FontSize="9"
-                                   Margin="0,0,0,3" views:ThemedBrush.Key="{Binding NumberBrushKey}"/>
+                        <Viewbox Grid.Row="0" Height="12" Margin="0,0,0,3" Stretch="Uniform" StretchDirection="DownOnly">
+                            <TextBlock Style="{StaticResource BarNumber}" Text="{Binding Text}" FontSize="10" TextTrimming="None"
+                                       views:ThemedBrush.Key="{Binding NumberBrushKey}"/>
+                        </Viewbox>
                         <views:FractionBar Grid.Row="1" Width="10" IsVertical="True" Radius="5"
                                            Track="{DynamicResource Brush.SeparatorStrong}" Fraction="{Binding Fraction}"
                                            Fill="{Binding Color, Converter={StaticResource BarBrush}}"/>
-                        <TextBlock Grid.Row="2" Style="{StaticResource BarSubtle}" Text="{Binding Label}" FontSize="7"
+                        <TextBlock Grid.Row="2" Style="{StaticResource BarSubtle}" Text="{Binding Label}" FontSize="10" FontFamily="Consolas"
                                    Margin="0,3"/>
                         <views:ProviderIcon Grid.Row="3" Style="{StaticResource BarLogoIcon}" Margin="0,0,0,1"
                                             ProviderId="{Binding ProviderId}" Glyph="{Binding Glyph}"
@@ -374,7 +376,7 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" Margin="0,0,2,0">
-                        <TextBlock Style="{StaticResource BarSubtle}" Text="{loc:T StreamDock_Cpu}" FontSize="9"/>
+                        <TextBlock Style="{StaticResource BarSubtle}" Text="{loc:T StreamDock_Cpu}" FontSize="10"/>
                         <TextBlock Style="{StaticResource BarText}" Text="{Binding Load.CpuText}" FontSize="13"
                                    FontWeight="Bold"/>
                         <views:LoadCurve Height="22" Margin="0,2,0,0" Style="{StaticResource VisibleWithCurve}"
@@ -382,7 +384,7 @@
                                          Stroke="{Binding Load.CpuColor, Converter={StaticResource BarBrush}}"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="2,0,0,0">
-                        <TextBlock Style="{StaticResource BarSubtle}" Text="{loc:T StreamDock_Memory}" FontSize="9"/>
+                        <TextBlock Style="{StaticResource BarSubtle}" Text="{loc:T StreamDock_Memory}" FontSize="10"/>
                         <TextBlock Style="{StaticResource BarText}" Text="{Binding Load.MemoryText}" FontSize="13"
                                    FontWeight="Bold"/>
                         <views:LoadCurve Height="22" Margin="0,2,0,0" Style="{StaticResource VisibleWithCurve}"
@@ -403,7 +405,7 @@
                     <Ellipse Stroke="{DynamicResource Brush.SeparatorStrong}" StrokeThickness="4"/>
                     <views:RingArc Width="32" Height="32" StrokeThickness="4" Fraction="{Binding Fraction}"
                                    Stroke="{Binding Color, Converter={StaticResource BarBrush}}"/>
-                    <TextBlock Style="{StaticResource BarNumber}" Text="{Binding NumberText}" FontSize="10"
+                    <TextBlock Style="{StaticResource BarNumber}" Text="{Binding Text}" FontSize="10"
                                VerticalAlignment="Center" views:ThemedBrush.Key="{Binding NumberBrushKey}"/>
                 </Grid>
                 <views:ProviderIcon Style="{StaticResource BarLogoIcon}" Margin="0,3,0,0"
@@ -421,10 +423,10 @@
                     <Ellipse Stroke="{DynamicResource Brush.SeparatorStrong}" StrokeThickness="4"/>
                     <views:RingArc Width="34" Height="34" StrokeThickness="4" Fraction="{Binding Fraction}"
                                    Stroke="{Binding Color, Converter={StaticResource BarBrush}}"/>
-                    <TextBlock Style="{StaticResource BarNumber}" Text="{Binding NumberText}" FontSize="10"
+                    <TextBlock Style="{StaticResource BarNumber}" Text="{Binding Text}" FontSize="10"
                                VerticalAlignment="Center"/>
                 </Grid>
-                <TextBlock Style="{StaticResource BarSubtle}" Text="{Binding Label}" FontSize="8"/>
+                <TextBlock Style="{StaticResource BarSubtle}" Text="{Binding Label}" FontSize="10"/>
             </StackPanel>
         </views:UsageGaugeButton>
     </DataTemplate>
@@ -494,13 +496,13 @@
                                            Stroke="{Binding MemoryColor, Converter={StaticResource BarBrush}}"/>
                         </Grid>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Style="{StaticResource BarText}" Text="{Binding CpuText}" FontSize="9"
+                            <TextBlock Style="{StaticResource BarText}" Text="{Binding CpuText}" FontSize="10"
                                        FontWeight="Bold" TextTrimming="None"/>
-                            <TextBlock Style="{StaticResource BarText}" Text="{Binding MemoryText}" FontSize="9"
+                            <TextBlock Style="{StaticResource BarText}" Text="{Binding MemoryText}" FontSize="10"
                                        FontWeight="Bold" TextTrimming="None"/>
                         </StackPanel>
                     </Grid>
-                    <TextBlock Style="{StaticResource BarSubtle}" Text="{Binding Legend}" FontSize="9" Margin="0,2,0,0"/>
+                    <TextBlock Style="{StaticResource BarSubtle}" Text="{Binding Legend}" FontSize="10" Margin="0,2,0,0"/>
                     </StackPanel>
                 </views:UsageGaugeButton>
             </Grid>

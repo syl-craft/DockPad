@@ -47,6 +47,7 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
+                        <TextBlock Text="{loc:T Mcp_Intro}" TextWrapping="Wrap" Margin="0,0,0,16" Foreground="{DynamicResource Brush.TextLabel}"/>
                         <CheckBox x:Name="ChkEnabled" Content="{loc:T Mcp_Enable}"
                                   FontSize="13" Checked="Option_Changed" Unchecked="Option_Changed"/>
                         <TextBlock Text="{loc:T Mcp_Enable_Hint}"

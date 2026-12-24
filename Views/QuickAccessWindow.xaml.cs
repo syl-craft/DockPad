@@ -313,7 +313,20 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         var addedRight = placement == UsagePlacement.Right ? _barReservedWidth : 0;
         TilesBlock.Margin = new Thickness(_discoveryReserved ? 16 : _tilesBlockMargin.Left, _tilesBlockMargin.Top,
             (_discoveryReserved ? 16 : _tilesBlockMargin.Right) + addedRight, _tilesBlockMargin.Bottom);
-        PaginationBar.Margin = new Thickness(0, 0, addedRight + (_discoveryReserved ? 300 : 0), 0);
+    }
+
+    private void SyncFooterPagination()
+    {
+        if (ShortcutsGrid.ActualWidth <= 0 || FooterLayout.ActualWidth <= 0) return;
+        // Centre sous les tuiles tant que la place le permet ; les badges bornent la zone de défilement.
+        var available = FooterLayout.ColumnDefinitions[1].ActualWidth;
+        var width = Math.Min(PaginationBar.DesiredSize.Width, Math.Min(PaginationHost.MaxWidth, Math.Max(0, available - 16)));
+        var center = ShortcutsGrid.TranslatePoint(new Point(ShortcutsGrid.ActualWidth / 2, 0), FooterLayout).X
+            - FooterLayout.ColumnDefinitions[0].ActualWidth;
+        var left = Math.Clamp(center - width / 2, 8, Math.Max(8, available - width - 8));
+        var margin = new Thickness(left, 0, 0, 0);
+        if (PaginationHost.Width != width) PaginationHost.Width = width;
+        if (PaginationHost.Margin != margin) PaginationHost.Margin = margin;
     }
 
     /// <summary>
@@ -326,6 +339,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     /// </remarks>
     private void SyncUsageBarGeometry()
     {
+        SyncFooterPagination();
         if (ShortcutsGrid.ActualWidth <= 0 || TileAt(0) is not { } tile || tile.ActualHeight <= 0) return;
 
         var gap = tile.Margin.Left + tile.Margin.Right;
@@ -555,7 +569,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
     public void Quit()
     {
-        if (!AppDialog.Confirm(Loc.T("Quick_ConfirmQuit"), owner: this)) return;
+        if (!AppDialog.Confirm(Loc.T("Quick_ConfirmQuit"), Loc.T("Quick_Menu_Quit"), this)) return;
 
         App.Exit();
     }
@@ -1039,7 +1053,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             ? Loc.F("Quick_Page_ConfirmDelete", pageIndex + 1, entryCount)
             : Loc.F("Quick_Page_ConfirmDeleteEmpty", pageIndex + 1);
 
-        if (!AppDialog.Confirm(msg, Loc.T("Quick_Page_Delete"), this))
+        if (!AppDialog.Confirm(msg, Loc.T("Quick_Page_Delete"), this, destructive: true))
             return;
 
         var r = PageActionService.Delete(pageIndex, Files);
@@ -1303,7 +1317,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
     private void DeleteTile(ShortcutEntry entry)
     {
-        if (!AppDialog.Confirm(Loc.F("Quick_Tile_ConfirmDelete", entry.Name), owner: this)) return;
+        if (!AppDialog.Confirm(Loc.F("Quick_Tile_ConfirmDelete", entry.Name), Loc.T("Quick_Tile_Delete"), this, destructive: true)) return;
 
         var result = ShortcutActionService.Delete(entry.Page, entry.Row, entry.Col, Files, entry.Slot);
         PopulateGrid();

@@ -299,7 +299,7 @@ public partial class BrowserConfigDialog : Window
         var subject = children.Count > 0
             ? Loc.F("Browsers_SubjectWithProfiles", b.Name, children.Count)
             : Loc.F("Browsers_SubjectAlone", b.Name);
-        if (!AppDialog.Confirm(Loc.F("Browsers_ConfirmDelete", subject), owner: this))
+        if (!AppDialog.Confirm(Loc.F("Browsers_ConfirmDelete", subject), Loc.T("Browsers_DeleteTitle"), this, destructive: true))
             return;
 
         var ids = children.Select(c => c.Id).Append(b.Id).ToHashSet();

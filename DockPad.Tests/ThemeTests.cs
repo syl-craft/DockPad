@@ -152,6 +152,42 @@ public class ThemeTests
         }
     }
 
+    [Theory]
+    [InlineData("Light.xaml")]
+    [InlineData("Dark.xaml")]
+    public void TextesDesSurfacesEtBoutons_GardentUnContrasteLisible(string file)
+    {
+        static double RelativeLuminance(string hex)
+        {
+            double Channel(int offset)
+            {
+                var c = Convert.ToInt32(hex.Substring(offset, 2), 16) / 255d;
+                return c <= .04045 ? c / 12.92 : Math.Pow((c + .055) / 1.055, 2.4);
+            }
+            return .2126 * Channel(1) + .7152 * Channel(3) + .0722 * Channel(5);
+        }
+        void Check(string text, string background)
+        {
+            var a = RelativeLuminance(ColorOf(file, text));
+            var b = RelativeLuminance(ColorOf(file, background));
+            var ratio = (Math.Max(a, b) + .05) / (Math.Min(a, b) + .05);
+            Assert.True(ratio >= 4.5, $"{file}: {text} sur {background} = {ratio:F2}:1");
+        }
+        foreach (var background in new[] { "Brush.Surface", "Brush.SurfaceCard", "Brush.SurfaceMuted" })
+            foreach (var text in new[] { "Brush.Text", "Brush.TextSubtle", "Brush.TextMuted", "Brush.TextHint",
+                "Brush.TextDetail", "Brush.TextFaint", "Brush.TextMetricLabel", "Brush.TextDisabled" })
+                Check(text, background);
+        foreach (var background in new[] { "Brush.Accent", "Brush.AccentHover", "Brush.AccentPressed" })
+            foreach (var text in new[] { "Brush.OnAccent", "Brush.OnAccentMuted" })
+                Check(text, background);
+        foreach (var background in new[] { "Brush.DangerStrong", "Brush.DangerHover", "Brush.DangerPressed", "Brush.WarningStrong" })
+            Check("Brush.OnAccent", background);
+        foreach (var text in new[] { "Brush.WarnText", "Brush.WarnTextAlt", "Brush.WarnTextStrong" })
+            Check(text, "Brush.WarnSurface");
+        Check("Brush.AccentText", "Brush.AccentSoft");
+        Check("Brush.Demo", "Brush.DemoSurface");
+    }
+
     // ---------------------------------------------------------------- lecture des fichiers
 
     private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2006/xaml";

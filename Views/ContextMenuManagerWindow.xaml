@@ -25,7 +25,7 @@
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
         </Style>
-        <Style TargetType="ListViewItem">
+        <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
             <Setter Property="Padding" Value="0,4"/>
             <Style.Triggers>
                 <Trigger Property="IsSelected" Value="True">
@@ -61,14 +61,7 @@
         <!-- Toolbar -->
         <Border Grid.Row="1" Background="{DynamicResource Brush.SurfaceCard}" Padding="16,10"
                 BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+            <WrapPanel>
 
                 <Button Grid.Column="0" x:Name="BtnAdd"
                         Style="{StaticResource PrimaryButton}"
@@ -81,7 +74,7 @@
                         x:Name="BtnDelete" IsEnabled="False" Click="Delete_Click"/>
 
                 <!-- Filtre cible -->
-                <StackPanel Grid.Column="5" Margin="10,0" Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Grid.Column="5" Margin="10,4" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="{loc:T CtxMenu_Filter}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource Brush.TextLabel}"/>
                     <ComboBox x:Name="CmbFilter" Width="180" SelectionChanged="CmbFilter_SelectionChanged">
                         <ComboBoxItem Content="{loc:T CtxMenu_Filter_All}" IsSelected="True" Tag="All"/>
@@ -94,8 +87,8 @@
                 <!-- Élever (non-admin uniquement) -->
                 <Button Grid.Column="5" x:Name="BtnElevate"
                         Style="{StaticResource SecondaryButton}"
-                        Visibility="Collapsed" Click="Elevate_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Shield" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Elevate}"/></StackPanel></Button>
-            </Grid>
+                        Margin="8,4,0,4" Visibility="Collapsed" Click="Elevate_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Shield" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Elevate}"/></StackPanel></Button>
+            </WrapPanel>
         </Border>
 
         <!-- Bandeau non-admin -->
@@ -103,7 +96,7 @@
                 Background="{DynamicResource Brush.WarnSurface}" BorderBrush="{DynamicResource Brush.WarnAccent}" BorderThickness="0,0,0,1"
                 Padding="16,8" Visibility="Collapsed">
             <StackPanel Orientation="Horizontal">
-                <fa:FaIcon Kind="Lock" FontSize="13" VerticalAlignment="Center"/>
+                <fa:FaIcon Kind="Lock" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource Brush.WarnTextAlt}"/>
                 <TextBlock VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Brush.WarnTextAlt}"
                            Text="{loc:T CtxMenu_AdminBanner}"/>
             </StackPanel>
@@ -114,7 +107,7 @@
                 BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6"
                 SnapsToDevicePixels="True" UseLayoutRounding="True">
             <Grid>
-                <ListView x:Name="LvEntries"
+                <ListView x:Name="LvEntries" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SizeChanged="Entries_SizeChanged"
                           SelectionChanged="LvEntries_SelectionChanged"
                           MouseDoubleClick="LvEntries_MouseDoubleClick">
                     <ListView.ContextMenu>
@@ -122,27 +115,15 @@
                             <MenuItem Header="{loc:T Common_Edit}" Click="Edit_Click"/>
                             <MenuItem Header="{loc:T Common_Duplicate}" Click="Duplicate_Click"/>
                             <Separator/>
-                            <MenuItem Header="{loc:T Common_Delete}" Click="Delete_Click" Foreground="{DynamicResource Brush.DangerStrong}"/>
+                            <MenuItem Header="{loc:T Common_Delete}" Click="Delete_Click" Foreground="{DynamicResource Brush.Danger}"/>
                         </ContextMenu>
                     </ListView.ContextMenu>
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="{loc:T CtxMenu_Col_Icon}" Width="54">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Image Source="{Binding IconBitmap}" Width="24" Height="24"
-                                               HorizontalAlignment="Center" Stretch="Uniform"/>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn Header="{loc:T CtxMenu_Col_DisplayName}"
-                                            DisplayMemberBinding="{Binding DisplayName}"/>
-                            <GridViewColumn Header="{loc:T CtxMenu_Col_RegistryKey}"
-                                            DisplayMemberBinding="{Binding RegistryKey}"/>
-                            <GridViewColumn Header="{loc:T CtxMenu_Col_AppliesTo}"
-                                            DisplayMemberBinding="{Binding TargetLabel}"/>
-                            <GridViewColumn Header="{loc:T CtxMenu_Col_Command}"
-                                            DisplayMemberBinding="{Binding Command}"/>
+                            <GridViewColumn Header="{loc:T CtxMenu_Col_DisplayName}"><GridViewColumn.CellTemplate><DataTemplate><DockPanel><Image Source="{Binding IconBitmap}" Width="24" Height="24" Margin="0,0,10,0"/><TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayName}" VerticalAlignment="Center"/></DockPanel></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                            <GridViewColumn Header="{loc:T CtxMenu_Col_RegistryKey}"><GridViewColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding RegistryKey}" TextTrimming="CharacterEllipsis" ToolTip="{Binding RegistryKey}" VerticalAlignment="Center"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                            <GridViewColumn Header="{loc:T CtxMenu_Col_AppliesTo}"><GridViewColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding TargetLabel}" TextTrimming="CharacterEllipsis" ToolTip="{Binding TargetLabel}" VerticalAlignment="Center"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                            <GridViewColumn Header="{loc:T CtxMenu_Col_Command}"><GridViewColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding Command}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Command}" VerticalAlignment="Center"/></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
                         </GridView>
                     </ListView.View>
                 </ListView>

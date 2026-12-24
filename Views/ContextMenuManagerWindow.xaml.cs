@@ -33,7 +33,7 @@ public partial class ContextMenuManagerWindow : Window
         BtnAdd.IsEnabled      = false;
         BtnElevate.Visibility = Visibility.Visible;
         AdminBanner.Visibility = Visibility.Visible;
-        Title += " [Non admin]";
+        Title += " — " + Loc.T("CtxMenu_NonAdmin");
     }
 
     private void Elevate_Click(object sender, RoutedEventArgs e)
@@ -99,12 +99,14 @@ public partial class ContextMenuManagerWindow : Window
     private void AutoResizeColumns()
     {
         if (LvEntries.View is not GridView gridView) return;
-        foreach (var column in gridView.Columns)
-        {
-            column.Width = column.ActualWidth;
-            column.Width = double.NaN;
-        }
+        // La largeur utile inclut la réserve de la barre verticale, jamais la largeur du texte.
+        var width = Math.Max(0, LvEntries.ActualWidth - SystemParameters.VerticalScrollBarWidth - 12);
+        var ratios = new[] { .30, .20, .15, .35 };
+        for (var index = 0; index < gridView.Columns.Count; index++)
+            gridView.Columns[index].Width = width * ratios[index];
     }
+
+    private void Entries_SizeChanged(object sender, SizeChangedEventArgs e) => AutoResizeColumns();
 
     private void Add_Click(object sender, RoutedEventArgs e)
     {
@@ -117,7 +119,7 @@ public partial class ContextMenuManagerWindow : Window
         {
             if (!AppDialog.Confirm(
                     Loc.F("CtxMenu_AlreadyExists", entry.RegistryKey),
-                    Loc.T("CtxMenu_Title_Conflict"), this)) return;
+                    Loc.T("CtxMenu_Title_Conflict"), this, destructive: true)) return;
         }
 
         try
@@ -171,7 +173,7 @@ public partial class ContextMenuManagerWindow : Window
 
         var copy = new ContextMenuEntry
         {
-            DisplayName = vm.DisplayName + " (copie)",
+            DisplayName = Loc.F("CtxMenu_CopyName", vm.DisplayName),
             RegistryKey = vm.RegistryKey + "_copy",
             Command     = vm.Command,
             IconPath    = vm.IconPath,
@@ -187,7 +189,7 @@ public partial class ContextMenuManagerWindow : Window
         {
             if (!AppDialog.Confirm(
                     Loc.F("CtxMenu_AlreadyExists", entry.RegistryKey),
-                    Loc.T("CtxMenu_Title_Conflict"), this)) return;
+                    Loc.T("CtxMenu_Title_Conflict"), this, destructive: true)) return;
         }
 
         try
@@ -209,7 +211,7 @@ public partial class ContextMenuManagerWindow : Window
 
         if (!AppDialog.Confirm(
                 Loc.F("CtxMenu_ConfirmDelete", vm.DisplayName, vm.TargetLabel),
-                Loc.T("CtxMenu_Title_ConfirmDelete"), this)) return;
+                Loc.T("CtxMenu_Title_ConfirmDelete"), this, destructive: true)) return;
 
         try
         {

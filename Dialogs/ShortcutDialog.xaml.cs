@@ -397,6 +397,7 @@ public partial class ShortcutDialog : Window
         // Une seule porte pour charger une icone : le verrou de fichier, le gel et le respect de
         // l'index se corrigent a un seul endroit.
         ImgIconPreview.Source = IconStoreService.LoadImage(TxtIconPath.Text);
+        EmptyIconPreview.Visibility = ImgIconPreview.Source == null ? Visibility.Visible : Visibility.Collapsed;
     }
 
     // ── Enregistrement ───────────────────────────────────────────────────────

@@ -98,7 +98,7 @@ public partial class SettingsDialog : Window
         // elle peut avoir changé hors de DockPad.
         ChkInjectMenu.IsChecked = Secrets.SecretMenu.IsInstalled();
         _ = RefreshLastSyncAsync();
-        TxtAutoStartPath.Text = Services.UpdateHost.AppInstallation.Executable;
+        TxtAutoStartPath.ToolTip = Services.UpdateHost.AppInstallation.Executable;
 
         TxtVersion.Text = Services.AppInfo.VersionText;
 
