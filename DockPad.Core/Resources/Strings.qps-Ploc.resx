@@ -1762,7 +1762,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>m45qu3</value>
   </data>
   <data name="Terminals_Badge_Missing" xml:space="preserve">
-    <value>1ntr0uv4bl3</value>
+    <value>pr0gr4mm3 4b53nt</value>
   </data>
   <data name="Terminals_Name" xml:space="preserve">
     <value>N0m</value>
@@ -2523,5 +2523,8 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
   </data>
   <data name="Mcp_Intro" xml:space="preserve">
     <value>L3 53rv3ur MCP p3rm3t 4 un 45515t4nt 14 d3 g3r3r t35 r4cc0urc15, p4g35 3t n4v1g4t3ur5 d4n5 D0ckP4d. 4ct1v3-l3, pu15 c0p13 l35 r3gl4g35 c1-d3550u5 d4n5 t0n 45515t4nt.</value>
+  </data>
+  <data name="Terminals_VisibilityHelp" xml:space="preserve">
+    <value>L4 c0ch3 4ff1ch3 l3 t3rm1n4l d4n5 l35 0pt10n5, m3m3 51 50n pr0gr4mm3 35t 4b53nt.</value>
   </data>
 </root>

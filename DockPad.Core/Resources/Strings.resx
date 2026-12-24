@@ -1762,7 +1762,7 @@ This cannot be undone.</value>
     <value>hidden</value>
   </data>
   <data name="Terminals_Badge_Missing" xml:space="preserve">
-    <value>not found</value>
+    <value>program missing</value>
   </data>
   <data name="Terminals_Name" xml:space="preserve">
     <value>Name</value>
@@ -2523,5 +2523,8 @@ This cannot be undone.</value>
   </data>
   <data name="Mcp_Intro" xml:space="preserve">
     <value>The MCP server lets an AI assistant manage your DockPad shortcuts, pages and browsers. Enable it, then copy the settings below into your assistant.</value>
+  </data>
+  <data name="Terminals_VisibilityHelp" xml:space="preserve">
+    <value>The checkbox shows the terminal in Options, even when its program is missing.</value>
   </data>
 </root>
