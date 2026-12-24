@@ -1,6 +1,7 @@
 <Window x:Class="DockPad.BrowserPickerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="clr-namespace:DockPad.Controls;assembly=DockPad.Core"
         xmlns:loc="clr-namespace:DockPad.Services.Localization;assembly=DockPad.Core"
         Title="{loc:T Picker_Title}"
         Width="440" SizeToContent="Height"
@@ -18,13 +19,15 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="FontSize" Value="18"/>
-            <!-- Segoe UI ne contient ni ☆ ni ★ : sans cette pile ils tombent en tofu. -->
-            <Setter Property="FontFamily" Value="Segoe UI Symbol, Segoe UI Emoji, Segoe UI"/>
             <!-- TextSubtle et non TextFaint : à #999 sur fond de carte l'étoile creuse ne se lit
                  plus comme un contrôle mais comme une décoration, et personne ne clique dessus.
                  Vérifié à la capture. -->
             <Setter Property="Foreground" Value="{DynamicResource Brush.TextSubtle}"/>
-            <Setter Property="Content" Value="☆"/>
+            <Setter Property="ContentTemplate"><Setter.Value><DataTemplate>
+                <fa:FaIcon Kind="Star" FontSize="16"><fa:FaIcon.Style><Style TargetType="fa:FaIcon">
+                    <Setter Property="Regular" Value="True"/><Style.Triggers><DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True"><Setter Property="Regular" Value="False"/></DataTrigger></Style.Triggers>
+                </Style></fa:FaIcon.Style></fa:FaIcon>
+            </DataTemplate></Setter.Value></Setter>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
@@ -43,7 +46,7 @@
             </Setter>
             <Style.Triggers>
                 <Trigger Property="IsChecked" Value="True">
-                    <Setter Property="Content" Value="★"/>
+
                     <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}"/>
                 </Trigger>
             </Style.Triggers>
@@ -83,10 +86,10 @@
                                  ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                     </StackPanel>
 
-                    <Button x:Name="BtnCopy" Grid.Column="1" Content="{loc:T Picker_Copy}"
+                    <Button x:Name="BtnCopy" Grid.Column="1"
                             Style="{StaticResource SecondaryButton}"
                             VerticalAlignment="Top" Margin="10,0,0,0" Padding="8,4"
-                            FontSize="12" Click="BtnCopy_Click"/>
+                            FontSize="12" Click="BtnCopy_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Copy" Margin="0,0,6,0"/><TextBlock Text="{loc:T Picker_Copy}"/></StackPanel></Button>
                 </Grid>
             </Border>
 

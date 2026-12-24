@@ -1,6 +1,7 @@
 <Window x:Class="DockPad.ContextMenuManagerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="clr-namespace:DockPad.Controls;assembly=DockPad.Core"
         xmlns:loc="clr-namespace:DockPad.Services.Localization;assembly=DockPad.Core"
         Title="{loc:T CtxMenu_Title}"
         Icon="pack://application:,,,/app.ico"
@@ -69,9 +70,9 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="0" x:Name="BtnAdd" Content="{loc:T Common_Add}"
+                <Button Grid.Column="0" x:Name="BtnAdd"
                         Style="{StaticResource PrimaryButton}"
-                        Margin="0,0,8,0" Click="Add_Click"/>
+                        Margin="0,0,8,0" Click="Add_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Plus" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Add}"/></StackPanel></Button>
                 <Button Grid.Column="1" Content="{loc:T Common_Edit}" Style="{StaticResource SecondaryButton}"
                         x:Name="BtnEdit" Margin="0,0,8,0" IsEnabled="False" Click="Edit_Click"/>
                 <Button Grid.Column="2" Content="{loc:T Common_Duplicate}" Style="{StaticResource SecondaryButton}"
@@ -91,9 +92,9 @@
                 </StackPanel>
 
                 <!-- Élever (non-admin uniquement) -->
-                <Button Grid.Column="5" x:Name="BtnElevate" Content="{loc:T Common_Elevate}"
+                <Button Grid.Column="5" x:Name="BtnElevate"
                         Style="{StaticResource SecondaryButton}"
-                        Visibility="Collapsed" Click="Elevate_Click"/>
+                        Visibility="Collapsed" Click="Elevate_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Shield" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Elevate}"/></StackPanel></Button>
             </Grid>
         </Border>
 
@@ -102,7 +103,7 @@
                 Background="{DynamicResource Brush.WarnSurface}" BorderBrush="{DynamicResource Brush.WarnAccent}" BorderThickness="0,0,0,1"
                 Padding="16,8" Visibility="Collapsed">
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="🔒 " FontSize="13" VerticalAlignment="Center"/>
+                <fa:FaIcon Kind="Lock" FontSize="13" VerticalAlignment="Center"/>
                 <TextBlock VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Brush.WarnTextAlt}"
                            Text="{loc:T CtxMenu_AdminBanner}"/>
             </StackPanel>

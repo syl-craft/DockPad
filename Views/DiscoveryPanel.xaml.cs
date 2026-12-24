@@ -30,7 +30,8 @@ public partial class DiscoveryPanel : UserControl
             if (done)
             {
                 check.SetResourceReference(BackgroundProperty, "Brush.CreationWeb");
-                check.Child = new TextBlock { Text = "✓", FontSize = 12, Foreground = System.Windows.Media.Brushes.White, HorizontalAlignment = HorizontalAlignment.Center };
+                check.Child = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Check, FontSize = 12 };
+                ((FrameworkElement)check.Child).SetResourceReference(TextBlock.ForegroundProperty, "Brush.OnAccent");
             }
             if (id == current)
             {

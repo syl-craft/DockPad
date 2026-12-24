@@ -55,9 +55,13 @@ public partial class QuickAccessWindow
         DiscoveryPill.Visibility = state.Collapsed && !state.Dismissed ? Visibility.Visible : Visibility.Collapsed;
         if (open != _discoveryReserved)
         {
-            Width += open ? DiscoveryWidthAdded : -DiscoveryWidthAdded;
-            MinWidth += open ? DiscoveryWidthAdded : -DiscoveryWidthAdded;
             _discoveryReserved = open;
+            var delta = open ? DiscoveryWidthAdded : -DiscoveryWidthAdded;
+            var width = Width + delta;
+            // Le HWND applique immédiatement MinWidth. Baisser Width d'abord la
+            // faisait remonter à l'ancien minimum ; monter MinWidth peut aussi modifier Width.
+            MinWidth += delta;
+            Width = width;
         }
         var barSpace = _widthPlacement == UsagePlacement.Right ? _barReservedWidth : 0;
         TilesBlock.Margin = new Thickness(open ? 16 : _tilesBlockMargin.Left, _tilesBlockMargin.Top,

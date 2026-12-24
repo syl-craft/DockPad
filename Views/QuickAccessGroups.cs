@@ -182,10 +182,10 @@ public partial class QuickAccessWindow
         moveGroup.Click += (_, _) => BeginMove(rootAddress, wholeGroup: true);
         groupMenu.Items.Add(moveGroup);
         groupMenu.Items.Add(BuildMoveToPageMenu(root));
-        var transfer = new MenuItem { Header = Loc.T(_mode.IsFavorites ? "Quick_Tile_MoveToShortcuts" : "Quick_Tile_MoveToFavorites") };
+        var transfer = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = _mode.IsFavorites ? DockPad.Controls.FaKind.Grid : DockPad.Controls.FaKind.Star }, Header = Loc.T(_mode.IsFavorites ? "Quick_Tile_MoveToShortcuts" : "Quick_Tile_MoveToFavorites") };
         transfer.Click += (_, _) => TransferTile(root);
         groupMenu.Items.Add(transfer);
-        var duplicate = new MenuItem { Header = Loc.T("Quick_Tile_Duplicate") };
+        var duplicate = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Copy }, Header = Loc.T("Quick_Tile_Duplicate") };
         duplicate.Click += (_, _) => DuplicateTile(root);
         groupMenu.Items.Add(duplicate);
         var delete = new MenuItem { Header = Loc.T("Group_Delete") };

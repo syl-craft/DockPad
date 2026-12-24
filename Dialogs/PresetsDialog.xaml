@@ -1,6 +1,7 @@
 <Window x:Class="DockPad.PresetsDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="clr-namespace:DockPad.Controls;assembly=DockPad.Core"
         xmlns:loc="clr-namespace:DockPad.Services.Localization;assembly=DockPad.Core"
         Title="{loc:T Presets_Title}"
         Width="1000" SizeToContent="Height"
@@ -81,19 +82,19 @@
             <Grid>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                     <TextBlock x:Name="TxtVersion" Style="{StaticResource FooterVersion}" Margin="0,0,14,0"/>
-                    <Button Content="{loc:T Presets_ContextMenu}" Style="{StaticResource SecondaryButton}"
-                            Margin="0,0,8,0" Click="OpenContextMenuManager_Click"/>
-                    <Button Content="{loc:T Common_Refresh}" Style="{StaticResource SecondaryButton}"
-                            Click="Refresh_Click"/>
+                    <Button  Style="{StaticResource SecondaryButton}"
+                            Margin="0,0,8,0" Click="OpenContextMenuManager_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Bars" Margin="0,0,6,0"/><TextBlock Text="{loc:T Presets_ContextMenu}"/></StackPanel></Button>
+                    <Button  Style="{StaticResource SecondaryButton}"
+                            Click="Refresh_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Refresh" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Refresh}"/></StackPanel></Button>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Content="{loc:T Common_Cancel}" Style="{StaticResource SecondaryButton}"
                             Margin="0,0,12,0" Click="Cancel_Click"/>
                     <Button x:Name="BtnInstall" Content="{loc:T Presets_Install}"
                             Style="{StaticResource PrimaryButton}" Click="Install_Click"/>
-                    <Button x:Name="BtnElevate" Content="{loc:T Common_Elevate}"
+                    <Button x:Name="BtnElevate"
                             Style="{StaticResource PrimaryButton}" Visibility="Collapsed"
-                            Click="Elevate_Click"/>
+                            Click="Elevate_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Shield" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Elevate}"/></StackPanel></Button>
                 </StackPanel>
             </Grid>
         </Border>

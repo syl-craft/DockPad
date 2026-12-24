@@ -1,6 +1,7 @@
 <Application x:Class="DockPad.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="clr-namespace:DockPad.Controls;assembly=DockPad.Core"
              xmlns:local="clr-namespace:DockPad">
     <Application.Resources>
         <ResourceDictionary>
@@ -77,10 +78,7 @@
                                         <ContentPresenter Grid.Column="2" ContentSource="Header"
                                                           VerticalAlignment="Center"
                                                           RecognizesAccessKey="True"/>
-                                        <Path x:Name="Arrow" Grid.Column="3"
-                                              Data="M 0 0 L 4 4 L 0 8 Z" Fill="{DynamicResource Brush.TextSubtle}"
-                                              HorizontalAlignment="Center" VerticalAlignment="Center"
-                                              Visibility="Collapsed"/>
+                                        <fa:FaIcon x:Name="Arrow" Grid.Column="3" Kind="ChevronRight" FontSize="9" Foreground="{DynamicResource Brush.TextSubtle}" Visibility="Collapsed"/>
                                     </Grid>
                                 </Border>
                                 <!-- Popup sous-menu -->

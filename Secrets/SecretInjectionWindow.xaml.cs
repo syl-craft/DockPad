@@ -480,7 +480,7 @@ public partial class SecretInjectionWindow : Window
 
         var eye = new ToggleButton
         {
-            Content = "👁", Width = 30, Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(0),
+            Content = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Eye }, Width = 30, Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(0),
             FontFamily = new FontFamily("Segoe UI Emoji, Segoe UI Symbol, Segoe UI"),
             ToolTip = Loc.T("Inject_Create_Show"),
             BorderThickness = new Thickness(1),

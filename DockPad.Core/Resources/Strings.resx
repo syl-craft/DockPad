@@ -71,7 +71,7 @@ The associated domain rules will be deleted as well.</value>
     <value>Profile “{0}” of {1} — launched with --profile-directory="{0}". The executable path follows the browser's.</value>
   </data>
   <data name="Browsers_Redetect" xml:space="preserve">
-    <value>↻ Detect again</value>
+    <value>Detect again</value>
   </data>
   <data name="Browsers_Redetect_Tip" xml:space="preserve">
     <value>Adds newly installed browsers and their profiles (overwrites nothing)</value>
@@ -108,7 +108,7 @@ The associated domain rules will be deleted as well.</value>
     <value>Search in domain names</value>
   </data>
   <data name="Browsers_State_Default" xml:space="preserve">
-    <value>✔ DockPad is the default browser: clicked URLs show the picker.</value>
+    <value>DockPad is the default browser: clicked URLs show the picker.</value>
   </data>
   <data name="Browsers_State_NotRegistered" xml:space="preserve">
     <value>DockPad is not registered as a browser. Register it, then choose it as the default browser in the Windows settings.</value>
@@ -144,10 +144,10 @@ The associated domain rules will be deleted as well.</value>
     <value>Choose DockPad as the default browser (Default apps)</value>
   </data>
   <data name="Common_Add" xml:space="preserve">
-    <value>+ Add</value>
+    <value>Add</value>
   </data>
   <data name="Common_Apply" xml:space="preserve">
-    <value>✔ Apply</value>
+    <value>Apply</value>
   </data>
   <data name="Common_Browse" xml:space="preserve">
     <value>Browse…</value>
@@ -162,10 +162,10 @@ The associated domain rules will be deleted as well.</value>
     <value>Close</value>
   </data>
   <data name="Common_Copied" xml:space="preserve">
-    <value>Copied ✓</value>
+    <value>Copied</value>
   </data>
   <data name="Common_Copy" xml:space="preserve">
-    <value>⧉ Copy</value>
+    <value>Copy</value>
   </data>
   <data name="Common_Delete" xml:space="preserve">
     <value>Delete</value>
@@ -177,7 +177,7 @@ The associated domain rules will be deleted as well.</value>
     <value>Edit</value>
   </data>
   <data name="Common_Elevate" xml:space="preserve">
-    <value>🛡 Elevate</value>
+    <value>Elevate</value>
   </data>
   <data name="Common_MoveDown" xml:space="preserve">
     <value>Move down</value>
@@ -195,7 +195,7 @@ The associated domain rules will be deleted as well.</value>
     <value>Ready.</value>
   </data>
   <data name="Common_Refresh" xml:space="preserve">
-    <value>↻ Refresh</value>
+    <value>Refresh</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Save</value>
@@ -475,10 +475,10 @@ This cannot be undone.</value>
     <value>Browser not found</value>
   </data>
   <data name="Picker_Copied" xml:space="preserve">
-    <value>Copied ✓</value>
+    <value>Copied</value>
   </data>
   <data name="Picker_Copy" xml:space="preserve">
-    <value>⧉ Copy</value>
+    <value>Copy</value>
   </data>
   <data name="Picker_LaunchError" xml:space="preserve">
     <value>Cannot launch {0}:
@@ -544,7 +544,7 @@ This cannot be undone.</value>
     <value>Update available</value>
   </data>
   <data name="Presets_ContextMenu" xml:space="preserve">
-    <value>☰ Context menu</value>
+    <value>Context menu</value>
   </data>
   <data name="Presets_Errors" xml:space="preserve">
     <value>Errors:
@@ -645,7 +645,7 @@ This cannot be undone.</value>
     <value>Page {0}</value>
   </data>
   <data name="Quick_Page_ChangeIcon" xml:space="preserve">
-    <value>🖼 Change the icon</value>
+    <value>Change the icon</value>
   </data>
   <data name="Quick_Page_ConfirmDelete" xml:space="preserve">
     <value>Delete page {0} and its {1} {1:plural:shortcut|shortcuts}?</value>
@@ -654,22 +654,22 @@ This cannot be undone.</value>
     <value>Delete page {0}?</value>
   </data>
   <data name="Quick_Page_Delete" xml:space="preserve">
-    <value>🗑 Delete the page</value>
+    <value>Delete the page</value>
   </data>
   <data name="Quick_Page_Full" xml:space="preserve">
     <value>The page is full</value>
   </data>
   <data name="Quick_Page_MoveLeft" xml:space="preserve">
-    <value>← Move left</value>
+    <value>Move left</value>
   </data>
   <data name="Quick_Page_MoveRight" xml:space="preserve">
-    <value>→ Move right</value>
+    <value>Move right</value>
   </data>
   <data name="Quick_Page_PickIcon" xml:space="preserve">
     <value>Choose an icon for the page</value>
   </data>
   <data name="Quick_Page_RemoveIcon" xml:space="preserve">
-    <value>🗑 Remove the icon</value>
+    <value>Remove the icon</value>
   </data>
   <data name="Quick_RunError" xml:space="preserve">
     <value>Cannot run:
@@ -691,31 +691,31 @@ This cannot be undone.</value>
     <value>Back to shortcuts</value>
   </data>
   <data name="Quick_Tile_Add" xml:space="preserve">
-    <value>➕ Add</value>
+    <value>Add</value>
   </data>
   <data name="Quick_Tile_ChangeIcon" xml:space="preserve">
-    <value>🖼 Change the icon</value>
+    <value>Change the icon</value>
   </data>
   <data name="Quick_Tile_ConfirmDelete" xml:space="preserve">
     <value>Delete “{0}”?</value>
   </data>
   <data name="Quick_Tile_Delete" xml:space="preserve">
-    <value>🗑 Delete</value>
+    <value>Delete</value>
   </data>
   <data name="Quick_Tile_Duplicate" xml:space="preserve">
-    <value>⧉ Duplicate</value>
+    <value>Duplicate</value>
   </data>
   <data name="Quick_Tile_Edit" xml:space="preserve">
-    <value>✏ Edit</value>
+    <value>Edit</value>
   </data>
   <data name="Quick_Tile_MoveToFavorites" xml:space="preserve">
-    <value>★ Move to favourites</value>
+    <value>Move to favourites</value>
   </data>
   <data name="Quick_Tile_MoveToShortcuts" xml:space="preserve">
-    <value>▦ Move to shortcuts</value>
+    <value>Move to shortcuts</value>
   </data>
   <data name="Quick_Tile_MoveToPage" xml:space="preserve">
-    <value>↗ Move to page</value>
+    <value>Move to page</value>
   </data>
   <data name="Quick_Tile_PickIcon" xml:space="preserve">
     <value>Choose an icon</value>
@@ -958,7 +958,7 @@ This cannot be undone.</value>
     <value>Providers</value>
   </data>
   <data name="UsageCfg_Redetect" xml:space="preserve">
-    <value>↻ Detect again</value>
+    <value>Detect again</value>
   </data>
   <data name="UsageCfg_Redetect_Tip" xml:space="preserve">
     <value>Looks for installed assistants. Never done in the background.</value>
@@ -1747,7 +1747,7 @@ This cannot be undone.</value>
     <value>Terminals offered</value>
   </data>
   <data name="Terminals_Redetect" xml:space="preserve">
-    <value>↻ Detect again</value>
+    <value>Detect again</value>
   </data>
   <data name="Terminals_Redetect_Tip" xml:space="preserve">
     <value>Adds the installed terminals DockPad knows (Windows Terminal, PowerShell, WezTerm) without changing the others</value>
@@ -1771,7 +1771,7 @@ This cannot be undone.</value>
     <value>Name</value>
   </data>
   <data name="Terminals_UseAsDefault" xml:space="preserve">
-    <value>★ Use as default</value>
+    <value>Use as default</value>
   </data>
   <data name="Terminals_ConfirmDelete" xml:space="preserve">
     <value>Remove the terminal « {0} »?</value>
@@ -1984,7 +1984,7 @@ This cannot be undone.</value>
     <value> · {0}</value>
   </data>
   <data name="UsageBar_Reset" xml:space="preserve">
-    <value>↻ {0}</value>
+    <value>{0}</value>
   </data>
   <data name="UsageBar_Legend" xml:space="preserve">
     <value>{0} / {1}</value>
@@ -2231,7 +2231,7 @@ This cannot be undone.</value>
     <value>Checking…</value>
   </data>
   <data name="Update_BlockerClosed" xml:space="preserve">
-    <value>Closed ✓</value>
+    <value>Closed</value>
   </data>
   <data name="Update_BlockerFailed" xml:space="preserve">
     <value>Could not close</value>
@@ -2401,7 +2401,7 @@ This cannot be undone.</value>
   <data name="Creation_Title" xml:space="preserve"><value>New tile</value></data>
   <data name="Creation_Source" xml:space="preserve"><value>Paste a path, URL or command</value></data>
   <data name="Creation_Create" xml:space="preserve"><value>Create tile</value></data>
-  <data name="Creation_OtherType" xml:space="preserve"><value>← Other type</value></data>
+  <data name="Creation_OtherType" xml:space="preserve"><value>Other type</value></data>
   <data name="Creation_ChooseType" xml:space="preserve"><value>Or choose a type</value></data>
   <data name="Creation_TypeLaunch" xml:space="preserve"><value>Launch</value></data>
   <data name="Creation_TypeFolder" xml:space="preserve"><value>Folder</value></data>

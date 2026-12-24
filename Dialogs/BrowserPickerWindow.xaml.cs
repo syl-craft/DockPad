@@ -221,7 +221,7 @@ public partial class BrowserPickerWindow : Window
     {
         try { Clipboard.SetText(_url); } catch (Exception ex) { Services.LogService.Warn(ex, "Copie de l'URL dans le presse-papiers"); return; }
 
-        ButtonFlash.Flash(BtnCopy, Loc.T("Picker_Copied"), TimeSpan.FromSeconds(1.5));
+        ButtonFlash.Flash(BtnCopy, Loc.T("Picker_Copied"), TimeSpan.FromSeconds(1.5), DockPad.Controls.FaKind.Check);
     }
 
     /// <summary>

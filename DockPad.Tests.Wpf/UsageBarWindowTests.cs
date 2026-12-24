@@ -11,12 +11,68 @@ using DockPad.Views;
 namespace DockPad.Tests;
 
 /// <summary>
-/// La barre dans QuickAccessWindow : fenêtre construite sans être affichée, mise en page forcée, config suivie par
+/// La barre dans QuickAccessWindow : démarrage avec un vrai HWND pour la régression de largeur,
+/// contenu arrangé hors écran pour les autres contrôles, config suivie par
 /// l'événement de <see cref="UsageConfigService"/>. Les relevés et le moniteur de charge sont factices, et le profil de
 /// l'utilisateur n'est jamais écrit : la config est enregistrée dans un fichier temporaire.
 /// </summary>
 public class UsageBarWindowTests
 {
+    [Theory]
+    [InlineData(1, UsagePlacement.Right)]
+    [InlineData(1.25, UsagePlacement.Right)]
+    [InlineData(1, UsagePlacement.Bottom)]
+    [InlineData(1.25, UsagePlacement.Bottom)]
+    public Task DemarrageReel_DecouvertePuisPastillePuisMasquage_RendLaLargeur(double scale, UsagePlacement placement) => WpfTestHost.Run(() =>
+    {
+        var old = AppSettingsService.Current.Discovery;
+        AppSettingsService.Update(s => s.Discovery = new DiscoveryProgress());
+        var config = ConfigFor(placement);
+        var window = new QuickAccessWindow(new UsageViewModel(new UsageService([]), () => config), new FakeSystemLoadMonitor());
+        window.ShowInTaskbar = false;
+        window.WindowStartupLocation = WindowStartupLocation.Manual;
+        window.Left = -10000;
+        window.Top = -10000;
+        window.SourceInitialized += (_, _) => VisualTreeHelper.SetRootDpi(window, new DpiScale(scale, scale));
+        try
+        {
+            window.Show();
+            window.UpdateLayout();
+            WpfTestHost.Flush();
+            Assert.Equal(scale, VisualTreeHelper.GetDpi((FrameworkElement)window.Content).DpiScaleX);
+            var closedWidth = placement == UsagePlacement.Right ? 892 : 850;
+            Assert.Equal(closedWidth + 300, window.ActualWidth, 1);
+            DiscoveryService.SetDisplay(true, true);
+            window.UpdateLayout();
+            WpfTestHost.Flush();
+            Assert.Equal(closedWidth, window.ActualWidth, 1);
+            DiscoveryService.SetDisplay(false);
+            window.UpdateLayout();
+            WpfTestHost.Flush();
+            Assert.Equal(closedWidth + 300, window.ActualWidth, 1);
+            DiscoveryService.SetDisplay(true);
+            window.UpdateLayout();
+            WpfTestHost.Flush();
+            Assert.Equal(closedWidth, window.ActualWidth, 1);
+            DiscoveryService.SetDisplay(false);
+            window.UpdateLayout();
+            WpfTestHost.Flush();
+            Assert.Equal(closedWidth + 300, window.ActualWidth, 1);
+            DiscoveryService.SetDisplay(true, true);
+            window.UpdateLayout();
+            WpfTestHost.Flush();
+            Assert.Equal(closedWidth, window.ActualWidth, 1);
+            Assert.Equal(closedWidth, window.MinWidth, 1);
+        }
+        finally
+        {
+            window.Hide();
+            typeof(QuickAccessWindow).GetMethod("UnregisterHotkey", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(window, null);
+            window.DetachFromStatics();
+            AppSettingsService.Update(s => s.Discovery = old);
+        }
+    });
+
     private static readonly DateTime Now = new(2026, 8, 20, 12, 0, 0);
 
     private static IEnumerable<Button> Buttons(DependencyObject root)

@@ -1,6 +1,7 @@
 <Window x:Class="DockPad.BrowserConfigDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="clr-namespace:DockPad.Controls;assembly=DockPad.Core"
         xmlns:loc="clr-namespace:DockPad.Services.Localization;assembly=DockPad.Core"
         Title="{loc:T Browsers_Title}"
         Width="1100" Height="820"
@@ -42,9 +43,9 @@
                         <Grid Grid.Row="0" Margin="0,0,0,8">
                             <TextBlock Text="{loc:T Browsers_PopupList}" FontWeight="SemiBold" FontSize="13"
                                        VerticalAlignment="Center"/>
-                            <Button Content="{loc:T Browsers_Redetect}" Style="{StaticResource SecondaryButton}"
+                            <Button  Style="{StaticResource SecondaryButton}"
                                     HorizontalAlignment="Right" Padding="8,4" Click="Redetect_Click"
-                                    ToolTip="{loc:T Browsers_Redetect_Tip}"/>
+                                    ToolTip="{loc:T Browsers_Redetect_Tip}"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Refresh" Margin="0,0,6,0"/><TextBlock Text="{loc:T Browsers_Redetect}"/></StackPanel></Button>
                         </Grid>
 
                         <!-- Liste + actions -->
@@ -105,10 +106,10 @@
                             </ListBox>
 
                             <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                <Button x:Name="BtnUp"     Content="▲"  Width="34" Height="30" Padding="0" Margin="0,0,0,4" Style="{StaticResource SecondaryButton}" Click="Up_Click"     ToolTip="{loc:T Common_MoveUp}" AutomationProperties.Name="{loc:T Common_MoveUp}"/>
-                                <Button x:Name="BtnDown"   Content="▼"  Width="34" Height="30" Padding="0" Margin="0,0,0,4" Style="{StaticResource SecondaryButton}" Click="Down_Click"   ToolTip="{loc:T Common_MoveDown}" AutomationProperties.Name="{loc:T Common_MoveDown}"/>
-                                <Button x:Name="BtnDelete" Content="🗑" Width="34" Height="30" Padding="0" Margin="0,0,0,12" Style="{StaticResource SecondaryButton}" Click="Delete_Click" ToolTip="{loc:T Common_Delete}" AutomationProperties.Name="{loc:T Common_Delete}"/>
-                                <Button Content="➕" Width="34" Height="30" Padding="0" Style="{StaticResource SecondaryButton}" Click="Add_Click" ToolTip="{loc:T Browsers_Add_Tip}" AutomationProperties.Name="{loc:T Browsers_Add_Tip}"/>
+                                <Button x:Name="BtnUp"     Content="{fa:Fa ArrowUp}"  Width="34" Height="30" Padding="0" Margin="0,0,0,4" Style="{StaticResource SecondaryButton}" Click="Up_Click"     ToolTip="{loc:T Common_MoveUp}" AutomationProperties.Name="{loc:T Common_MoveUp}"/>
+                                <Button x:Name="BtnDown"   Content="{fa:Fa ArrowDown}"  Width="34" Height="30" Padding="0" Margin="0,0,0,4" Style="{StaticResource SecondaryButton}" Click="Down_Click"   ToolTip="{loc:T Common_MoveDown}" AutomationProperties.Name="{loc:T Common_MoveDown}"/>
+                                <Button x:Name="BtnDelete" Content="{fa:Fa Trash}" Width="34" Height="30" Padding="0" Margin="0,0,0,12" Style="{StaticResource SecondaryButton}" Click="Delete_Click" ToolTip="{loc:T Common_Delete}" AutomationProperties.Name="{loc:T Common_Delete}"/>
+                                <Button Content="{fa:Fa Plus}" Width="34" Height="30" Padding="0" Style="{StaticResource SecondaryButton}" Click="Add_Click" ToolTip="{loc:T Browsers_Add_Tip}" AutomationProperties.Name="{loc:T Browsers_Add_Tip}"/>
                             </StackPanel>
                         </Grid>
                     </Grid>
@@ -170,7 +171,7 @@
                                                VerticalAlignment="Center" Margin="0,0,10,8"/>
                                     <TextBox  x:Name="TxtExe" Grid.Row="1" Grid.Column="1" Padding="6,4"
                                               Margin="0,0,8,8" FontFamily="Consolas" FontSize="11"/>
-                                    <Button   x:Name="BtnBrowseExe" Grid.Row="1" Grid.Column="2" Content="…" Width="30"
+                                    <Button   x:Name="BtnBrowseExe" Grid.Row="1" Grid.Column="2" Content="{fa:Fa Ellipsis}" Width="30"
                                       AutomationProperties.Name="{loc:T Browsers_Exe}"
                                               Padding="0" Margin="0,0,0,8"
                                               Style="{StaticResource SecondaryButton}" Click="BrowseExe_Click"/>
@@ -186,8 +187,8 @@
                                                TextWrapping="Wrap" Margin="0,0,0,8"/>
 
                                     <Button   x:Name="BtnApply" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2"
-                                              Content="{loc:T Common_Apply}" HorizontalAlignment="Right"
-                                              Style="{StaticResource PrimaryButton}" Click="Apply_Click"/>
+                                               HorizontalAlignment="Right"
+                                              Style="{StaticResource PrimaryButton}" Click="Apply_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Check" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Apply}"/></StackPanel></Button>
                                 </Grid>
                             </Border>
                         </StackPanel>
@@ -245,7 +246,7 @@
                                               SelectedValue="{Binding Rule.BrowserId, Mode=OneTime}"
                                               SelectionChanged="RuleBrowser_Changed"
                                               ToolTip="{loc:T Browsers_Rules_Browser_Tip}"/>
-                                    <Button Grid.Column="2" Content="🗑" Width="30"
+                                    <Button Grid.Column="2" Content="{fa:Fa Trash}" Width="30"
                                         AutomationProperties.Name="{loc:T Browsers_Rules_Delete_Tip}"
                                             Style="{StaticResource SecondaryButton}" Padding="4"
                                             Click="DeleteRule_Click" ToolTip="{loc:T Browsers_Rules_Delete_Tip}"/>

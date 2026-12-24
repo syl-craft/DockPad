@@ -77,6 +77,6 @@ public partial class McpConfigDialog : Window
     private static void CopyWithFeedback(string text, System.Windows.Controls.Button btn)
     {
         try { Clipboard.SetText(text); } catch { return; }
-        ButtonFlash.Flash(btn, Loc.T("Common_Copied"), TimeSpan.FromSeconds(1.5));
+        ButtonFlash.Flash(btn, Loc.T("Common_Copied"), TimeSpan.FromSeconds(1.5), DockPad.Controls.FaKind.Check);
     }
 }

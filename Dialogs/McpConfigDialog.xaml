@@ -1,6 +1,7 @@
 <Window x:Class="DockPad.McpConfigDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="clr-namespace:DockPad.Controls;assembly=DockPad.Core"
         xmlns:loc="clr-namespace:DockPad.Services.Localization;assembly=DockPad.Core"
         Title="{loc:T Mcp_Title}"
         Width="1000" Height="760"
@@ -71,8 +72,8 @@
                             </Grid.ColumnDefinitions>
                             <TextBox x:Name="TxtClaudeCodeCmd" Grid.Column="0" IsReadOnly="True" FontFamily="Consolas"
                                      FontSize="11" Padding="6,4" TextWrapping="Wrap"/>
-                            <Button x:Name="BtnCopyCmd" Grid.Column="1" Content="{loc:T Common_Copy}" Margin="8,0,0,0"
-                                    Style="{StaticResource SecondaryButton}" Click="CopyCmd_Click"/>
+                            <Button x:Name="BtnCopyCmd" Grid.Column="1"  Margin="8,0,0,0"
+                                    Style="{StaticResource SecondaryButton}" Click="CopyCmd_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Copy" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Copy}"/></StackPanel></Button>
                         </Grid>
                     </StackPanel>
                     <Border Grid.Column="1" Width="1" HorizontalAlignment="Center"
@@ -88,8 +89,8 @@
                             </Grid.ColumnDefinitions>
                             <TextBox x:Name="TxtClaudeCodeRemove" Grid.Column="0" IsReadOnly="True" FontFamily="Consolas"
                                      FontSize="11" Padding="6,4" Text="claude mcp remove dockpad"/>
-                            <Button x:Name="BtnCopyRemove" Grid.Column="1" Content="{loc:T Common_Copy}" Margin="8,0,0,0"
-                                    Style="{StaticResource SecondaryButton}" Click="CopyRemove_Click"/>
+                            <Button x:Name="BtnCopyRemove" Grid.Column="1"  Margin="8,0,0,0"
+                                    Style="{StaticResource SecondaryButton}" Click="CopyRemove_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Copy" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Copy}"/></StackPanel></Button>
                         </Grid>
 
                         <TextBlock Text="{loc:T Mcp_ClaudeDesktop}" FontWeight="SemiBold" FontSize="13" Margin="0,14,0,6"/>
@@ -101,8 +102,8 @@
                             <TextBox x:Name="TxtClaudeDesktopCfg" Grid.Column="0" IsReadOnly="True" FontFamily="Consolas"
                                      FontSize="11" Padding="6,4" TextWrapping="Wrap" AcceptsReturn="True"
                                      VerticalScrollBarVisibility="Auto" MaxHeight="140"/>
-                            <Button x:Name="BtnCopyCfg" Grid.Column="1" Content="{loc:T Common_Copy}" Margin="8,0,0,0"
-                                    VerticalAlignment="Top" Style="{StaticResource SecondaryButton}" Click="CopyCfg_Click"/>
+                            <Button x:Name="BtnCopyCfg" Grid.Column="1"  Margin="8,0,0,0"
+                                    VerticalAlignment="Top" Style="{StaticResource SecondaryButton}" Click="CopyCfg_Click"><StackPanel Orientation="Horizontal"><fa:FaIcon Kind="Copy" Margin="0,0,6,0"/><TextBlock Text="{loc:T Common_Copy}"/></StackPanel></Button>
                         </Grid>
                     </StackPanel>
                 </Grid>
