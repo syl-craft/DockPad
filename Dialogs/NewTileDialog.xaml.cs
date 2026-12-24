@@ -141,7 +141,7 @@ public partial class NewTileDialog : Window
             swatch.BorderBrush = _tabColor == "#" + ((SolidColorBrush)FindResource(swatch.Tag)).Color.ToString()[3..] ? (Brush)FindResource("Brush.Text") : System.Windows.Media.Brushes.Transparent;
         PreviewGlyph.Kind = type == null ? DockPad.Controls.FaKind.Plus : Glyphs[(int)type];
         var iconPath = _icon.Length > 0 ? _icon : windows ? (OpenWindows.SelectedItem as WindowChoice)?.Executable : terminal ? _terminal?.ExePath : type == ShortcutType.RunCommand ? TileCreation.Executable(SourceBox.Text) : null;
-        PreviewIcon.Source = IconStoreService.LoadImage(iconPath);
+        PreviewIcon.Source = windows && _icon.Length == 0 ? (OpenWindows.SelectedItem as WindowChoice)?.Icon : IconStoreService.LoadImage(iconPath);
         if (type == ShortcutType.OpenUrl && _icon.Length == 0)
         {
             if (_faviconSource == source) PreviewIcon.Source = IconStoreService.LoadImage(_faviconPath);

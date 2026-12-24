@@ -177,7 +177,7 @@ Les règles de domaine associées seront supprimées aussi.</value>
     <value>Modifier</value>
   </data>
   <data name="Common_Elevate" xml:space="preserve">
-    <value>Élever</value>
+    <value>Relancer en administrateur</value>
   </data>
   <data name="Common_MoveDown" xml:space="preserve">
     <value>Descendre</value>
@@ -207,7 +207,7 @@ Les règles de domaine associées seront supprimées aussi.</value>
     <value>Raccourci « {0} » ajouté avec succès.</value>
   </data>
   <data name="CtxMenu_AdminBanner" xml:space="preserve">
-    <value>Droits administrateur requis pour modifier les entrées. Cliquez sur « Élever » pour relancer en admin.</value>
+    <value>Relance DockPad en administrateur pour modifier ces raccourcis.</value>
   </data>
   <data name="CtxMenu_AlreadyExists" xml:space="preserve">
     <value>Une entrée '{0}' existe déjà pour cette cible.
@@ -221,9 +221,6 @@ Voulez-vous la remplacer ?</value>
   </data>
   <data name="CtxMenu_Col_DisplayName" xml:space="preserve">
     <value>Nom affiché</value>
-  </data>
-  <data name="CtxMenu_Col_Icon" xml:space="preserve">
-    <value>Icône</value>
   </data>
   <data name="CtxMenu_Col_RegistryKey" xml:space="preserve">
     <value>Clé de registre</value>
@@ -364,10 +361,10 @@ Cette action est irréversible.</value>
     <value>Icônes et exécutables (*.ico;*.exe;*.dll)|*.ico;*.exe;*.dll|Tous (*.*)|*.*</value>
   </data>
   <data name="Entry_RegistryKey" xml:space="preserve">
-    <value>Clé de registre *</value>
+    <value>Identifiant dans le registre *</value>
   </data>
   <data name="Entry_RegistryKey_Hint" xml:space="preserve">
-    <value>Identifiant interne unique, sans espaces ni caractères spéciaux.</value>
+    <value>Nom interne du raccourci dans Windows, par exemple MonApp. Il doit être unique, sans espaces ni caractères spéciaux.</value>
   </data>
   <data name="Entry_RegistryKey_Tip" xml:space="preserve">
     <value>Identifiant unique (sans espaces, ex: MonApp)</value>
@@ -424,7 +421,7 @@ Cette action est irréversible.</value>
     <value>Autoriser Claude à supprimer (tuiles, pages, règles)</value>
   </data>
   <data name="Mcp_AllowDelete_Hint" xml:space="preserve">
-    <value>Décoché (défaut) : dockpad_shortcut_delete, dockpad_page_delete et dockpad_rule_delete sont refusés.</value>
+    <value>Permet aussi de supprimer des tuiles, pages et règles de navigateur. Désactive cette option pour bloquer ces suppressions.</value>
   </data>
   <data name="Mcp_ClaudeDesktop" xml:space="preserve">
     <value>Claude Desktop (claude_desktop_config.json)</value>
@@ -433,19 +430,19 @@ Cette action est irréversible.</value>
     <value>Activer le serveur MCP</value>
   </data>
   <data name="Mcp_Enable_Hint" xml:space="preserve">
-    <value>Décoché : toutes les requêtes de Claude sont refusées avec un message explicite.</value>
+    <value>Permet aux assistants connectés d’agir sur DockPad. Désactive cette option pour refuser toutes leurs demandes.</value>
   </data>
   <data name="Mcp_LogCount" xml:space="preserve">
     <value>{0} {0:plural:action|actions} MCP cette session</value>
   </data>
   <data name="Mcp_Register_AllProjects" xml:space="preserve">
-    <value>Pour tous les projets (portée utilisateur, -s user)</value>
+    <value>Disponible dans tous les projets</value>
   </data>
   <data name="Mcp_Register_ClaudeCode" xml:space="preserve">
     <value>Enregistrement dans Claude Code</value>
   </data>
   <data name="Mcp_Register_Scope_Hint" xml:space="preserve">
-    <value>Décoché : enregistrement limité au projet courant (portée locale, défaut de claude mcp add).</value>
+    <value>Active cette option pour tous tes projets, ou désactive-la pour le projet courant uniquement.</value>
   </data>
   <data name="Mcp_Tab_Journal" xml:space="preserve">
     <value>Journal</value>
@@ -751,7 +748,7 @@ Cette action est irréversible.</value>
     <value>Démarrer avec Windows</value>
   </data>
   <data name="Settings_Tiles_Help" xml:space="preserve">
-    <value>Modificateur + 1-9 / 0 / ↑ / ↓ exécute une tuile de la moitié gauche ou droite de la grille.</value>
+    <value>Maintiens le modificateur choisi, puis appuie sur 1 à 9, 0, ↑ ou ↓ pour ouvrir une tuile. Chaque moitié de la grille utilise son propre modificateur.</value>
   </data>
   <data name="Settings_Tiles_LeftHalf" xml:space="preserve">
     <value>Moitié gauche :</value>
@@ -1387,10 +1384,10 @@ Cette action est irréversible.</value>
     <value>Ces valeurs seront écrites dans ton coffre personnel.</value>
   </data>
   <data name="Inject_Create_NewItem" xml:space="preserve">
-    <value>nouvel item</value>
+    <value>nouvelle fiche</value>
   </data>
   <data name="Inject_Create_ExistingItem" xml:space="preserve">
-    <value>item existant</value>
+    <value>fiche existante</value>
   </data>
   <data name="Inject_Create_Collection" xml:space="preserve">
     <value>Collection</value>
@@ -1399,7 +1396,7 @@ Cette action est irréversible.</value>
     <value>La collection « {0} » n'existe pas dans l'organisation : la première est proposée.</value>
   </data>
   <data name="Inject_Create_NoCollection" xml:space="preserve">
-    <value>L'organisation n'a aucune collection : les items absents ne peuvent pas être créés.</value>
+    <value>L’organisation n’a aucune collection : les fiches absentes ne peuvent pas être créées.</value>
   </data>
   <data name="Inject_Create_EmptyHint" xml:space="preserve">
     <value>Un champ laissé vide ne sera pas créé.</value>
@@ -1732,7 +1729,7 @@ Cette action est irréversible.</value>
     <value>Automatique</value>
   </data>
   <data name="Shortcut_TabColor_Hint" xml:space="preserve">
-    <value>Utilisée par la variable {color} du terminal. Vide : une couleur tirée du nom du dossier.</value>
+    <value>Couleur hexadécimale, par exemple #0078D4, utilisée par la variable {color} du terminal. Vide : une couleur choisie d’après le nom du dossier.</value>
   </data>
   <data name="Shortcut_Err_TabColor" xml:space="preserve">
     <value>Couleur invalide : utilisez #RGB ou #RRGGBB, ou laissez le champ vide.</value>
@@ -2111,7 +2108,7 @@ Cette action est irréversible.</value>
     <value>Couleur du type</value>
   </data>
   <data name="Shortcut_BandColor_Hint" xml:space="preserve">
-    <value>#RRGGBB. Les nouvelles tuiles de dossier reprennent la couleur de leur onglet terminal.</value>
+    <value>Couleur au format hexadécimal, par exemple #0078D4. Les tuiles de dossier reprennent par défaut la couleur de leur onglet terminal.</value>
   </data>
   <data name="Shortcut_Err_BandColor" xml:space="preserve">
     <value>Couleur de bande invalide : format #RRGGBB attendu, ou valeur vide pour la couleur du type.</value>
@@ -2506,4 +2503,25 @@ Cette action est irréversible.</value>
   <data name="Notes_VersionTitle" xml:space="preserve"><value>DockPad {0}</value></data>
   <data name="Notes_GitHub" xml:space="preserve"><value>Voir sur GitHub ↗</value></data>
   <data name="Notes_FinishedTransition" xml:space="preserve"><value>Terminé · {0} → {1}</value></data>
+  <data name="Browsers_DeleteTitle" xml:space="preserve">
+    <value>Supprimer ce navigateur ou profil</value>
+  </data>
+  <data name="Terminals_DeleteTitle" xml:space="preserve">
+    <value>Supprimer ce terminal</value>
+  </data>
+  <data name="CtxMenu_NonAdmin" xml:space="preserve">
+    <value>Mode sans droits administrateur</value>
+  </data>
+  <data name="CtxMenu_CopyName" xml:space="preserve">
+    <value>{0} (copie)</value>
+  </data>
+  <data name="Settings_Startup_PathHint" xml:space="preserve">
+    <value>Programme lancé au démarrage (chemin en infobulle).</value>
+  </data>
+  <data name="Common_IconPlaceholder" xml:space="preserve">
+    <value>Aucune icône choisie</value>
+  </data>
+  <data name="Mcp_Intro" xml:space="preserve">
+    <value>Le serveur MCP permet à un assistant IA de gérer tes raccourcis, pages et navigateurs dans DockPad. Active-le, puis copie les réglages ci-dessous dans ton assistant.</value>
+  </data>
 </root>

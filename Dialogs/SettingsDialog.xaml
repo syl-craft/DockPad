@@ -75,10 +75,10 @@
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
                             <TextBlock Text="{loc:T Settings_Hotkey_Key}" VerticalAlignment="Center"
                                        Foreground="{DynamicResource Brush.TextLabel}" Margin="0,0,12,0"/>
-                            <ComboBox x:Name="CmbKey" Width="120"/>
+                            <ComboBox x:Name="CmbKey" Width="120" Height="26" VerticalContentAlignment="Center"/>
                         </StackPanel>
 
-                        <TextBlock x:Name="TxtPreview" Foreground="{DynamicResource Brush.Accent}" FontSize="12"/>
+                        <TextBlock x:Name="TxtPreview" Foreground="{DynamicResource Brush.TextSubtle}" FontFamily="Consolas" FontSize="12"/>
                     </StackPanel>
                     <Border Grid.Column="1" Width="1" HorizontalAlignment="Center"
                             Background="{DynamicResource Brush.Border}"/>
@@ -114,7 +114,7 @@
                                   VerticalContentAlignment="Center"/>
                         <TextBlock x:Name="TxtAutoStartPath" Margin="0,8,0,0"
                                    Foreground="{DynamicResource Brush.TextHint}" FontSize="11" TextWrapping="Wrap"
-                                   FontFamily="Consolas"/>
+                                   Text="{loc:T Settings_Startup_PathHint}"/>
                     </StackPanel>
                 </Grid>
                 </ScrollViewer>

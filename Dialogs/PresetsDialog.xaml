@@ -38,13 +38,12 @@
                     <DataTemplate>
                         <Border Margin="5,0,5,10" Padding="14,12"
                                 BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6"
-                                Background="{DynamicResource Brush.SurfaceCard}" Opacity="{Binding Opacity}"
+                                Background="{DynamicResource Brush.SurfaceCard}" ToolTip="{Binding Command}"
                                 SnapsToDevicePixels="True" UseLayoutRounding="True">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
                                 <CheckBox Grid.Column="0" VerticalAlignment="Center"
@@ -54,22 +53,28 @@
 
                                 <StackPanel Grid.Column="1">
                                     <TextBlock Text="{Binding DisplayName}"
-                                               FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}"/>
+                                               FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}" TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayName}"/>
                                     <TextBlock Text="{Binding Description}"
-                                               FontSize="12" Foreground="{DynamicResource Brush.TextSubtle}" Margin="0,3,0,0"/>
-                                    <TextBlock Text="{Binding Command}" FontSize="11"
-                                               Foreground="{DynamicResource Brush.TextFaint}" Margin="0,3,0,0"
-                                               TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
-
-                                <Border Grid.Column="2" VerticalAlignment="Center" Margin="12,0,0,0"
-                                        Background="{Binding BadgeBackground}"
-                                        CornerRadius="4" Padding="8,4"
+                                               FontSize="12" Foreground="{DynamicResource Brush.TextSubtle}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Description}"/>
+                                <Border HorizontalAlignment="Left" Margin="0,8,0,0"
+                                                                                CornerRadius="4" Padding="8,4"
                                         SnapsToDevicePixels="True" UseLayoutRounding="True"
                                         Visibility="{Binding ShowBadge, Converter={StaticResource BoolToVisibilityConverter}}">
-                                    <TextBlock Text="{Binding BadgeText}" FontSize="11"
-                                               Foreground="{Binding BadgeForeground}"/>
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{DynamicResource Brush.NotesFixSurface}"/>
+                                            <Setter Property="TextElement.Foreground" Value="{DynamicResource Brush.NotesFixText}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="UpdateAvailable">
+                                                    <Setter Property="Background" Value="{DynamicResource Brush.WarnSurface}"/>
+                                                    <Setter Property="TextElement.Foreground" Value="{DynamicResource Brush.WarnTextAlt}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding BadgeText}" FontSize="11"/>
                                 </Border>
+                                </StackPanel>
                             </Grid>
                         </Border>
                     </DataTemplate>

@@ -555,7 +555,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
     public void Quit()
     {
-        if (!AppDialog.Confirm(Loc.T("Quick_ConfirmQuit"), owner: this)) return;
+        if (!AppDialog.Confirm(Loc.T("Quick_ConfirmQuit"), Loc.T("Quick_Menu_Quit"), this)) return;
 
         App.Exit();
     }
@@ -1039,7 +1039,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             ? Loc.F("Quick_Page_ConfirmDelete", pageIndex + 1, entryCount)
             : Loc.F("Quick_Page_ConfirmDeleteEmpty", pageIndex + 1);
 
-        if (!AppDialog.Confirm(msg, Loc.T("Quick_Page_Delete"), this))
+        if (!AppDialog.Confirm(msg, Loc.T("Quick_Page_Delete"), this, destructive: true))
             return;
 
         var r = PageActionService.Delete(pageIndex, Files);
@@ -1303,7 +1303,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
     private void DeleteTile(ShortcutEntry entry)
     {
-        if (!AppDialog.Confirm(Loc.F("Quick_Tile_ConfirmDelete", entry.Name), owner: this)) return;
+        if (!AppDialog.Confirm(Loc.F("Quick_Tile_ConfirmDelete", entry.Name), Loc.T("Quick_Tile_Delete"), this, destructive: true)) return;
 
         var result = ShortcutActionService.Delete(entry.Page, entry.Row, entry.Col, Files, entry.Slot);
         PopulateGrid();

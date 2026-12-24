@@ -206,7 +206,7 @@ public partial class TerminalConfigDialog : Window
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
         if (Selected is not { } terminal) return;
-        if (!AppDialog.Confirm(Loc.F("Terminals_ConfirmDelete", terminal.Name), owner: this)) return;
+        if (!AppDialog.Confirm(Loc.F("Terminals_ConfirmDelete", terminal.Name), Loc.T("Terminals_DeleteTitle"), this, destructive: true)) return;
 
         _config.Terminals.Remove(terminal);
         TerminalCatalog.Reindex(_config.Terminals);

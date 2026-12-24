@@ -39,7 +39,8 @@
                                 <Setter Property="Background" Value="{DynamicResource Brush.AccentPressed}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Background" Value="{DynamicResource Brush.BorderStrong}"/>
+                                <Setter Property="Background" Value="{DynamicResource Brush.SurfaceMuted}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextDisabled}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

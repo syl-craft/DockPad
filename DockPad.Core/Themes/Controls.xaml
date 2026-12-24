@@ -12,6 +12,10 @@
          Ce dictionnaire est fusionne en position 1 : ThemeService ne remplace que le 0.
          ============================================================================ -->
 
+    <Style TargetType="Expander">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
+    </Style>
+
     <Style TargetType="TextBox">
         <Setter Property="Background" Value="{DynamicResource Brush.SurfaceCard}"/>
         <Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>

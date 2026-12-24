@@ -13,7 +13,7 @@
   </Style>
   <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
    <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/>
-   <Setter Property="Foreground" Value="{DynamicResource Brush.AccentText}"/><Setter Property="Padding" Value="4"/>
+   <Setter Property="Foreground" Value="{DynamicResource Brush.AccentText}"/><Setter Property="Padding" Value="0,4"/>
   </Style>
   <Style x:Key="TypePill" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
    <Setter Property="Background" Value="{DynamicResource Brush.SurfaceCard}"/><Setter Property="BorderThickness" Value="1"/>
@@ -72,7 +72,7 @@
     </StackPanel>
     <StackPanel x:Name="WindowsPanel" Margin="0,0,0,14"><TextBlock Text="{loc:T Creation_Window}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
      <ListBox x:Name="OpenWindows" MaxHeight="168" SelectionChanged="Window_Changed" AutomationProperties.Name="{loc:T Creation_Window}">
-      <ListBox.ItemTemplate><DataTemplate><DockPanel Height="34"><Image Source="{Binding Icon}" Width="22" Height="22" Margin="0,0,10,0"/><TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel></DataTemplate></ListBox.ItemTemplate>
+      <ListBox.ItemTemplate><DataTemplate><DockPanel Height="34"><Grid Width="22" Height="22" Margin="0,0,10,0"><fa:FaIcon Kind="Switch" Foreground="{DynamicResource Brush.TextSubtle}" HorizontalAlignment="Center" VerticalAlignment="Center"><fa:FaIcon.Style><Style TargetType="fa:FaIcon"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Icon}" Value="{x:Null}"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></fa:FaIcon.Style></fa:FaIcon><Image Source="{Binding Icon}"/></Grid><TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel></DataTemplate></ListBox.ItemTemplate>
      </ListBox><TextBlock Text="{loc:T Creation_WindowLaunchHelp}" FontSize="12" Foreground="{DynamicResource Brush.TextSubtle}" Margin="0,6,0,0"/>
     </StackPanel>
     <TextBlock x:Name="ErrorText" Foreground="{DynamicResource Brush.Danger}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
@@ -82,7 +82,7 @@
       <TextBlock Text="{loc:T Creation_Color}" FontSize="12" Margin="0,12,0,6"/><WrapPanel x:Name="Colors"/>
       <Expander Header="{loc:T Creation_OtherColor}" Margin="0,4,0,6"><TextBox x:Name="ColorBox" AutomationProperties.Name="{loc:T Creation_Color}" TextChanged="Color_Changed"/></Expander>
       <StackPanel x:Name="TabColorPanel"><TextBlock Text="{loc:T Creation_TabColor}" FontSize="12"/><WrapPanel x:Name="TabColors" Margin="0,6,0,8"/></StackPanel>
-      <DockPanel><TextBlock Text="{loc:T Creation_AutomaticIcon}" VerticalAlignment="Center" FontSize="12"/><Button Content="{loc:T Creation_ChangeIcon}" Style="{StaticResource Link}" Click="Icon_Click"/><Button Content="{loc:T Creation_Auto}" Style="{StaticResource Link}" Click="AutoIcon_Click"/></DockPanel>
+      <StackPanel Orientation="Horizontal"><TextBlock Text="{loc:T Creation_AutomaticIcon}" VerticalAlignment="Center" FontSize="12"/><Button Content="{loc:T Creation_ChangeIcon}" Style="{StaticResource Link}" Margin="8,0,12,0" Click="Icon_Click"/><Button Content="{loc:T Creation_Auto}" Style="{StaticResource Link}" Click="AutoIcon_Click"/></StackPanel>
       <Button Content="{loc:T Creation_Advanced}" Style="{StaticResource Link}" HorizontalAlignment="Left" Click="Advanced_Click"/>
      </StackPanel>
     </Expander>

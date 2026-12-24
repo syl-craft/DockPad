@@ -191,7 +191,7 @@ public partial class QuickAccessWindow
         var delete = new MenuItem { Header = Loc.T("Group_Delete") };
         delete.Click += (_, _) =>
         {
-            if (!AppDialog.Confirm(Loc.F("Group_ConfirmDelete", count), owner: this)) return;
+            if (!AppDialog.Confirm(Loc.F("Group_ConfirmDelete", count), Loc.T("Group_Delete"), this, destructive: true)) return;
             var result = ShortcutActionService.Delete(root.Page, root.Row, root.Col, Files);
             if (!result.Ok) AppDialog.Error(result.Error!, owner: this);
             PopulateGrid();

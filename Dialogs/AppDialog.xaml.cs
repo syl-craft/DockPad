@@ -3,7 +3,7 @@ using System.Windows.Media;
 
 namespace DockPad;
 
-public enum AppDialogType { Info, Warning, Error, Confirm }
+public enum AppDialogType { Info, Warning, Error, Confirm, DestructiveConfirm }
 
 public partial class AppDialog : Window
 {
@@ -20,7 +20,7 @@ public partial class AppDialog : Window
         {
             AppDialogType.Error => ("Brush.DangerStrong", DockPad.Controls.FaKind.Close, "DangerButton"),
             AppDialogType.Warning => ("Brush.WarningStrong", DockPad.Controls.FaKind.Warning, "PrimaryButton"),
-            AppDialogType.Confirm => ("Brush.DangerStrong", DockPad.Controls.FaKind.Warning, "DangerButton"),
+            AppDialogType.DestructiveConfirm => ("Brush.DangerStrong", DockPad.Controls.FaKind.Warning, "DangerButton"),
             _ => ("Brush.Accent", DockPad.Controls.FaKind.Info, "PrimaryButton"),
         };
         AccentBar.SetResourceReference(BackgroundProperty, brushKey);
@@ -48,9 +48,10 @@ public partial class AppDialog : Window
 
     // ── API statique ────────────────────────────────────────────────────────────
 
-    public static bool Confirm(string message, string? title = null, Window? owner = null)
+    public static bool Confirm(string message, string? title = null, Window? owner = null, bool destructive = false)
     {
-        var dlg = new AppDialog(title ?? Loc.T("Dialog_Title_Confirm"), message, AppDialogType.Confirm, isConfirm: true);
+        var dlg = new AppDialog(title ?? Loc.T("Dialog_Title_Confirm"), message,
+            destructive ? AppDialogType.DestructiveConfirm : AppDialogType.Confirm, isConfirm: true);
         CenterOn(dlg, owner);
         dlg.ShowDialog();
         return dlg.Result;

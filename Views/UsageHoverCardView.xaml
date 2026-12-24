@@ -107,7 +107,7 @@
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Button.Template>
-                <TextBlock Text="{loc:T UsageHover_OpenPage}" Foreground="{DynamicResource Brush.Accent}" FontSize="11"/>
+                <TextBlock Text="{loc:T UsageHover_OpenPage}" Foreground="{DynamicResource Brush.AccentText}" FontSize="11"/>
             </Button>
         </StackPanel>
     </Border>

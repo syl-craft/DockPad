@@ -47,7 +47,7 @@
             <Style.Triggers>
                 <Trigger Property="IsChecked" Value="True">
 
-                    <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource Brush.AccentText}"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -81,7 +81,7 @@
                         <TextBox x:Name="TxtUrl" IsReadOnly="True"
                                  TextWrapping="Wrap" MaxHeight="52"
                                  VerticalScrollBarVisibility="Auto"
-                                 Background="Transparent" Foreground="{DynamicResource Brush.AccentSelected}"
+                                 Background="Transparent" Foreground="{DynamicResource Brush.OnAccent}"
                                  BorderThickness="0" FontSize="11" FontFamily="Consolas"
                                  ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                     </StackPanel>
@@ -235,7 +235,7 @@
                         <CheckBox x:Name="ChkAlways" Content="{loc:T Picker_AlwaysForDomain}"
                                   FontSize="12" Foreground="{DynamicResource Brush.TextLabel}" VerticalContentAlignment="Center"/>
                         <TextBlock x:Name="TxtCountdown" Visibility="Collapsed"
-                                   FontSize="11" Foreground="{DynamicResource Brush.Accent}" Margin="0,8,0,0"/>
+                                   FontSize="11" Foreground="{DynamicResource Brush.AccentText}" Margin="0,8,0,0"/>
                     </StackPanel>
 
                     <!-- Le glyphe et l'état vivent dans le Style, jamais en attribut sur l'élément :

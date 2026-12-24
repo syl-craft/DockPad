@@ -177,7 +177,7 @@ The associated domain rules will be deleted as well.</value>
     <value>Edit</value>
   </data>
   <data name="Common_Elevate" xml:space="preserve">
-    <value>Elevate</value>
+    <value>Restart as administrator</value>
   </data>
   <data name="Common_MoveDown" xml:space="preserve">
     <value>Move down</value>
@@ -207,7 +207,7 @@ The associated domain rules will be deleted as well.</value>
     <value>Shortcut “{0}” added successfully.</value>
   </data>
   <data name="CtxMenu_AdminBanner" xml:space="preserve">
-    <value>Administrator rights are required to change entries. Click “Elevate” to restart as admin.</value>
+    <value>Restart DockPad as administrator to edit these shortcuts.</value>
   </data>
   <data name="CtxMenu_AlreadyExists" xml:space="preserve">
     <value>An entry '{0}' already exists for this target.
@@ -221,9 +221,6 @@ Do you want to replace it?</value>
   </data>
   <data name="CtxMenu_Col_DisplayName" xml:space="preserve">
     <value>Display name</value>
-  </data>
-  <data name="CtxMenu_Col_Icon" xml:space="preserve">
-    <value>Icon</value>
   </data>
   <data name="CtxMenu_Col_RegistryKey" xml:space="preserve">
     <value>Registry key</value>
@@ -364,10 +361,10 @@ This cannot be undone.</value>
     <value>Icons and executables (*.ico;*.exe;*.dll)|*.ico;*.exe;*.dll|All (*.*)|*.*</value>
   </data>
   <data name="Entry_RegistryKey" xml:space="preserve">
-    <value>Registry key *</value>
+    <value>Registry identifier *</value>
   </data>
   <data name="Entry_RegistryKey_Hint" xml:space="preserve">
-    <value>Unique internal identifier, no spaces or special characters.</value>
+    <value>Internal name for this Windows shortcut, such as MyApp. It must be unique, without spaces or special characters.</value>
   </data>
   <data name="Entry_RegistryKey_Tip" xml:space="preserve">
     <value>Unique identifier (no spaces, e.g. MyApp)</value>
@@ -424,7 +421,7 @@ This cannot be undone.</value>
     <value>Allow Claude to delete (tiles, pages, rules)</value>
   </data>
   <data name="Mcp_AllowDelete_Hint" xml:space="preserve">
-    <value>Unchecked (default): dockpad_shortcut_delete, dockpad_page_delete and dockpad_rule_delete are refused.</value>
+    <value>Also allows deleting tiles, pages and browser rules. Turn this off to block these deletions.</value>
   </data>
   <data name="Mcp_ClaudeDesktop" xml:space="preserve">
     <value>Claude Desktop (claude_desktop_config.json)</value>
@@ -433,19 +430,19 @@ This cannot be undone.</value>
     <value>Enable the MCP server</value>
   </data>
   <data name="Mcp_Enable_Hint" xml:space="preserve">
-    <value>Unchecked: every request from Claude is refused with an explicit message.</value>
+    <value>Allows connected assistants to control DockPad. Turn this off to reject all their requests.</value>
   </data>
   <data name="Mcp_LogCount" xml:space="preserve">
     <value>{0} MCP {0:plural:action|actions} this session</value>
   </data>
   <data name="Mcp_Register_AllProjects" xml:space="preserve">
-    <value>For every project (user scope, -s user)</value>
+    <value>Available in all projects</value>
   </data>
   <data name="Mcp_Register_ClaudeCode" xml:space="preserve">
     <value>Registering in Claude Code</value>
   </data>
   <data name="Mcp_Register_Scope_Hint" xml:space="preserve">
-    <value>Unchecked: registration limited to the current project (local scope, the default of claude mcp add).</value>
+    <value>Turn this on for all your projects, or off for the current project only.</value>
   </data>
   <data name="Mcp_Tab_Journal" xml:space="preserve">
     <value>Journal</value>
@@ -751,7 +748,7 @@ This cannot be undone.</value>
     <value>Start with Windows</value>
   </data>
   <data name="Settings_Tiles_Help" xml:space="preserve">
-    <value>Modifier + 1-9 / 0 / ↑ / ↓ runs a tile from the left or right half of the grid.</value>
+    <value>Hold the chosen modifier, then press 1–9, 0, ↑ or ↓ to open a tile. Each half of the grid uses its own modifier.</value>
   </data>
   <data name="Settings_Tiles_LeftHalf" xml:space="preserve">
     <value>Left half:</value>
@@ -1387,10 +1384,10 @@ This cannot be undone.</value>
     <value>These values will be written to your personal vault.</value>
   </data>
   <data name="Inject_Create_NewItem" xml:space="preserve">
-    <value>new item</value>
+    <value>new entry</value>
   </data>
   <data name="Inject_Create_ExistingItem" xml:space="preserve">
-    <value>existing item</value>
+    <value>existing entry</value>
   </data>
   <data name="Inject_Create_Collection" xml:space="preserve">
     <value>Collection</value>
@@ -1399,7 +1396,7 @@ This cannot be undone.</value>
     <value>The collection '{0}' does not exist in the organization: the first one is proposed.</value>
   </data>
   <data name="Inject_Create_NoCollection" xml:space="preserve">
-    <value>The organization has no collection: missing items cannot be created.</value>
+    <value>The organization has no collections: missing entries cannot be created.</value>
   </data>
   <data name="Inject_Create_EmptyHint" xml:space="preserve">
     <value>A field left empty will not be created.</value>
@@ -1732,7 +1729,7 @@ This cannot be undone.</value>
     <value>Automatic</value>
   </data>
   <data name="Shortcut_TabColor_Hint" xml:space="preserve">
-    <value>Used by the {color} variable of the terminal. Empty: a colour derived from the folder name.</value>
+    <value>Hexadecimal color, such as #0078D4, used by the terminal’s {color} variable. Leave blank to choose a color from the folder name.</value>
   </data>
   <data name="Shortcut_Err_TabColor" xml:space="preserve">
     <value>Invalid colour: use #RGB or #RRGGBB, or leave it empty.</value>
@@ -2111,7 +2108,7 @@ This cannot be undone.</value>
     <value>Type color</value>
   </data>
   <data name="Shortcut_BandColor_Hint" xml:space="preserve">
-    <value>#RRGGBB. New folder tiles use the same color as their terminal tab.</value>
+    <value>Hexadecimal color, such as #0078D4. Folder tiles use their terminal tab color by default.</value>
   </data>
   <data name="Shortcut_Err_BandColor" xml:space="preserve">
     <value>Invalid band color: use #RRGGBB or an empty value for the type color.</value>
@@ -2506,4 +2503,25 @@ This cannot be undone.</value>
   <data name="Notes_VersionTitle" xml:space="preserve"><value>DockPad {0}</value></data>
   <data name="Notes_GitHub" xml:space="preserve"><value>View on GitHub ↗</value></data>
   <data name="Notes_FinishedTransition" xml:space="preserve"><value>Done · {0} → {1}</value></data>
+  <data name="Browsers_DeleteTitle" xml:space="preserve">
+    <value>Delete this browser or profile</value>
+  </data>
+  <data name="Terminals_DeleteTitle" xml:space="preserve">
+    <value>Delete this terminal</value>
+  </data>
+  <data name="CtxMenu_NonAdmin" xml:space="preserve">
+    <value>Running without administrator rights</value>
+  </data>
+  <data name="CtxMenu_CopyName" xml:space="preserve">
+    <value>{0} (copy)</value>
+  </data>
+  <data name="Settings_Startup_PathHint" xml:space="preserve">
+    <value>Program launched at sign-in (hover for its path).</value>
+  </data>
+  <data name="Common_IconPlaceholder" xml:space="preserve">
+    <value>No icon selected</value>
+  </data>
+  <data name="Mcp_Intro" xml:space="preserve">
+    <value>The MCP server lets an AI assistant manage your DockPad shortcuts, pages and browsers. Enable it, then copy the settings below into your assistant.</value>
+  </data>
 </root>

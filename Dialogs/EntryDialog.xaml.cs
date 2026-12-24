@@ -108,6 +108,7 @@ public partial class EntryDialog : Window
         // Meme porte que partout ailleurs. Au passage l'apercu accepte enfin .exe, .dll et .png,
         // que le champ documente pourtant : il ne montrait que les .ico.
         ImgIconPreview.Source = IconStoreService.LoadImage(TxtIconPath.Text);
+        EmptyIconPreview.Visibility = ImgIconPreview.Source == null ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void Save_Click(object sender, RoutedEventArgs e)

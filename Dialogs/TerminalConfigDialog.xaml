@@ -72,9 +72,9 @@
                                               Click="VisibleCheck_Click"
                                               ToolTip="{loc:T Terminals_Visible_Tip}"/>
                                     <Image Grid.Column="1" Source="{Binding Icon}" Width="20" Height="20"/>
-                                    <StackPanel Grid.Column="2" Margin="8,0,0,0">
+                                    <StackPanel Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Name}" FontSize="12"/>
-                                        <TextBlock Text="{Binding Detail}" FontSize="10" Foreground="{DynamicResource Brush.TextFaint}"
+                                        <TextBlock Text="{Binding Detail}" ToolTip="{Binding Detail}" FontSize="11" Foreground="{DynamicResource Brush.TextFaint}"
                                                    TextTrimming="CharacterEllipsis"/>
                                     </StackPanel>
                                     <TextBlock Grid.Column="3" Text="{Binding Badges}" FontSize="10" Margin="8,0,0,0"
