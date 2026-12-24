@@ -302,7 +302,7 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
             <Setter Property="BorderThickness" Value="2"/>
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.AccentText}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
         <Style x:Key="SearchTextBox" TargetType="TextBox">
@@ -609,26 +609,40 @@
         </Border>
 
         <!-- Barre de pagination -->
-        <Border Grid.Row="3" Background="{DynamicResource Brush.SurfaceCard}" Padding="12,10"
+        <Border x:Name="MainFooter" Grid.Row="3" Background="{DynamicResource Brush.SurfaceCard}" Padding="12,10"
                 BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0">
-            <Grid>
-                <StackPanel x:Name="PaginationBar" Orientation="Horizontal" HorizontalAlignment="Center"/>
+            <Grid x:Name="FooterLayout">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <ScrollViewer x:Name="PaginationHost" Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" HorizontalAlignment="Left" MaxWidth="260">
+                    <StackPanel x:Name="PaginationBar" Orientation="Horizontal" HorizontalAlignment="Center"/>
+                </ScrollViewer>
                 <!-- Pastille de Mue : 40 px de cible pour 26 px visibles. Les marges négatives gardent la hauteur de la barre.
                      Le contenu, l'infobulle et le style par défaut viennent de Mue. -->
                 <mue:UpdateBadge x:Name="TxtVersion" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,-6,0,-6"
                                  VersionIndicator="{Binding Updates.VersionIndicator}" Status="{Binding Updates.Status}"
                                  HasRelease="{Binding Updates.HasRelease}" Command="{Binding Commands.OpenUpdates}"/>
-                <Border HorizontalAlignment="Right" VerticalAlignment="Center"
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="DiscoveryPill" VerticalAlignment="Center" Margin="0,0,12,0" Padding="4,0"
+                            Style="{StaticResource SecondaryButton}" Click="OpenDiscovery_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Grid Width="28" Height="28">
+                                <Ellipse Stroke="{DynamicResource Brush.Border}" StrokeThickness="3" Margin="4"/>
+                                <Path x:Name="DiscoveryRing" Stroke="{DynamicResource Brush.Accent}" StrokeThickness="3"/>
+                                <fa:FaIcon Kind="Check" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Grid>
+                            <TextBlock Text="{loc:T Discovery_Title}" VerticalAlignment="Center" Margin="4,0,8,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Border x:Name="HotkeyBadge" VerticalAlignment="Center"
                         Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
                         CornerRadius="4" Padding="8,3"
                         SnapsToDevicePixels="True" UseLayoutRounding="True">
                     <TextBlock x:Name="TxtHotkey" FontFamily="Consolas" FontSize="11"
                                Foreground="{DynamicResource Brush.TextSubtle}" ToolTip="{loc:T Quick_HotkeyBadge_Tip}"/>
-                </Border>
+                    </Border>
+                </StackPanel>
             </Grid>
         </Border>
-        <Button x:Name="DiscoveryPill" Grid.Row="3" HorizontalAlignment="Right" Margin="0,0,140,0" Padding="4,0" Style="{StaticResource SecondaryButton}" Click="OpenDiscovery_Click">
-         <StackPanel Orientation="Horizontal"><Grid Width="36" Height="36"><Ellipse Stroke="{DynamicResource Brush.Border}" StrokeThickness="3" Margin="4"/><Path x:Name="DiscoveryRing" Stroke="{DynamicResource Brush.Accent}" StrokeThickness="3"/><fa:FaIcon Kind="Check" VerticalAlignment="Center" HorizontalAlignment="Center"/></Grid><TextBlock Text="{loc:T Discovery_Title}" VerticalAlignment="Center" Margin="4,0,8,0"/></StackPanel>
-        </Button>
+
     </Grid>
 </Window>
