@@ -958,7 +958,7 @@ public class UsageBarViewModelTests
         var rig = await BuildAsync(config, Usage("claude", sessionResetsAt: Now.AddHours(2)));
 
         Assert.Equal(" · AUTO", rig.Bar.AutoSuffix);
-        Assert.StartsWith("↻ ", Some(rig.Bar.HeroCard).ResetLabel);
+        Assert.Equal(Some(rig.Bar.HeroCard).ResetText, Some(rig.Bar.HeroCard).ResetLabel); // le pictogramme appartient à la vue
         Assert.Contains(" / ", Some(rig.Bar.Rings).Legend);
         Assert.Equal("CPU / RAM", Some(rig.Bar.Load).Legend);
     }

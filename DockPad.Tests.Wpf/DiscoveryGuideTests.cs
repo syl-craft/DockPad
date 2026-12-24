@@ -51,7 +51,7 @@ public class DiscoveryGuideTests
                 Assert.DoesNotContain("_Help", AutomationProperties.GetHelpText(guide));
                 if (i == 3) Assert.True(((TileCell)guide.Target.DataContext).IsEmpty);
                 if (i == 5) Assert.Same(window.FindName("TileLockButton"), guide.Target);
-                if (i == 6) Assert.Equal("+", ((Button)guide.Target).Content);
+                if (i == 6) Assert.Equal(DockPad.Controls.FaKind.Plus, Assert.IsType<DockPad.Controls.FaIcon>(((Button)guide.Target).Content).Kind);
                 if (i == 8) Assert.Equal("BtnFavorite", guide.Target.Name);
                 guide.Understood.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Assert.Empty(((Grid)window.Content).Children.OfType<DiscoveryGuide>());

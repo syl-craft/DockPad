@@ -97,6 +97,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     private readonly SystemLoadFeed _loadFeed;
     private readonly UsageBarViewModel _usageBar;
     private readonly Thickness _tilesBlockMargin;
+    private readonly double _baseMinWidth;
 
     /// <summary>
     /// Position dont la largeur de la fenêtre porte la trace : le point de départ du prochain calcul de largeur.
@@ -131,6 +132,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         _launch = launch ?? (entry => Task.Run(() => ShortcutLauncher.Launch(entry)));
         ShortcutPage = new ShortcutPageState(Dispatcher);
         InitializeComponent();
+        _baseMinWidth = MinWidth;
         Loaded += (_, _) => { _ = _folderMenu.RefreshAsync(); };
         _hintOverlay = new TileHintOverlay(HintOverlay);
 
@@ -331,11 +333,9 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         var origin = ShortcutsGrid.TranslatePoint(new Point(0, 0), TilesRow);
         if (_barAddedWidth == null)
         {
-            // Mesurée avant le premier placement : c'est la marge extérieure visible de la position En bas.
-            // Panneau Découvrir ouvert, les marges sont resserrées : on prend celle de la grille centrée sans lui,
-            // sinon la fenêtre garderait une largeur en trop une fois le panneau fermé.
-            var closedLeft = _discoveryReserved ? (TilesRow.ActualWidth - DiscoveryWidthAdded - ShortcutsGrid.ActualWidth) / 2 : origin.X;
-            var outerMargin = closedLeft + tile.Margin.Left;
+            // La réservation dépend de la géométrie nominale, pas d'un premier Arrange :
+            // ActualWidth peut encore porter l'ancienne largeur (panneau, chrome natif ou redimensionnement).
+            var outerMargin = (_baseMinWidth - ShortcutsGrid.Width) / 2 + tile.Margin.Left;
             _barReservedWidth = barWidth + gap;
             _barAddedWidth = UsageBarLayout.AddedWidth(barWidth, gap, outerMargin);
             ApplyUsagePlacement();
@@ -446,7 +446,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     private void ApplyTileLock()
     {
         Resources["Cursor.GroupTitle"] = _tileLock.IsUnlocked ? Cursors.SizeAll : Cursors.Arrow;
-        TileLockButton.Content = _tileLock.Glyph;
+        TileLockButton.Content = new DockPad.Controls.FaIcon { Kind = _tileLock.IsUnlocked ? DockPad.Controls.FaKind.Check : DockPad.Controls.FaKind.Lock };
         TileLockButton.ToolTip = _tileLock.Tooltip;
         // Le glyphe seul n'est pas lu par un lecteur d'ecran, et l'infobulle ne le supplee pas.
         System.Windows.Automation.AutomationProperties.SetName(TileLockButton, _tileLock.Tooltip);
@@ -510,7 +510,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
     private void ApplyTileMode()
     {
         var favorites = _mode.IsFavorites;
-        FavoritesStar.Text = favorites ? "★" : "☆";
+        FavoritesStar.Regular = !favorites;
         FavoritesStar.SetResourceReference(TextBlock.ForegroundProperty, favorites ? "Brush.FavoriteGold" : "Brush.TextSubtle");
         TileModeButton.FontWeight = favorites ? FontWeights.SemiBold : FontWeights.Normal;
         ShortcutsModeButton.FontWeight = favorites ? FontWeights.Normal : FontWeights.SemiBold;
@@ -922,7 +922,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         // Bouton "+" pour ajouter une page au-delà des existantes
         var addBtn = new Button
         {
-            Content  = "+",
+            Content  = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Plus },
             Style    = (Style)FindResource("PageButton"),
             ToolTip  = Loc.T("Quick_AddPage"),
             FontSize = 15,
@@ -957,27 +957,27 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
         if (config != null && (!string.IsNullOrEmpty(config.IconPath) || !string.IsNullOrEmpty(config.IconProfilePath)))
         {
-            var removeIcon = new MenuItem { Header = Loc.T("Quick_Page_RemoveIcon") };
+            var removeIcon = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Trash }, Header = Loc.T("Quick_Page_RemoveIcon") };
             removeIcon.Click += (_, _) => ClearPageIcon(page);
             menu.Items.Add(removeIcon);
         }
-        var changeIcon = new MenuItem { Header = Loc.T("Quick_Page_ChangeIcon") };
+        var changeIcon = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Image }, Header = Loc.T("Quick_Page_ChangeIcon") };
         changeIcon.Click += (_, _) => ChangePageIcon(page);
         menu.Items.Add(changeIcon);
 
         menu.Items.Add(new Separator());
 
-        var moveLeft = new MenuItem { Header = Loc.T("Quick_Page_MoveLeft"), IsEnabled = page > 0 };
+        var moveLeft = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.ArrowLeft }, Header = Loc.T("Quick_Page_MoveLeft"), IsEnabled = page > 0 };
         moveLeft.Click += (_, _) => MovePage(page, page - 1);
         menu.Items.Add(moveLeft);
 
-        var moveRight = new MenuItem { Header = Loc.T("Quick_Page_MoveRight"), IsEnabled = page < lastShown };
+        var moveRight = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.ArrowRight }, Header = Loc.T("Quick_Page_MoveRight"), IsEnabled = page < lastShown };
         moveRight.Click += (_, _) => MovePage(page, page + 1);
         menu.Items.Add(moveRight);
 
         menu.Items.Add(new Separator());
 
-        var deletePage = new MenuItem { Header = Loc.T("Quick_Page_Delete") };
+        var deletePage = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Trash }, Header = Loc.T("Quick_Page_Delete") };
         deletePage.Click += (_, _) => DeletePage(page);
         menu.Items.Add(deletePage);
 
@@ -1070,13 +1070,13 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         menu.Items.Clear();
 
         AppendTileMenuTitle(menu, entry.Name);
-        var changeIcon = new MenuItem { Header = Loc.T("Quick_Tile_ChangeIcon") };
+        var changeIcon = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Image }, Header = Loc.T("Quick_Tile_ChangeIcon") };
         changeIcon.Click += (_, _) => ChangeIcon(entry);
-        var edit = new MenuItem { Header = Loc.T("Quick_Tile_Edit") };
+        var edit = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Pen }, Header = Loc.T("Quick_Tile_Edit") };
         edit.Click += async (_, _) => await EditTile(entry);
-        var duplicate = new MenuItem { Header = Loc.T("Quick_Tile_Duplicate") };
+        var duplicate = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Copy }, Header = Loc.T("Quick_Tile_Duplicate") };
         duplicate.Click += (_, _) => DuplicateTile(entry);
-        var delete = new MenuItem { Header = Loc.T("Quick_Tile_Delete") };
+        var delete = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Trash }, Header = Loc.T("Quick_Tile_Delete") };
         delete.Click += (_, _) => DeleteTile(entry);
 
         menu.Items.Add(changeIcon);
@@ -1089,7 +1089,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         // l'autre grille » obligerait à se rappeler dans laquelle on est.
         var toOther = new MenuItem
         {
-            Header = Loc.T(_mode.IsFavorites ? "Quick_Tile_MoveToShortcuts" : "Quick_Tile_MoveToFavorites"),
+            Icon = new DockPad.Controls.FaIcon { Kind = _mode.IsFavorites ? DockPad.Controls.FaKind.Grid : DockPad.Controls.FaKind.Star }, Header = Loc.T(_mode.IsFavorites ? "Quick_Tile_MoveToShortcuts" : "Quick_Tile_MoveToFavorites"),
         };
         toOther.Click += (_, _) => TransferTile(entry);
         menu.Items.Add(toOther);
@@ -1110,7 +1110,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
         menu.Items.Clear();
 
-        var add = new MenuItem { Header = Loc.T("Quick_Tile_Add") };
+        var add = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Plus }, Header = Loc.T("Quick_Tile_Add") };
         add.Click += async (_, _) => await AddTile(cell.Row, cell.Col, cell.Slot);
         menu.Items.Add(add);
         AppendGroupMenu(menu, cell);
@@ -1172,7 +1172,7 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
 
     private MenuItem BuildMoveToPageMenu(ShortcutEntry entry)
     {
-        var moveMenu = new MenuItem { Header = Loc.T("Quick_Tile_MoveToPage") };
+        var moveMenu = new MenuItem { Icon = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Move }, Header = Loc.T("Quick_Tile_MoveToPage") };
 
         var all     = ShortcutService.Load(Files.EntriesPath);
         var configs = PageConfigService.Load(Files.PagesPath);

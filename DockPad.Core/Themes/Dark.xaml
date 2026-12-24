@@ -97,4 +97,6 @@
     <SolidColorBrush x:Key="Brush.NotesStage" Color="#161616"/>
     <SolidColorBrush x:Key="Brush.NotesCode" Color="#333333"/>
     <SolidColorBrush x:Key="Brush.NotesCheck" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.WarningStrong" Color="#B56500"/> <!-- badge d’avertissement portant un pictogramme blanc -->
+    <SolidColorBrush x:Key="Brush.OnAccent" Color="#FFFFFF"/>
 </ResourceDictionary>

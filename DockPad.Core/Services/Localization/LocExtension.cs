@@ -80,14 +80,14 @@ public static class ButtonFlash
     }
 
     public static void Flash(System.Windows.Controls.Button button, string message,
-                             TimeSpan duration)
+                             TimeSpan duration, DockPad.Controls.FaKind? icon = null)
     {
         // Un feedback déjà en cours : on garde SA liaison d'origine et on relance seulement le
         // minuteur. Relire Content maintenant ne rendrait que le message précédent.
         if (Pending.TryGetValue(button, out var current))
         {
             current.Timer?.Stop();
-            button.Content = message;
+            button.Content = Feedback(message, icon);
             current.Timer = StartTimer(button, current, duration);
             return;
         }
@@ -100,9 +100,19 @@ public static class ButtonFlash
         };
         Pending.Add(button, state);
 
-        button.Content = message;
+        button.Content = Feedback(message, icon);
         state.Timer = StartTimer(button, state, duration);
     }
+
+    private static object Feedback(string message, DockPad.Controls.FaKind? icon) => icon is null ? message : new System.Windows.Controls.StackPanel
+    {
+        Orientation = System.Windows.Controls.Orientation.Horizontal,
+        Children =
+        {
+            new DockPad.Controls.FaIcon { Kind = icon.Value, Margin = new System.Windows.Thickness(0, 0, 6, 0) },
+            new System.Windows.Controls.TextBlock { Text = message },
+        },
+    };
 
     private static System.Windows.Threading.DispatcherTimer StartTimer(
         System.Windows.Controls.Button button, PendingFlash state, TimeSpan duration)

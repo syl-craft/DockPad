@@ -31,11 +31,8 @@ public partial class NewTileDialog : Window
     public string? ValidationError { get; private set; }
     private sealed record WindowChoice(string Title, string Executable, string ProcessName, ImageSource? Icon);
     internal static readonly string[] TypeBrushes = ["Brush.Accent", "Brush.CreationFolder", "Brush.CreationWeb", "Brush.CreationTerminal", "Brush.CreationSwitch"];
-    private static readonly string[] Glyphs = [
-        "M7 5 L19 12 7 19 Z",
-        "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V17 A2 2 0 0 1 19 19 H5 A2 2 0 0 1 3 17 Z",
-        "M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M3 12 H21 M12 3 C14.5 5.7 14.5 18.3 12 21 M12 3 C9.5 5.7 9.5 18.3 12 21",
-        "M4 17 L10 12 4 7 M12 19 H20", "M4 7 H16 L13 4 M20 17 H8 L11 20"];
+    private static readonly DockPad.Controls.FaKind[] Glyphs = [DockPad.Controls.FaKind.Play, DockPad.Controls.FaKind.Folder,
+        DockPad.Controls.FaKind.Globe, DockPad.Controls.FaKind.Terminal, DockPad.Controls.FaKind.Switch];
     private static string TypeLabel(ShortcutType type) => Loc.T(type switch {
         ShortcutType.OpenFolder => "Creation_TypeFolder", ShortcutType.OpenUrl => "Creation_TypeWeb",
         ShortcutType.OpenTerminal => "Creation_TypeTerminal", ShortcutType.SwitchToProcess => "Creation_TypeSwitch", _ => "Creation_TypeLaunch" });
@@ -61,7 +58,8 @@ public partial class NewTileDialog : Window
         foreach (var type in Enum.GetValues<ShortcutType>())
         {
             var content = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            var glyph = new System.Windows.Shapes.Path { Data = Geometry.Parse(Glyphs[(int)type]), Width = 18, Height = 18, Stretch = Stretch.Uniform, Stroke = System.Windows.Media.Brushes.White, StrokeThickness = 1.8, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            var glyph = new DockPad.Controls.FaIcon { Kind = Glyphs[(int)type], FontSize = 18 };
+            glyph.SetResourceReference(ForegroundProperty, "Brush.OnAccent");
             var badge = new Border { Width = 34, Height = 34, CornerRadius = new CornerRadius(4), Child = glyph, SnapsToDevicePixels = true, UseLayoutRounding = true };
             badge.SetResourceReference(BackgroundProperty, TypeBrushes[(int)type]);
             content.Children.Add(badge);
@@ -117,7 +115,7 @@ public partial class NewTileDialog : Window
         Customize.Visibility = type != null && !_pick ? Visibility.Visible : Visibility.Collapsed;
         BackButton.Visibility = _manual != null ? Visibility.Visible : Visibility.Collapsed;
         TypeChip.Visibility = type != null && _manual == null ? Visibility.Visible : Visibility.Collapsed;
-        TypeChip.Content = type == null ? "" : TypeLabel(type.Value) + "  ⌄";
+        TypeChip.Content = type == null ? "" : new StackPanel { Orientation = Orientation.Horizontal, Children = { new TextBlock { Text = TypeLabel(type.Value) }, new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.ChevronDown, FontSize = 10, Margin = new Thickness(8, 0, 0, 0) } } };
         TypeChip.SetResourceReference(BorderBrushProperty, type == null ? "Brush.Border" : TypeBrushes[(int)type]);
         Heading.Text = TypeHeading(type);
         Subtitle.Text = Loc.T(type == null ? "Creation_Intro" : terminal ? "Creation_TerminalHelp" : windows ? "Creation_WindowHelp" : "Creation_Guessed");
@@ -141,7 +139,7 @@ public partial class NewTileDialog : Window
             swatch.BorderBrush = Equals(((SolidColorBrush)FindResource(swatch.Tag)).Color, ((SolidColorBrush)brush).Color) ? (Brush)FindResource("Brush.Text") : System.Windows.Media.Brushes.Transparent;
         foreach (var swatch in TabColors.Children.OfType<Button>())
             swatch.BorderBrush = _tabColor == "#" + ((SolidColorBrush)FindResource(swatch.Tag)).Color.ToString()[3..] ? (Brush)FindResource("Brush.Text") : System.Windows.Media.Brushes.Transparent;
-        PreviewGlyph.Data = Geometry.Parse(type == null ? "M12 5 V19 M5 12 H19" : Glyphs[(int)type]);
+        PreviewGlyph.Kind = type == null ? DockPad.Controls.FaKind.Plus : Glyphs[(int)type];
         var iconPath = _icon.Length > 0 ? _icon : windows ? (OpenWindows.SelectedItem as WindowChoice)?.Executable : terminal ? _terminal?.ExePath : type == ShortcutType.RunCommand ? TileCreation.Executable(SourceBox.Text) : null;
         PreviewIcon.Source = IconStoreService.LoadImage(iconPath);
         if (type == ShortcutType.OpenUrl && _icon.Length == 0)

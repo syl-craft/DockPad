@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="clr-namespace:DockPad.Controls">
 
     <!--
         Les styles partages des deux applications. Sortis d'App.xaml a l'extraction de
@@ -81,7 +82,7 @@
             <Setter Property="Padding" Value="0"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="BorderBrush" Value="{DynamicResource Brush.BorderStrong}"/>
-            <Setter Property="Content" Value="…"/>
+            <Setter Property="ContentTemplate"><Setter.Value><DataTemplate><fa:FaIcon Kind="Ellipsis"/></DataTemplate></Setter.Value></Setter>
             <Setter Property="FontSize" Value="15"/>
         </Style>
 

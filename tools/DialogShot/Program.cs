@@ -87,6 +87,12 @@ internal static class Program
         // WPF, dont dependent les StringFormat de liaison.
         App.ApplyWpfLanguage();
 
+        if (target.StartsWith("icons-main"))
+        {
+            IconShots.Render(target, outPath);
+            return;
+        }
+
         if (target is "update-news-success" or "update-news-history")
         {
             ReleaseNotesShots.Render(target, outPath, args.Length > 3 && args[3] == "gif");
@@ -129,6 +135,12 @@ internal static class Program
 
         Window window = target switch
         {
+            "icons-picker" => new BrowserPickerWindow("https://example.org", new BrowsersConfig
+                { AutoOpenSeconds = 0, Browsers = [new BrowserEntry { Id = "edge", Name = "Microsoft Edge", ExePath = @"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" }] }),
+            "icons-info" => IconDialog(AppDialogType.Info),
+            "icons-warning" => IconDialog(AppDialogType.Warning),
+            "icons-error" => IconDialog(AppDialogType.Error),
+            "icons-confirm" => IconDialog(AppDialogType.Confirm),
             "settings" => new SettingsDialog(),
             "settings-streamdock" => new SettingsDialog(SettingsTab.StreamDock),
             "updates" => UpdateShots.Create(),
@@ -207,6 +219,10 @@ internal static class Program
 
         Render(window, outPath, target, lang);
     }
+
+    private static Window IconDialog(AppDialogType type) => (Window)Activator.CreateInstance(typeof(AppDialog),
+        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null,
+        [Loc.T(type switch { AppDialogType.Error => "Dialog_Title_Error", AppDialogType.Warning => "Dialog_Title_Warning", AppDialogType.Confirm => "Dialog_Title_Confirm", _ => "Dialog_Title_Info" }), Loc.T("Discovery_Title"), type, type == AppDialogType.Confirm], null)!;
 
     /// <summary>
     /// La fenetre Usage IA sur une config donnee, ecrite dans le profil de fixture et jamais dans celui de l'utilisateur.

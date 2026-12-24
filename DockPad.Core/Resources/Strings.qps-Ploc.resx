@@ -71,7 +71,7 @@ L35 r3gl35 d3 d0m41n3 4550c1335 53r0nt 5uppr1m335 4u551.</value>
     <value>Pr0f1l « {0} » d3 {1} — l4nc3 4v3c --pr0f1l3-d1r3ct0ry="{0}". L3 ch3m1n d3 l'3x3cut4bl3 5u1t c3lu1 du n4v1g4t3ur.</value>
   </data>
   <data name="Browsers_Redetect" xml:space="preserve">
-    <value>↻ R3d3t3ct3r</value>
+    <value>R3d3t3ct3r</value>
   </data>
   <data name="Browsers_Redetect_Tip" xml:space="preserve">
     <value>4j0ut3 l35 n4v1g4t3ur5 n0uv3ll3m3nt 1n5t4ll35 3t l3ur5 pr0f1l5 (n'3cr453 r13n)</value>
@@ -108,7 +108,7 @@ L35 r3gl35 d3 d0m41n3 4550c1335 53r0nt 5uppr1m335 4u551.</value>
     <value>R3ch3rch3r d4n5 l35 n0m5 d3 d0m41n3</value>
   </data>
   <data name="Browsers_State_Default" xml:space="preserve">
-    <value>✔ D0ckP4d 35t l3 n4v1g4t3ur p4r d3f4ut : l35 URL5 cl1qu335 4ff1ch3nt l4 p0pup d3 ch01x.</value>
+    <value>D0ckP4d 35t l3 n4v1g4t3ur p4r d3f4ut : l35 URL5 cl1qu335 4ff1ch3nt l4 p0pup d3 ch01x.</value>
   </data>
   <data name="Browsers_State_NotRegistered" xml:space="preserve">
     <value>D0ckP4d n'35t p45 3nr3g15tr3 c0mm3 n4v1g4t3ur. 3nr3g15tr3-l3 pu15 ch01515-l3 c0mm3 n4v1g4t3ur p4r d3f4ut d4n5 l35 p4r4m3tr35 W1nd0w5.</value>
@@ -144,10 +144,10 @@ L35 r3gl35 d3 d0m41n3 4550c1335 53r0nt 5uppr1m335 4u551.</value>
     <value>Ch0151r D0ckP4d c0mm3 n4v1g4t3ur p4r d3f4ut (4ppl1c4t10n5 p4r d3f4ut)</value>
   </data>
   <data name="Common_Add" xml:space="preserve">
-    <value>+ 4j0ut3r</value>
+    <value>4j0ut3r</value>
   </data>
   <data name="Common_Apply" xml:space="preserve">
-    <value>✔ 4ppl1qu3r</value>
+    <value>4ppl1qu3r</value>
   </data>
   <data name="Common_Browse" xml:space="preserve">
     <value>P4rc0ur1r…</value>
@@ -162,10 +162,10 @@ L35 r3gl35 d3 d0m41n3 4550c1335 53r0nt 5uppr1m335 4u551.</value>
     <value>F3rm3r</value>
   </data>
   <data name="Common_Copied" xml:space="preserve">
-    <value>C0p13 ✓</value>
+    <value>C0p13</value>
   </data>
   <data name="Common_Copy" xml:space="preserve">
-    <value>⧉ C0p13r</value>
+    <value>C0p13r</value>
   </data>
   <data name="Common_Delete" xml:space="preserve">
     <value>5uppr1m3r</value>
@@ -177,7 +177,7 @@ L35 r3gl35 d3 d0m41n3 4550c1335 53r0nt 5uppr1m335 4u551.</value>
     <value>M0d1f13r</value>
   </data>
   <data name="Common_Elevate" xml:space="preserve">
-    <value>🛡 3l3v3r</value>
+    <value>3l3v3r</value>
   </data>
   <data name="Common_MoveDown" xml:space="preserve">
     <value>D35c3ndr3</value>
@@ -195,7 +195,7 @@ L35 r3gl35 d3 d0m41n3 4550c1335 53r0nt 5uppr1m335 4u551.</value>
     <value>Pr3t.</value>
   </data>
   <data name="Common_Refresh" xml:space="preserve">
-    <value>↻ 4ctu4l153r</value>
+    <value>4ctu4l153r</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>3nr3g15tr3r</value>
@@ -475,10 +475,10 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>N4v1g4t3ur 1ntr0uv4bl3</value>
   </data>
   <data name="Picker_Copied" xml:space="preserve">
-    <value>C0p13 ✓</value>
+    <value>C0p13</value>
   </data>
   <data name="Picker_Copy" xml:space="preserve">
-    <value>⧉ C0p13r</value>
+    <value>C0p13r</value>
   </data>
   <data name="Picker_LaunchError" xml:space="preserve">
     <value>1mp0551bl3 d3 l4nc3r {0} :
@@ -544,7 +544,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>M153 4 j0ur d15p0n1bl3</value>
   </data>
   <data name="Presets_ContextMenu" xml:space="preserve">
-    <value>☰ M3nu c0nt3xtu3l</value>
+    <value>M3nu c0nt3xtu3l</value>
   </data>
   <data name="Presets_Errors" xml:space="preserve">
     <value>3rr3ur5 :
@@ -645,7 +645,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>P4g3 {0}</value>
   </data>
   <data name="Quick_Page_ChangeIcon" xml:space="preserve">
-    <value>🖼 Ch4ng3r l'1c0n3</value>
+    <value>Ch4ng3r l'1c0n3</value>
   </data>
   <data name="Quick_Page_ConfirmDelete" xml:space="preserve">
     <value>5uppr1m3r l4 p4g3 {0} 3t 535 {1} {1:plural:raccourci|raccourcis} ?</value>
@@ -654,22 +654,22 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>5uppr1m3r l4 p4g3 {0} ?</value>
   </data>
   <data name="Quick_Page_Delete" xml:space="preserve">
-    <value>🗑 5uppr1m3r l4 p4g3</value>
+    <value>5uppr1m3r l4 p4g3</value>
   </data>
   <data name="Quick_Page_Full" xml:space="preserve">
     <value>L4 p4g3 35t pl31n3</value>
   </data>
   <data name="Quick_Page_MoveLeft" xml:space="preserve">
-    <value>← D3pl4c3r 4 g4uch3</value>
+    <value>D3pl4c3r 4 g4uch3</value>
   </data>
   <data name="Quick_Page_MoveRight" xml:space="preserve">
-    <value>→ D3pl4c3r 4 dr01t3</value>
+    <value>D3pl4c3r 4 dr01t3</value>
   </data>
   <data name="Quick_Page_PickIcon" xml:space="preserve">
     <value>Ch0151r un3 1c0n3 p0ur l4 p4g3</value>
   </data>
   <data name="Quick_Page_RemoveIcon" xml:space="preserve">
-    <value>🗑 5uppr1m3r l'1c0n3</value>
+    <value>5uppr1m3r l'1c0n3</value>
   </data>
   <data name="Quick_RunError" xml:space="preserve">
     <value>1mp0551bl3 d'3x3cut3r :
@@ -691,31 +691,31 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>R3v3n1r 4ux r4cc0urc15</value>
   </data>
   <data name="Quick_Tile_Add" xml:space="preserve">
-    <value>➕ 4j0ut3r</value>
+    <value>4j0ut3r</value>
   </data>
   <data name="Quick_Tile_ChangeIcon" xml:space="preserve">
-    <value>🖼 Ch4ng3r l'1c0n3</value>
+    <value>Ch4ng3r l'1c0n3</value>
   </data>
   <data name="Quick_Tile_ConfirmDelete" xml:space="preserve">
     <value>5uppr1m3r « {0} » ?</value>
   </data>
   <data name="Quick_Tile_Delete" xml:space="preserve">
-    <value>🗑 5uppr1m3r</value>
+    <value>5uppr1m3r</value>
   </data>
   <data name="Quick_Tile_Duplicate" xml:space="preserve">
-    <value>⧉ Dupl1qu3r</value>
+    <value>Dupl1qu3r</value>
   </data>
   <data name="Quick_Tile_Edit" xml:space="preserve">
-    <value>✏ M0d1f13r</value>
+    <value>M0d1f13r</value>
   </data>
   <data name="Quick_Tile_MoveToFavorites" xml:space="preserve">
-    <value>★ D3pl4c3r v3r5 l35 f4v0r15</value>
+    <value>D3pl4c3r v3r5 l35 f4v0r15</value>
   </data>
   <data name="Quick_Tile_MoveToShortcuts" xml:space="preserve">
-    <value>▦ D3pl4c3r v3r5 l35 r4cc0urc15</value>
+    <value>D3pl4c3r v3r5 l35 r4cc0urc15</value>
   </data>
   <data name="Quick_Tile_MoveToPage" xml:space="preserve">
-    <value>↗ D3pl4c3r v3r5 l4 p4g3</value>
+    <value>D3pl4c3r v3r5 l4 p4g3</value>
   </data>
   <data name="Quick_Tile_PickIcon" xml:space="preserve">
     <value>Ch0151r un3 1c0n3</value>
@@ -940,7 +940,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>L4 d3t3ct10n 4 3ch0u3. C0n5ult3z l35 j0urn4ux p0ur l3 d3t41l.</value>
   </data>
   <data name="UsageCfg_Empty" xml:space="preserve">
-    <value>4ucun f0urn1553ur c0nnu. Ut1l153z ↻ R3d3t3ct3r.</value>
+    <value>4ucun f0urn1553ur c0nnu. Ut1l153z R3d3t3ct3r.</value>
   </data>
   <data name="UsageCfg_FirstAvailable" xml:space="preserve">
     <value>Pr3m13r d15p0n1bl3</value>
@@ -958,7 +958,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>F0urn1553ur5</value>
   </data>
   <data name="UsageCfg_Redetect" xml:space="preserve">
-    <value>↻ R3d3t3ct3r</value>
+    <value>R3d3t3ct3r</value>
   </data>
   <data name="UsageCfg_Redetect_Tip" xml:space="preserve">
     <value>Ch3rch3 l35 45515t4nt5 1n5t4ll35. J4m415 f41t 3n t4ch3 d3 f0nd.</value>
@@ -1747,7 +1747,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>T3rm1n4ux pr0p0535</value>
   </data>
   <data name="Terminals_Redetect" xml:space="preserve">
-    <value>↻ R3d3t3ct3r</value>
+    <value>R3d3t3ct3r</value>
   </data>
   <data name="Terminals_Redetect_Tip" xml:space="preserve">
     <value>4j0ut3 l35 t3rm1n4ux 1n5t4ll35 qu3 D0ckP4d c0nn41t (W1nd0w5 T3rm1n4l, P0w3r5h3ll, W3zT3rm) 54n5 t0uch3r 4ux 4utr35</value>
@@ -1771,7 +1771,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>N0m</value>
   </data>
   <data name="Terminals_UseAsDefault" xml:space="preserve">
-    <value>★ Ut1l153r p4r d3f4ut</value>
+    <value>Ut1l153r p4r d3f4ut</value>
   </data>
   <data name="Terminals_ConfirmDelete" xml:space="preserve">
     <value>5uppr1m3r l3 t3rm1n4l « {0} » ?</value>
@@ -1984,7 +1984,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value> · {0}</value>
   </data>
   <data name="UsageBar_Reset" xml:space="preserve">
-    <value>↻ {0}</value>
+    <value>{0}</value>
   </data>
   <data name="UsageBar_Legend" xml:space="preserve">
     <value>{0} / {1}</value>
@@ -2231,7 +2231,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
     <value>V3r1f1c4t10n…</value>
   </data>
   <data name="Update_BlockerClosed" xml:space="preserve">
-    <value>F3rm3 ✓</value>
+    <value>F3rm3</value>
   </data>
   <data name="Update_BlockerFailed" xml:space="preserve">
     <value>3ch3c d3 l4 f3rm3tur3</value>
@@ -2401,7 +2401,7 @@ C3tt3 4ct10n 35t 1rr3v3r51bl3.</value>
   <data name="Creation_Title" xml:space="preserve"><value>N0uv3ll3 tu1l3</value></data>
   <data name="Creation_Source" xml:space="preserve"><value>C0ll3r un ch3m1n, un3 URL 0u un3 c0mm4nd3</value></data>
   <data name="Creation_Create" xml:space="preserve"><value>Cr33r l4 tu1l3</value></data>
-  <data name="Creation_OtherType" xml:space="preserve"><value>← 4utr3 typ3</value></data>
+  <data name="Creation_OtherType" xml:space="preserve"><value>4utr3 typ3</value></data>
   <data name="Creation_ChooseType" xml:space="preserve"><value>0u ch0151r un typ3</value></data>
   <data name="Creation_TypeLaunch" xml:space="preserve"><value>L4nc3r</value></data>
   <data name="Creation_TypeFolder" xml:space="preserve"><value>D05513r</value></data>

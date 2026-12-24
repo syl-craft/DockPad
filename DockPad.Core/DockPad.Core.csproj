@@ -25,4 +25,8 @@
     <PackageReference Include="SmartFormat" Version="3.6.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Resource Include="Assets\FontAwesome\*.ttf" />
+    <Content Include="Assets\FontAwesome\LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

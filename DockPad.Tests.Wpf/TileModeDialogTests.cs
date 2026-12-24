@@ -18,7 +18,7 @@ public class TileModeDialogTests
             window.FavoritesModeCommand.Execute(null);
             Assert.Empty(search.Text);
             Assert.Equal(Loc.T("Grid_SearchFavorites"), placeholder.Text);
-            Assert.Equal("★", ((TextBlock)window.FindName("FavoritesStar")).Text);
+            Assert.False(((DockPad.Controls.FaIcon)window.FindName("FavoritesStar")).Regular);
             window.FavoritesModeCommand.Execute(null);
             Assert.Equal(Loc.T("Grid_SearchFavorites"), placeholder.Text);
             window.ShortcutsModeCommand.Execute(null);

@@ -16,21 +16,16 @@ public partial class AppDialog : Window
         TitleText.Text   = title;
         MessageText.Text = message;
 
-        var (hex, icon, primaryStyle) = type switch
+        var (brushKey, icon, primaryStyle) = type switch
         {
-            AppDialogType.Error   => ("#D13438", "✕", "DangerButton"),
-            AppDialogType.Warning => ("#D17B00", "⚠", "PrimaryButton"),
-            AppDialogType.Confirm => ("#D13438", "!", "DangerButton"),
-            _                     => ("#0078D4", "i", "PrimaryButton"),
+            AppDialogType.Error => ("Brush.DangerStrong", DockPad.Controls.FaKind.Close, "DangerButton"),
+            AppDialogType.Warning => ("Brush.WarningStrong", DockPad.Controls.FaKind.Warning, "PrimaryButton"),
+            AppDialogType.Confirm => ("Brush.DangerStrong", DockPad.Controls.FaKind.Warning, "DangerButton"),
+            _ => ("Brush.Accent", DockPad.Controls.FaKind.Info, "PrimaryButton"),
         };
-
-        var color = (Color)ColorConverter.ConvertFromString(hex);
-        var brush = new SolidColorBrush(color);
-        brush.Freeze();   // posee sur deux elements et jamais modifiee ensuite
-
-        AccentBar.Background  = brush;
-        IconBadge.Background  = brush;
-        IconText.Text         = icon;
+        AccentBar.SetResourceReference(BackgroundProperty, brushKey);
+        IconBadge.SetResourceReference(BackgroundProperty, brushKey);
+        IconText.Kind = icon;
 
         BtnPrimary.Style = (Style)FindResource(primaryStyle);
 

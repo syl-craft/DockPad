@@ -71,7 +71,7 @@ Les règles de domaine associées seront supprimées aussi.</value>
     <value>Profil « {0} » de {1} — lancé avec --profile-directory="{0}". Le chemin de l'exécutable suit celui du navigateur.</value>
   </data>
   <data name="Browsers_Redetect" xml:space="preserve">
-    <value>↻ Redétecter</value>
+    <value>Redétecter</value>
   </data>
   <data name="Browsers_Redetect_Tip" xml:space="preserve">
     <value>Ajoute les navigateurs nouvellement installés et leurs profils (n'écrase rien)</value>
@@ -108,7 +108,7 @@ Les règles de domaine associées seront supprimées aussi.</value>
     <value>Rechercher dans les noms de domaine</value>
   </data>
   <data name="Browsers_State_Default" xml:space="preserve">
-    <value>✔ DockPad est le navigateur par défaut : les URLs cliquées affichent la popup de choix.</value>
+    <value>DockPad est le navigateur par défaut : les URLs cliquées affichent la popup de choix.</value>
   </data>
   <data name="Browsers_State_NotRegistered" xml:space="preserve">
     <value>DockPad n'est pas enregistré comme navigateur. Enregistre-le puis choisis-le comme navigateur par défaut dans les paramètres Windows.</value>
@@ -144,10 +144,10 @@ Les règles de domaine associées seront supprimées aussi.</value>
     <value>Choisir DockPad comme navigateur par défaut (Applications par défaut)</value>
   </data>
   <data name="Common_Add" xml:space="preserve">
-    <value>+ Ajouter</value>
+    <value>Ajouter</value>
   </data>
   <data name="Common_Apply" xml:space="preserve">
-    <value>✔ Appliquer</value>
+    <value>Appliquer</value>
   </data>
   <data name="Common_Browse" xml:space="preserve">
     <value>Parcourir…</value>
@@ -162,10 +162,10 @@ Les règles de domaine associées seront supprimées aussi.</value>
     <value>Fermer</value>
   </data>
   <data name="Common_Copied" xml:space="preserve">
-    <value>Copié ✓</value>
+    <value>Copié</value>
   </data>
   <data name="Common_Copy" xml:space="preserve">
-    <value>⧉ Copier</value>
+    <value>Copier</value>
   </data>
   <data name="Common_Delete" xml:space="preserve">
     <value>Supprimer</value>
@@ -177,7 +177,7 @@ Les règles de domaine associées seront supprimées aussi.</value>
     <value>Modifier</value>
   </data>
   <data name="Common_Elevate" xml:space="preserve">
-    <value>🛡 Élever</value>
+    <value>Élever</value>
   </data>
   <data name="Common_MoveDown" xml:space="preserve">
     <value>Descendre</value>
@@ -195,7 +195,7 @@ Les règles de domaine associées seront supprimées aussi.</value>
     <value>Prêt.</value>
   </data>
   <data name="Common_Refresh" xml:space="preserve">
-    <value>↻ Actualiser</value>
+    <value>Actualiser</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Enregistrer</value>
@@ -475,10 +475,10 @@ Cette action est irréversible.</value>
     <value>Navigateur introuvable</value>
   </data>
   <data name="Picker_Copied" xml:space="preserve">
-    <value>Copié ✓</value>
+    <value>Copié</value>
   </data>
   <data name="Picker_Copy" xml:space="preserve">
-    <value>⧉ Copier</value>
+    <value>Copier</value>
   </data>
   <data name="Picker_LaunchError" xml:space="preserve">
     <value>Impossible de lancer {0} :
@@ -544,7 +544,7 @@ Cette action est irréversible.</value>
     <value>Mise à jour disponible</value>
   </data>
   <data name="Presets_ContextMenu" xml:space="preserve">
-    <value>☰ Menu contextuel</value>
+    <value>Menu contextuel</value>
   </data>
   <data name="Presets_Errors" xml:space="preserve">
     <value>Erreurs :
@@ -645,7 +645,7 @@ Cette action est irréversible.</value>
     <value>Page {0}</value>
   </data>
   <data name="Quick_Page_ChangeIcon" xml:space="preserve">
-    <value>🖼 Changer l'icône</value>
+    <value>Changer l'icône</value>
   </data>
   <data name="Quick_Page_ConfirmDelete" xml:space="preserve">
     <value>Supprimer la page {0} et ses {1} {1:plural:raccourci|raccourcis} ?</value>
@@ -654,22 +654,22 @@ Cette action est irréversible.</value>
     <value>Supprimer la page {0} ?</value>
   </data>
   <data name="Quick_Page_Delete" xml:space="preserve">
-    <value>🗑 Supprimer la page</value>
+    <value>Supprimer la page</value>
   </data>
   <data name="Quick_Page_Full" xml:space="preserve">
     <value>La page est pleine</value>
   </data>
   <data name="Quick_Page_MoveLeft" xml:space="preserve">
-    <value>← Déplacer à gauche</value>
+    <value>Déplacer à gauche</value>
   </data>
   <data name="Quick_Page_MoveRight" xml:space="preserve">
-    <value>→ Déplacer à droite</value>
+    <value>Déplacer à droite</value>
   </data>
   <data name="Quick_Page_PickIcon" xml:space="preserve">
     <value>Choisir une icône pour la page</value>
   </data>
   <data name="Quick_Page_RemoveIcon" xml:space="preserve">
-    <value>🗑 Supprimer l'icône</value>
+    <value>Supprimer l'icône</value>
   </data>
   <data name="Quick_RunError" xml:space="preserve">
     <value>Impossible d'exécuter :
@@ -691,31 +691,31 @@ Cette action est irréversible.</value>
     <value>Revenir aux raccourcis</value>
   </data>
   <data name="Quick_Tile_Add" xml:space="preserve">
-    <value>➕ Ajouter</value>
+    <value>Ajouter</value>
   </data>
   <data name="Quick_Tile_ChangeIcon" xml:space="preserve">
-    <value>🖼 Changer l'icône</value>
+    <value>Changer l'icône</value>
   </data>
   <data name="Quick_Tile_ConfirmDelete" xml:space="preserve">
     <value>Supprimer « {0} » ?</value>
   </data>
   <data name="Quick_Tile_Delete" xml:space="preserve">
-    <value>🗑 Supprimer</value>
+    <value>Supprimer</value>
   </data>
   <data name="Quick_Tile_Duplicate" xml:space="preserve">
-    <value>⧉ Dupliquer</value>
+    <value>Dupliquer</value>
   </data>
   <data name="Quick_Tile_Edit" xml:space="preserve">
-    <value>✏ Modifier</value>
+    <value>Modifier</value>
   </data>
   <data name="Quick_Tile_MoveToFavorites" xml:space="preserve">
-    <value>★ Déplacer vers les favoris</value>
+    <value>Déplacer vers les favoris</value>
   </data>
   <data name="Quick_Tile_MoveToShortcuts" xml:space="preserve">
-    <value>▦ Déplacer vers les raccourcis</value>
+    <value>Déplacer vers les raccourcis</value>
   </data>
   <data name="Quick_Tile_MoveToPage" xml:space="preserve">
-    <value>↗ Déplacer vers la page</value>
+    <value>Déplacer vers la page</value>
   </data>
   <data name="Quick_Tile_PickIcon" xml:space="preserve">
     <value>Choisir une icône</value>
@@ -940,7 +940,7 @@ Cette action est irréversible.</value>
     <value>La détection a échoué. Consultez les journaux pour le détail.</value>
   </data>
   <data name="UsageCfg_Empty" xml:space="preserve">
-    <value>Aucun fournisseur connu. Utilisez ↻ Redétecter.</value>
+    <value>Aucun fournisseur connu. Utilisez Redétecter.</value>
   </data>
   <data name="UsageCfg_FirstAvailable" xml:space="preserve">
     <value>Premier disponible</value>
@@ -958,7 +958,7 @@ Cette action est irréversible.</value>
     <value>Fournisseurs</value>
   </data>
   <data name="UsageCfg_Redetect" xml:space="preserve">
-    <value>↻ Redétecter</value>
+    <value>Redétecter</value>
   </data>
   <data name="UsageCfg_Redetect_Tip" xml:space="preserve">
     <value>Cherche les assistants installés. Jamais fait en tâche de fond.</value>
@@ -1747,7 +1747,7 @@ Cette action est irréversible.</value>
     <value>Terminaux proposés</value>
   </data>
   <data name="Terminals_Redetect" xml:space="preserve">
-    <value>↻ Redétecter</value>
+    <value>Redétecter</value>
   </data>
   <data name="Terminals_Redetect_Tip" xml:space="preserve">
     <value>Ajoute les terminaux installés que DockPad connaît (Windows Terminal, PowerShell, WezTerm) sans toucher aux autres</value>
@@ -1771,7 +1771,7 @@ Cette action est irréversible.</value>
     <value>Nom</value>
   </data>
   <data name="Terminals_UseAsDefault" xml:space="preserve">
-    <value>★ Utiliser par défaut</value>
+    <value>Utiliser par défaut</value>
   </data>
   <data name="Terminals_ConfirmDelete" xml:space="preserve">
     <value>Supprimer le terminal « {0} » ?</value>
@@ -1984,7 +1984,7 @@ Cette action est irréversible.</value>
     <value> · {0}</value>
   </data>
   <data name="UsageBar_Reset" xml:space="preserve">
-    <value>↻ {0}</value>
+    <value>{0}</value>
   </data>
   <data name="UsageBar_Legend" xml:space="preserve">
     <value>{0} / {1}</value>
@@ -2231,7 +2231,7 @@ Cette action est irréversible.</value>
     <value>Vérification…</value>
   </data>
   <data name="Update_BlockerClosed" xml:space="preserve">
-    <value>Fermé ✓</value>
+    <value>Fermé</value>
   </data>
   <data name="Update_BlockerFailed" xml:space="preserve">
     <value>Échec de la fermeture</value>
@@ -2401,7 +2401,7 @@ Cette action est irréversible.</value>
   <data name="Creation_Title" xml:space="preserve"><value>Nouvelle tuile</value></data>
   <data name="Creation_Source" xml:space="preserve"><value>Coller un chemin, une URL ou une commande</value></data>
   <data name="Creation_Create" xml:space="preserve"><value>Créer la tuile</value></data>
-  <data name="Creation_OtherType" xml:space="preserve"><value>← Autre type</value></data>
+  <data name="Creation_OtherType" xml:space="preserve"><value>Autre type</value></data>
   <data name="Creation_ChooseType" xml:space="preserve"><value>Ou choisir un type</value></data>
   <data name="Creation_TypeLaunch" xml:space="preserve"><value>Lancer</value></data>
   <data name="Creation_TypeFolder" xml:space="preserve"><value>Dossier</value></data>
