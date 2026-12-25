@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.36.2] — 2026-12-25
+
+### Corrections
+
+- **La fenêtre reprend sa largeur** quand on masque ou replie le panneau « Découvrir DockPad », même s'il était ouvert au démarrage.
+- **Des icônes nettes partout.** Les pictogrammes dessinés avec des caractères (menu, verrou, réduire, mise à jour, ajouts, flèches…) sont remplacés par des icônes Font Awesome, en clair comme en sombre. La bascule Raccourcis montre une vraie grille.
+- **Des textes lisibles en thème sombre** : adresse du sélecteur de navigateur, « Autre couleur… », aides et avertissements.
+- **La pastille « Découvrir DockPad »** se range dans le pied de page, à côté du raccourci clavier, sans recouvrir les pages.
+- **Barre Usage IA** : légendes plus grandes et pourcentages affichés, dans les quatre styles.
+- **Gestionnaire de menu contextuel** : les colonnes occupent toute la largeur ; un texte coupé se lit en entier au survol.
+- **Des boutons et des questions explicites** : « Relancer en administrateur » remplace « Élever », chaque confirmation dit ce qu'elle demande, et l'icône rouge est réservée aux suppressions.
+- **Finitions** : alignements de la création de tuile, réglages Usage IA, injection de secrets, paramètres et serveur MCP.
+
 ## [1.36.1] — 2026-12-23
 
 ### Nouveautés
