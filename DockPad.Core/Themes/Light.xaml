@@ -18,6 +18,7 @@
     <SolidColorBrush x:Key="Brush.BorderSoft" Color="#E4E4E4"/>   <!-- bordure attenuee (cartes du bandeau) -->
     <SolidColorBrush x:Key="Brush.BorderStrong" Color="#CCCCCC"/>   <!-- bordure de champ de saisie, texte desactive -->
     <SolidColorBrush x:Key="Brush.Text" Color="#1A1A1A"/>   <!-- texte principal -->
+    <SolidColorBrush x:Key="Brush.Icon" Color="#44494F"/>   <!-- icônes neutres, anthracite adouci -->
     <SolidColorBrush x:Key="Brush.TextSecondary" Color="#333333"/>   <!-- texte secondaire -->
     <SolidColorBrush x:Key="Brush.TextMuted" Color="#6B6B6B"/>   <!-- texte d'appoint : unites, chemins, aide -->
     <SolidColorBrush x:Key="Brush.Danger" Color="#C42B1C"/>   <!-- erreur et suppression -->

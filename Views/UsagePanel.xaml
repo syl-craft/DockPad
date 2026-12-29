@@ -189,7 +189,7 @@
                             </Style.Triggers>
                         </Style>
                     </TextBlock.Style>
-                <InlineUIContainer BaselineAlignment="Center"><fa:FaIcon Kind="Refresh" FontSize="10"/></InlineUIContainer><Run Text=" "/><Run Text="{Binding Reset, Mode=OneWay}"/>
+                <InlineUIContainer BaselineAlignment="Center"><fa:FaIcon Kind="Refresh" FontSize="10" Margin="0,0,5,0"/></InlineUIContainer><Run Text="{Binding Reset, Mode=OneWay}"/>
                 </TextBlock>
             </Grid>
         </DataTemplate>

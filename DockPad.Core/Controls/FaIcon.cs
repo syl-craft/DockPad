@@ -54,6 +54,29 @@ public enum FaKind
 /// <summary>Icône décorative : le bouton conserve son nom accessible et son infobulle.</summary>
 public sealed class FaIcon : TextBlock
 {
+    private static readonly DependencyProperty NeutralForegroundProperty = DependencyProperty.Register(
+        "NeutralForeground", typeof(Brush), typeof(FaIcon),
+        new PropertyMetadata(null, (sender, _) => sender.CoerceValue(ForegroundProperty)));
+
+    static FaIcon()
+    {
+        ForegroundProperty.OverrideMetadata(typeof(FaIcon), new FrameworkPropertyMetadata(
+            SystemColors.ControlTextBrush, FrameworkPropertyMetadataOptions.Inherits, null, SoftenNeutralForeground));
+    }
+
+    // Un Setter de Foreground sur FaIcon masquerait l'héritage des boutons : blanc sur accent,
+    // sélection, danger et désactivation. Seule la couleur de texte neutre héritée est adoucie.
+    // La ressource dynamique séparée invalide aussi la coercition lors d'une bascule de thème.
+    private static object SoftenNeutralForeground(DependencyObject sender, object value)
+    {
+        var icon = (FaIcon)sender;
+        var source = DependencyPropertyHelper.GetValueSource(icon, ForegroundProperty).BaseValueSource;
+        if (source is BaseValueSource.Default or BaseValueSource.Inherited
+            && (ReferenceEquals(value, SystemColors.ControlTextBrush) || ReferenceEquals(value, icon.TryFindResource("Brush.Text"))))
+            return icon.GetValue(NeutralForegroundProperty) ?? value;
+        return value;
+    }
+
     public static readonly FontFamily SolidFont = new(new Uri("pack://application:,,,/DockPad.Core;component/Assets/FontAwesome/"), "./#Font Awesome 6 Free Solid");
     public static readonly FontFamily RegularFont = new(new Uri("pack://application:,,,/DockPad.Core;component/Assets/FontAwesome/"), "./#Font Awesome 6 Free Regular");
     public static readonly DependencyProperty KindProperty = DependencyProperty.Register(nameof(Kind), typeof(FaKind), typeof(FaIcon), new PropertyMetadata(FaKind.Plus, Changed));
@@ -63,6 +86,7 @@ public sealed class FaIcon : TextBlock
 
     public FaIcon()
     {
+        SetResourceReference(NeutralForegroundProperty, "Brush.Icon");
         FontSize = 13;
         FontWeight = FontWeights.Normal;
         HorizontalAlignment = HorizontalAlignment.Center;
