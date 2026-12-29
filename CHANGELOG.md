@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.36.3] — 2026-12-29
+
+### Corrections
+
+- **Les pages tiennent dans le pied de fenêtre.** Plus de barre de défilement sous les numéros de page : ils utilisent toute la largeur libre, le bouton « + » reste visible, et au-delà on fait défiler les pages à la molette.
+- **Des icônes plus douces** : gris anthracite au lieu du noir, en clair comme en sombre.
+- **Barre Usage IA** : le picto de remise à zéro des quotas a de l'air autour de lui, aligné sur l'heure.
+- **Recherche** : le curseur ne chevauche plus le texte « Rechercher dans les raccourcis ».
+
 ## [1.36.2] — 2026-12-25
 
 ### Corrections
