@@ -62,7 +62,7 @@ public class DiscoveryGuideTests
             Invoke(window, "ShowDiscoveryTarget", "O3");
             Guide(window).MarkDone.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.Contains("O3", AppSettingsService.Current.Discovery.Completed);
-            var add = ((StackPanel)window.FindName("PaginationBar")).Children.OfType<Button>().Last();
+            var add = (Button)window.FindName("AddPageButton");
             add.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.Contains("O6", AppSettingsService.Current.Discovery.Completed);
         }

@@ -40,13 +40,14 @@ public class UiRetouchTests
             var pages = (StackPanel)window.FindName("PaginationBar");
             var grid = (FrameworkElement)window.FindName("ShortcutsGrid");
             var tileCenter = grid.TranslatePoint(new Point(grid.ActualWidth / 2, 0), footer).X;
-            var pageCenter = pages.TranslatePoint(new Point(pages.ActualWidth / 2, 0), footer).X;
+            var paginationLayout = (FrameworkElement)window.FindName("PaginationLayout");
+            var pageCenter = paginationLayout.TranslatePoint(new Point(paginationLayout.ActualWidth / 2, 0), footer).X;
             Assert.InRange(Math.Abs(tileCenter - pageCenter), 0, 1);
             // Une pagination longue doit défiler dans son espace réservé.
             for (int i = 0; i < 12; i++) pages.Children.Add(new Button { Content = i, Width = 32 });
             window.UpdateLayout();
             Rect Bounds(FrameworkElement element) => new(element.TranslatePoint(new Point(), footer), element.RenderSize);
-            var p = Bounds(pill); var h = Bounds(hotkey); var pagination = Bounds((FrameworkElement)VisualTreeHelper.GetParent(pages));
+            var p = Bounds(pill); var h = Bounds(hotkey); var pagination = Bounds(paginationLayout);
             Assert.Equal(Visibility.Visible, pill.Visibility);
             Assert.True(new Rect(footer.RenderSize).Contains(p), $"{p} dépasse {footer.RenderSize}");
             // WPF arrondit les deux hauteurs séparément ; au plus un pixel physique d'écart.

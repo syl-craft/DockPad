@@ -117,7 +117,7 @@ public partial class QuickAccessWindow
         {
             "O1" => TxtHotkey, "O2" or "O3" => empty ?? ShortcutsGrid,
             "O4" => ShortcutsGrid, "O7" => occupied ?? empty ?? ShortcutsGrid,
-            "O5" => TileLockButton, "O6" => PaginationBar.Children.OfType<Button>().Last(),
+            "O5" => TileLockButton, "O6" => AddPageButton,
             "O9" or "O10" or "O12" => MenuButton,
             "O11" => UsageBanner.Visibility == Visibility.Visible ? UsageBanner : UsageBar.Visibility == Visibility.Visible ? UsageBar : MenuButton,
             _ => ShortcutsGrid,
