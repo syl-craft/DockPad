@@ -436,7 +436,7 @@
                              Style="{StaticResource SearchTextBox}"
                              TextChanged="SearchBox_TextChanged"
                              PreviewKeyDown="SearchBox_PreviewKeyDown"/>
-                    <TextBlock x:Name="SearchPlaceholder" IsHitTestVisible="False" Margin="8,0" VerticalAlignment="Center" Foreground="{DynamicResource Brush.TextSubtle}" FontSize="12">
+                    <TextBlock x:Name="SearchPlaceholder" IsHitTestVisible="False" Margin="15,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Brush.TextSubtle}" FontSize="12">
                      <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
                     </TextBlock>
                     <Popup x:Name="SearchPopup"
