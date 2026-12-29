@@ -613,9 +613,17 @@
                 BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0">
             <Grid x:Name="FooterLayout">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <ScrollViewer x:Name="PaginationHost" Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" HorizontalAlignment="Left" MaxWidth="260">
-                    <StackPanel x:Name="PaginationBar" Orientation="Horizontal" HorizontalAlignment="Center"/>
-                </ScrollViewer>
+                <Grid x:Name="PaginationLayout" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <!-- Hidden autorise le défilement (molette, Tab/BringIntoView), sans barre système.
+                         Le bouton d'ajout reste hors du viewport, donc toujours entièrement accessible. -->
+                    <ScrollViewer x:Name="PaginationHost" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                  PreviewMouseWheel="Pagination_MouseWheel">
+                        <StackPanel x:Name="PaginationBar" Orientation="Horizontal"/>
+                    </ScrollViewer>
+                    <Button x:Name="AddPageButton" Grid.Column="1" Content="{fa:Fa Plus}" Style="{StaticResource PageButton}"
+                            ToolTip="{loc:T Quick_AddPage}" AutomationProperties.Name="{loc:T Quick_AddPage}" Click="AddPage_Click"/>
+                </Grid>
                 <!-- Pastille de Mue : 40 px de cible pour 26 px visibles. Les marges négatives gardent la hauteur de la barre.
                      Le contenu, l'infobulle et le style par défaut viennent de Mue. -->
                 <mue:UpdateBadge x:Name="TxtVersion" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,-6,0,-6"

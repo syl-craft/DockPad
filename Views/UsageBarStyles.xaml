@@ -353,11 +353,11 @@
                     <views:FractionBar Height="4" Radius="2" Margin="2,3,2,0"
                                        Track="{DynamicResource Brush.SeparatorStrong}" Fraction="{Binding HeroCard.Fraction}"
                                        Fill="{Binding HeroCard.Color, Converter={StaticResource BarBrush}}"/>
-                    <TextBlock ToolTip="{Binding HeroCard.ResetTooltip}">
+                    <TextBlock ToolTip="{Binding HeroCard.HoverCard.ResetText}" Margin="0,6,0,2">
                         <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource BarSubtle}"><Style.Triggers>
                             <DataTrigger Binding="{Binding HeroCard.ResetLabel}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
                         </Style.Triggers></Style></TextBlock.Style>
-                        <InlineUIContainer BaselineAlignment="Center"><fa:FaIcon Kind="Refresh" FontSize="10"/></InlineUIContainer><Run Text=" "/><Run Text="{Binding HeroCard.ResetLabel, Mode=OneWay}"/>
+                        <InlineUIContainer BaselineAlignment="Center"><fa:FaIcon Kind="Refresh" FontSize="10" Margin="0,0,5,0"/></InlineUIContainer><Run Text="{Binding HeroCard.ResetLabel, Mode=OneWay}"/>
                     </TextBlock>
                     <ContentControl Style="{StaticResource VisibleWithSecondWindow}" Focusable="False" Margin="0,4,0,0"
                                     Content="{Binding HeroCard.SecondWindow}"

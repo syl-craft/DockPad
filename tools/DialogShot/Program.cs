@@ -87,6 +87,12 @@ internal static class Program
         // WPF, dont dependent les StringFormat de liaison.
         App.ApplyWpfLanguage();
 
+        if (target == "pagination-review")
+        {
+            PaginationShots.Render(Path.GetDirectoryName(outPath)!);
+            return;
+        }
+
         if (target.StartsWith("icons-main"))
         {
             IconShots.Render(target, outPath);

@@ -385,12 +385,12 @@ internal static partial class Program
         Measure("écart barre-grille = écart entre deux tuiles", barRect.Left - firstRowEnd.Right, tileGap);
 
         // La pagination reste centrée sous les tuiles seules.
-        var pagination = Bounds((FrameworkElement)right.Quick.FindName("PaginationBar"), right.Root);
+        var pagination = Bounds((FrameworkElement)right.Quick.FindName("PaginationLayout"), right.Root);
         var tilesCenter = (first.Left + firstRowEnd.Right) / 2;
         Measure("centre de la pagination sous le centre des tuiles", (pagination.Left + pagination.Right) / 2, tilesCenter);
 
         var bottomTiles = TileRects(bottom);
-        var bottomPagination = Bounds((FrameworkElement)bottom.Quick.FindName("PaginationBar"), bottom.Root);
+        var bottomPagination = Bounds((FrameworkElement)bottom.Quick.FindName("PaginationLayout"), bottom.Root);
         // À droite, chaque marge extérieure vaut la moitié de la marge visible En bas.
         var outerMargin = bottomTiles[0].Left;
         Measure("marge gauche = moitié de la marge En bas", first.Left, outerMargin / 2);

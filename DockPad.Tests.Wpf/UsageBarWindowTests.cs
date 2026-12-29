@@ -411,7 +411,7 @@ public class UsageBarWindowTests
         var endOfFirstRow = Tile(rig, 5);
         var tilesLeft = first.TranslatePoint(new Point(0, 0), rig.Root).X;
         var tilesRight = endOfFirstRow.TranslatePoint(new Point(endOfFirstRow.ActualWidth, 0), rig.Root).X;
-        var pagination = rig.Window.PaginationBar;
+        var pagination = rig.Window.PaginationLayout;
         var paginationCenter = pagination.TranslatePoint(new Point(pagination.ActualWidth / 2, 0), rig.Root).X;
 
         Assert.InRange(paginationCenter, (tilesLeft + tilesRight) / 2 - 1, (tilesLeft + tilesRight) / 2 + 1);

@@ -320,13 +320,22 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
         if (ShortcutsGrid.ActualWidth <= 0 || FooterLayout.ActualWidth <= 0) return;
         // Centre sous les tuiles tant que la place le permet ; les badges bornent la zone de défilement.
         var available = FooterLayout.ColumnDefinitions[1].ActualWidth;
-        var width = Math.Min(PaginationBar.DesiredSize.Width, Math.Min(PaginationHost.MaxWidth, Math.Max(0, available - 16)));
+        var width = Math.Min(PaginationBar.DesiredSize.Width + AddPageButton.DesiredSize.Width, Math.Max(0, available - 16));
         var center = ShortcutsGrid.TranslatePoint(new Point(ShortcutsGrid.ActualWidth / 2, 0), FooterLayout).X
             - FooterLayout.ColumnDefinitions[0].ActualWidth;
         var left = Math.Clamp(center - width / 2, 8, Math.Max(8, available - width - 8));
         var margin = new Thickness(left, 0, 0, 0);
-        if (PaginationHost.Width != width) PaginationHost.Width = width;
-        if (PaginationHost.Margin != margin) PaginationHost.Margin = margin;
+        if (PaginationLayout.Width != width) PaginationLayout.Width = width;
+        if (PaginationLayout.Margin != margin) PaginationLayout.Margin = margin;
+    }
+
+    private void Pagination_MouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (PaginationHost.ScrollableWidth <= 0) return;
+        // Trois boutons par cran, y compris avec une molette haute résolution.
+        var step = AddPageButton.ActualWidth + AddPageButton.Margin.Left + AddPageButton.Margin.Right;
+        PaginationHost.ScrollToHorizontalOffset(PaginationHost.HorizontalOffset - e.Delta / 120d * step * 3);
+        e.Handled = true;
     }
 
     /// <summary>
@@ -929,28 +938,18 @@ public partial class QuickAccessWindow : Window, IQuickAccessView
             bool active = page == CurrentPage;
 
             var btn = BuildPageButton(page, config, active, lastShown);
+            if (active) btn.Loaded += (_, _) => btn.BringIntoView();
             btn.Click += (_, _) => GoToPage(page);
             PaginationBar.Children.Add(btn);
         }
+    }
 
-        // Bouton "+" pour ajouter une page au-delà des existantes
-        var addBtn = new Button
-        {
-            Content  = new DockPad.Controls.FaIcon { Kind = DockPad.Controls.FaKind.Plus },
-            Style    = (Style)FindResource("PageButton"),
-            ToolTip  = Loc.T("Quick_AddPage"),
-            FontSize = 15,
-            FontWeight = FontWeights.Light,
-        };
-        System.Windows.Automation.AutomationProperties.SetName(addBtn, Loc.T("Quick_AddPage"));
-        addBtn.Click += (_, _) =>
-        {
-            var result = PageActionService.Add(files: Files);
-            if (!result.Ok) { AppDialog.Error(result.Error!, owner: this); return; }
-            GoToPage(PageConfigService.Load(Files.PagesPath).Max(p => p.Index));
-            TileEvents.RaiseGridChanged();
-        };
-        PaginationBar.Children.Add(addBtn);
+    private void AddPage_Click(object sender, RoutedEventArgs e)
+    {
+        var result = PageActionService.Add(files: Files);
+        if (!result.Ok) { AppDialog.Error(result.Error!, owner: this); return; }
+        GoToPage(PageConfigService.Load(Files.PagesPath).Max(p => p.Index));
+        TileEvents.RaiseGridChanged();
     }
 
     private Button BuildPageButton(int page, PageConfig? config, bool active, int lastShown)
